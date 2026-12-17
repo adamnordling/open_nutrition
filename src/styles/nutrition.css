@@ -15,6 +15,25 @@
         color: var(--text-color);
     }
 
+    .header-title {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .profile-btn {
+        height: 30px;
+        padding: 0 12px;
+        border: 1px solid var(--primary-border);
+        border-radius: 999px;
+        background: var(--primary-light);
+        color: var(--primary-dark);
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
     .header-controls {
         display: flex;
         align-items: center;

@@ -7,6 +7,7 @@ import { initModeTabs } from './app/modeTabs.ts';
 import { initComparisonMode } from './features/compare/comparisonMode.ts';
 import { initImportModal } from './features/import/importModal.ts';
 import { initNutritionPanel, renderNutritionPanel } from './features/nutrition/nutritionPanel.ts';
+import { initProfile } from './features/profile/profileModal.ts';
 import { initWaterTracker } from './features/nutrition/waterTracker.ts';
 import { renderDietList } from './features/tracker/dietList.ts';
 import { initFoodSelector } from './features/tracker/foodSelector.ts';
@@ -20,6 +21,7 @@ registerRenderers({ dietList: renderDietList, nutrition: renderNutritionPanel })
 
 initAmbientBackground();
 initModals();
+initProfile();
 initModeTabs();
 initWeekControls();
 initSavedPlans();

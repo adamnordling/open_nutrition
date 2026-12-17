@@ -1,11 +1,13 @@
 // The only module that touches localStorage. Changing a key orphans users' saved data.
 import type { FoodProfile } from '../types/food.ts';
+import type { Profile } from '../types/profile.ts';
 import type { SavedPlan, WeekData } from '../types/state.ts';
 
 const KEYS = {
     activeWeek: 'open_nutrition_active_week',
     savedWeeks: 'open_nutrition_saved_weeks',
-    customFoods: 'open_nutrition_custom_foods'
+    customFoods: 'open_nutrition_custom_foods',
+    profile: 'open_nutrition_profile'
 } as const;
 
 function read(key: string): unknown {
@@ -38,6 +40,16 @@ export function readSavedPlans(): Record<string, SavedPlan> {
 
 export function writeSavedPlans(plans: Record<string, SavedPlan>): void {
     write(KEYS.savedWeeks, plans);
+}
+
+export function readProfile(): Profile | null {
+    const stored = read(KEYS.profile) as Partial<Profile> | null;
+    const complete = stored && [stored.age, stored.weightKg, stored.heightCm].every(n => typeof n === 'number' && n > 0);
+    return complete && stored.sex && stored.activity && stored.goal && stored.status ? (stored as Profile) : null;
+}
+
+export function writeProfile(profile: Profile | null): void {
+    write(KEYS.profile, profile);
 }
 
 export function readCustomFoods(): Record<string, FoodProfile> {

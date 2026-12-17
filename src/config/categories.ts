@@ -159,11 +159,7 @@ export const CATEGORY_NAMES: Record<CategoryKey, string> = {
 export const ALWAYS_OPEN_GROUPS: ReadonlySet<string> = new Set([
     'Total Carbohydrates',
     'Total Fat',
-    'Total Protein',
-    'Omega-3 Total',
-    'Omega-6 Total',
-    'Methionine + Cystine',
-    'Phenylalanine + Tyrosine'
+    'Total Protein'
 ]);
 
 /** Display order, most important first. A judgment call: reorder freely. Unlisted nutrients go last. */

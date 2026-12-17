@@ -7,7 +7,6 @@ import { byId, setText } from '../../utils/dom.ts';
 import { getWaterGlasses, GLASS_ML } from './waterTracker.ts';
 
 const SCORED_CATEGORIES: CategoryKey[] = ['vitamins', 'minerals', 'proteins_and_aminos', 'lipids'];
-const WATER_TARGET_ML = 2500;
 
 /** Average RDA fulfilment across the scored categories, each nutrient capped at 100%. */
 function rdaScore(totals: AggregatedNutrients): number {
@@ -58,7 +57,7 @@ export function renderSummaryDashboard(totals: AggregatedNutrients): void {
 
     const waterMl = (general['Water'] ?? 0) + getWaterGlasses() * GLASS_ML;
     setText('water-vol-text', `${(waterMl / 1000).toFixed(2)} L / ${(waterMl * 0.033814).toFixed(1)} fl oz`);
-    setWidth('water-progress-bar', Math.round((waterMl / WATER_TARGET_ML) * 100));
+    setWidth('water-progress-bar', Math.round((waterMl / (RDA_TARGETS.general['Water'] ?? 2500)) * 100));
 
     const proteinTarget = RDA_TARGETS.proteins_and_aminos['Total Protein'] ?? 56;
     const carbTarget = RDA_TARGETS.carbohydrates['Total Carbohydrates'] ?? 275;

@@ -112,6 +112,66 @@
         background: var(--primary-dark);
     }
 
+    .profile-card {
+        max-width: 520px;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+
+    .profile-form {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .profile-field {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text-secondary);
+    }
+
+    .profile-field .modal-input:user-invalid {
+        border-color: var(--danger-color);
+    }
+
+    .profile-check {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        color: var(--text-secondary);
+    }
+
+    .profile-preview,
+    .profile-form .modal-actions {
+        grid-column: 1 / -1;
+    }
+
+    .profile-preview {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4px 16px;
+        padding: 10px 12px;
+        border-radius: var(--radius-md);
+        background: var(--surface-muted);
+        font-size: 12px;
+        color: var(--text-muted);
+    }
+
+    .profile-preview div {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    .profile-preview strong {
+        color: var(--primary-dark);
+        font-variant-numeric: tabular-nums;
+    }
+
     .saved-plans-list {
         display: flex;
         flex-direction: column;
