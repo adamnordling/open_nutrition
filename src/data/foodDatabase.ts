@@ -5,6 +5,7 @@ import { readCustomFoods, writeCustomFoods } from '../services/storage.ts';
 import { PROTEIN_FOODS } from './foods/protein/index.ts';
 import { CARB_FOODS } from './foods/carbs/index.ts';
 import { FAT_FOODS } from './foods/fats/index.ts';
+import { FRUIT_FOODS } from './foods/fruits/index.ts';
 
 export function createFood(sparse: SparseFoodProfile): FoodProfile {
     const profile: FoodProfile = {
@@ -49,7 +50,7 @@ export function createFood(sparse: SparseFoodProfile): FoodProfile {
 }
 
 export const FOOD_DATABASE: Record<string, FoodProfile> = {
-    ...Object.fromEntries([...PROTEIN_FOODS, ...CARB_FOODS, ...FAT_FOODS].map(food => [food.id, createFood(food)]))
+    ...Object.fromEntries([...PROTEIN_FOODS, ...CARB_FOODS, ...FAT_FOODS, ...FRUIT_FOODS].map(food => [food.id, createFood(food)]))
 };
 
 /** Registers an imported food and stores it, so logged items still resolve after a reload. */
