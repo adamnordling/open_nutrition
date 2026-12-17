@@ -42,10 +42,24 @@ export function renderNutritionPanel(): void {
     );
 }
 
+function closeDescription(): void {
+    state.selectedNutrient = null;
+    renderNutrition();
+}
+
 export function initNutritionPanel(): void {
+    // Capture phase, so clicks that other handlers stop (food rows, for one) still count
+    document.addEventListener(
+        'click',
+        e => {
+            const isInside = e.composedPath().some(el => el instanceof Element && el.matches('.right-panel'));
+            if (!isInside && state.selectedNutrient) closeDescription();
+        },
+        true
+    );
+
     document.addEventListener('keydown', e => {
         if (e.key !== 'Escape' || !state.selectedNutrient) return;
-        state.selectedNutrient = null;
-        renderNutrition();
+        closeDescription();
     });
 }

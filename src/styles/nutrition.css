@@ -243,6 +243,14 @@
         background-color: var(--surface-muted);
     }
 
+    .nutrient-row.clickable-row.is-static {
+        cursor: default;
+    }
+
+    .nutrient-row.clickable-row.is-static:hover {
+        background-color: transparent;
+    }
+
     .nutrient-row.indent-1.clickable-row {
         padding-left: 20px;
     }

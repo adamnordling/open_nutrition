@@ -120,7 +120,7 @@ export function compareRowHtml(ctx: RowContext, sides: CompareSide[]): string {
 export type PanelData =
     { mode: 'single'; totals: AggregatedNutrients } | { mode: 'compare'; sides: [CompareSide, CompareSide] };
 
-/** A clickable row. Clicking opens the nutrient in the details pane. */
+/** One nutrient row. Clicking opens its description underneath. */
 export function createNutrientRow(category: CategoryKey, node: NutrientNode, data: PanelData): HTMLElement {
     const { name, meta, children } = node;
 
@@ -152,6 +152,12 @@ export function createNutrientRow(category: CategoryKey, node: NutrientNode, dat
         count.className = 'sub-count';
         count.textContent = `+${children}`;
         row.querySelector('.nutrient-name')?.append(count);
+    }
+
+    // Sub-nutrients are read-only: the parent's description covers them
+    if (node.parents.some(parent => !ALWAYS_OPEN_GROUPS.has(parent))) {
+        row.classList.add('is-static');
+        return row;
     }
 
     row.addEventListener('click', () => {
