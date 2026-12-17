@@ -28,6 +28,7 @@ export interface FoodProfile {
     bioactive_enzymes: NutrientRecord;
     antinutrients: NutrientRecord;
     antioxidants: NutrientRecord;
+    contaminants: NutrientRecord;
 }
 
 export type SparseFoodProfile = {

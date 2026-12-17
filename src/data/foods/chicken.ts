@@ -13,7 +13,7 @@ export const chicken: SparseFoodProfile = {
         prepTip:
             'Cooking bone-in leaches collagen into the meat. If eating skinless breast daily, pair with bone broth.'
     },
-    general: { Calories: 165, Water: 65, Ash: 1.0 },
+    general: { Calories: 165, Water: 65 },
     lipids: {
         'Total Fat': 3.6,
         'Saturated Fat': 1.01,
@@ -40,6 +40,7 @@ export const chicken: SparseFoodProfile = {
         AA: 0.12
     },
     proteins_and_aminos: {
+        Hydroxyproline: 0.12,
         'Total Protein': 31,
         Tryptophan: 0.34,
         Threonine: 1.29,
@@ -111,15 +112,19 @@ export const chicken: SparseFoodProfile = {
         Tin: 0.01
     },
     cellular_bioactives: {
+        Creatine: 350,
+        Carnosine: 200,
+        Carnitine: 5,
         'Coenzyme Q10': 1.5,
         'Nicotinamide Riboside (NR)': 0.2,
         'Pyrroloquinoline Quinone (PQQ)': 0.05,
-        'Inositol (B8)': 12,
+        Inositol: 12,
         PABA: 0.01,
         'Dietary Nitrate': 1.2,
         Ergothioneine: 0.1,
         Spermidine: 0.02
     },
+    contaminants: { Mercury: 0.1, 'Inorganic Arsenic': 0.3, Cadmium: 0.2, Lead: 0.2 },
     antioxidants: { Glutathione: 14.0, Melatonin: 0.02 },
     absorption: {
         'Total Protein': 0.95,

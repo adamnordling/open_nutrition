@@ -25,7 +25,8 @@ export function createFood(sparse: SparseFoodProfile): FoodProfile {
         myconutrients_and_adaptogens: {},
         bioactive_enzymes: {},
         antinutrients: {},
-        antioxidants: {}
+        antioxidants: {},
+        contaminants: {}
     };
 
     const categories = Object.keys(NUTRIENT_UNITS) as CategoryKey[];
@@ -57,4 +58,19 @@ export function addCustomFood(food: FoodProfile): void {
     writeCustomFoods({ ...readCustomFoods(), [food.id]: food });
 }
 
-Object.assign(FOOD_DATABASE, readCustomFoods());
+/** Fills in nutrients added or renamed since the food was stored. */
+function upgradeFood(stored: FoodProfile): FoodProfile {
+    const base = createFood({ id: stored.id, displayName: stored.displayName });
+    const food: FoodProfile = { ...base, ...stored, absorption: { ...base.absorption, ...stored.absorption } };
+    for (const category of Object.keys(NUTRIENT_UNITS) as CategoryKey[]) {
+        food[category] = { ...base[category], ...(stored as Partial<FoodProfile>)[category] };
+    }
+
+    const inositol = food.cellular_bioactives['Inositol (B8)'];
+    if (inositol !== undefined) food.cellular_bioactives['Inositol'] = inositol;
+    return food;
+}
+
+for (const [key, stored] of Object.entries(readCustomFoods())) {
+    FOOD_DATABASE[key] = upgradeFood(stored);
+}

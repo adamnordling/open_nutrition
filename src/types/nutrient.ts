@@ -12,7 +12,8 @@ export type CategoryKey =
     | 'myconutrients_and_adaptogens'
     | 'bioactive_enzymes'
     | 'antinutrients'
-    | 'antioxidants';
+    | 'antioxidants'
+    | 'contaminants';
 
 export interface NutrientMeta {
     unit?: string;

@@ -2,13 +2,16 @@ import type { CategoryKey } from '../types/nutrient.ts';
 import type { DietItem } from '../types/state.ts';
 import { NUTRIENT_UNITS } from '../config/nutrients.ts';
 import { RDA_TARGETS } from '../config/targets.ts';
+import { LIMIT_CATEGORIES, LIMIT_NUTRIENTS, SUMMED_NUTRIENTS } from '../config/categories.ts';
 import { FOOD_DATABASE } from '../data/foodDatabase.ts';
 
 /** Totals per category. Each nutrient also has a `<name>_absorbed` entry. */
 export type AggregatedNutrients = Record<CategoryKey, Record<string, number>>;
 
 export function getNutrientValue(item: DietItem, category: CategoryKey, nutrient: string): number {
-    const baseValue = FOOD_DATABASE[item.foodKey]?.[category][nutrient] ?? 0;
+    const values = FOOD_DATABASE[item.foodKey]?.[category];
+    const parts = SUMMED_NUTRIENTS[nutrient] ?? [nutrient];
+    const baseValue = parts.reduce((sum, part) => sum + (values?.[part] ?? 0), 0);
     return baseValue * (item.amount / 100);
 }
 
@@ -47,7 +50,8 @@ export function getCategoryProgress(category: CategoryKey, totals: AggregatedNut
     for (const [name, meta] of Object.entries(NUTRIENT_UNITS[category])) {
         if (meta.isSubheader) continue;
         const rda = RDA_TARGETS[category][name] ?? 0;
-        if (rda <= 0) continue;
+        // Limit categories measure against maximums, the others only against goals
+        if (rda <= 0 || LIMIT_NUTRIENTS.has(name) !== LIMIT_CATEGORIES.has(category)) continue;
 
         percentageSum += Math.min(100, ((totals[category][name] ?? 0) / rda) * 100);
         targeted++;

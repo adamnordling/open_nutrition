@@ -6,8 +6,7 @@ export const NUTRIENT_UNITS: NutrientUnitsConfig = {
         Water: { unit: 'g', defaultAbsorb: 0.99 },
         Alcohol: { unit: 'g', defaultAbsorb: 1.0 },
         Caffeine: { unit: 'mg', defaultAbsorb: 0.99 },
-        Theobromine: { unit: 'mg', defaultAbsorb: 0.99 },
-        Ash: { unit: 'g', defaultAbsorb: 0.0 }
+        Theobromine: { unit: 'mg', defaultAbsorb: 0.99 }
     },
     organic_acids: {
         'Citric Acid': { unit: 'mg', defaultAbsorb: 0.9 },
@@ -37,6 +36,7 @@ export const NUTRIENT_UNITS: NutrientUnitsConfig = {
         Galactose: { unit: 'g', indent: 2, defaultAbsorb: 0.98 },
         Trehalose: { unit: 'g', indent: 2, defaultAbsorb: 0.9 },
         'D-Mannose': { unit: 'g', indent: 2, defaultAbsorb: 0.9 },
+        'Added Sugars': { unit: 'g', indent: 1, defaultAbsorb: 0.98 },
         'Total Sugar Alcohols': { unit: 'g', indent: 1, defaultAbsorb: 0.5 },
         Erythritol: { unit: 'g', indent: 2, defaultAbsorb: 0.9 },
         Xylitol: { unit: 'g', indent: 2, defaultAbsorb: 0.5 },
@@ -97,10 +97,12 @@ export const NUTRIENT_UNITS: NutrientUnitsConfig = {
         Isoleucine: { unit: 'g', indent: 1, defaultAbsorb: 0.9 },
         Leucine: { unit: 'g', indent: 1, defaultAbsorb: 0.9 },
         Lysine: { unit: 'g', indent: 1, defaultAbsorb: 0.9 },
-        Methionine: { unit: 'g', indent: 1, defaultAbsorb: 0.9 },
-        Cystine: { unit: 'g', indent: 1, defaultAbsorb: 0.9 },
-        Phenylalanine: { unit: 'g', indent: 1, defaultAbsorb: 0.9 },
-        Tyrosine: { unit: 'g', indent: 1, defaultAbsorb: 0.9 },
+        'Methionine + Cystine': { unit: 'g', indent: 1, defaultAbsorb: 0.9 },
+        Methionine: { unit: 'g', indent: 2, defaultAbsorb: 0.9 },
+        Cystine: { unit: 'g', indent: 2, defaultAbsorb: 0.9 },
+        'Phenylalanine + Tyrosine': { unit: 'g', indent: 1, defaultAbsorb: 0.9 },
+        Phenylalanine: { unit: 'g', indent: 2, defaultAbsorb: 0.9 },
+        Tyrosine: { unit: 'g', indent: 2, defaultAbsorb: 0.9 },
         Valine: { unit: 'g', indent: 1, defaultAbsorb: 0.9 },
         Histidine: { unit: 'g', indent: 1, defaultAbsorb: 0.9 },
         non_essential_subheader: { isSubheader: true, label: 'Non-Essential Amino Acids' },
@@ -115,7 +117,8 @@ export const NUTRIENT_UNITS: NutrientUnitsConfig = {
         Taurine: { unit: 'g', indent: 1, defaultAbsorb: 0.9 },
         Citrulline: { unit: 'mg', indent: 1, defaultAbsorb: 0.9 },
         Ornithine: { unit: 'mg', indent: 1, defaultAbsorb: 0.9 },
-        'Beta-Alanine': { unit: 'mg', indent: 1, defaultAbsorb: 0.9 }
+        'Beta-Alanine': { unit: 'mg', indent: 1, defaultAbsorb: 0.9 },
+        Hydroxyproline: { unit: 'g', indent: 1, defaultAbsorb: 0.9 }
     },
     biogenic_amines: {
         Histamine: { unit: 'mg', defaultAbsorb: 0.85 },
@@ -196,13 +199,15 @@ export const NUTRIENT_UNITS: NutrientUnitsConfig = {
         'Coenzyme Q10': { unit: 'mg', defaultAbsorb: 0.2 },
         'Nicotinamide Riboside (NR)': { unit: 'mg', defaultAbsorb: 0.5 },
         'Pyrroloquinoline Quinone (PQQ)': { unit: 'mcg', defaultAbsorb: 0.3 },
-        'Inositol (B8)': { unit: 'mg', defaultAbsorb: 0.8 },
+        Inositol: { unit: 'mg', defaultAbsorb: 0.8 },
         PABA: { unit: 'mg', defaultAbsorb: 0.75 },
         'Dietary Nitrate': { unit: 'mg', defaultAbsorb: 0.9 },
         Ergothioneine: { unit: 'mg', defaultAbsorb: 0.8 },
         Spermidine: { unit: 'mg', defaultAbsorb: 0.6 },
         'L-Theanine': { unit: 'mg', defaultAbsorb: 0.85 },
-        'Urolithin A': { unit: 'mg', defaultAbsorb: 0.3 }
+        Creatine: { unit: 'mg', defaultAbsorb: 0.95 },
+        Carnosine: { unit: 'mg', defaultAbsorb: 0.7 },
+        Carnitine: { unit: 'mg', defaultAbsorb: 0.7 }
     },
     myconutrients_and_adaptogens: {
         'Hericenones & Erinacines': { unit: 'mg', defaultAbsorb: 0.5 },
@@ -215,11 +220,11 @@ export const NUTRIENT_UNITS: NutrientUnitsConfig = {
     antinutrients: {
         'Phytic Acid': { unit: 'mg', defaultAbsorb: 0.1 },
         'Oxalic Acid': { unit: 'mg', defaultAbsorb: 0.1 },
-        Lectins: { unit: 'unit', defaultAbsorb: 0.05 },
-        Goitrogens: { unit: 'unit', defaultAbsorb: 0.2 },
+        Lectins: { unit: 'level', defaultAbsorb: 0.05 },
+        Goitrogens: { unit: 'level', defaultAbsorb: 0.2 },
         Tannins: { unit: 'mg', defaultAbsorb: 0.1 },
         Saponins: { unit: 'mg', defaultAbsorb: 0.05 },
-        'Trypsin Inhibitors': { unit: 'unit', defaultAbsorb: 0.05 }
+        'Trypsin Inhibitors': { unit: 'level', defaultAbsorb: 0.05 }
     },
     antioxidants: {
         'Total Polyphenols': { unit: 'mg', defaultAbsorb: 0.3 },
@@ -243,6 +248,15 @@ export const NUTRIENT_UNITS: NutrientUnitsConfig = {
         Capsaicin: { unit: 'mg', defaultAbsorb: 0.8 },
         DIM: { unit: 'mg', defaultAbsorb: 0.4 },
         Kaempferol: { unit: 'mg', defaultAbsorb: 0.2 },
-        Glucoraphanin: { unit: 'mg', defaultAbsorb: 0.4 }
+        Glucoraphanin: { unit: 'mg', defaultAbsorb: 0.4 },
+        Ellagitannins: { unit: 'mg', defaultAbsorb: 0.1 },
+        Isoflavones: { unit: 'mg', defaultAbsorb: 0.5 }
+    },
+    contaminants: {
+        Mercury: { unit: 'mcg', defaultAbsorb: 0.95 },
+        'Inorganic Arsenic': { unit: 'mcg', defaultAbsorb: 0.9 },
+        Cadmium: { unit: 'mcg', defaultAbsorb: 0.05 },
+        Lead: { unit: 'mcg', defaultAbsorb: 0.1 },
+        Acrylamide: { unit: 'mcg', defaultAbsorb: 0.9 }
     }
 };

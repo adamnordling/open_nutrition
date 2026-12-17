@@ -475,9 +475,13 @@
         color: #c2560c;
     }
 
-    /* The part eaten but not absorbed */
-    .rda-bar.unabsorbed {
-        opacity: 0.3;
+    .nutrient-row.is-dim {
+        opacity: 0.6;
+    }
+
+    .estimate-mark {
+        margin-left: 4px;
+        color: var(--text-muted);
     }
 
     /* Analysis Drawer */

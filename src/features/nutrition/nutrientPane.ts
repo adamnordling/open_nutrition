@@ -1,13 +1,13 @@
 // The info panel beside the list: a category intro, or everything about one nutrient.
 import type { CategoryKey } from '../../types/nutrient.ts';
-import { CATEGORY_NAMES } from '../../config/categories.ts';
+import { CATEGORY_NAMES, LIMIT_NUTRIENTS } from '../../config/categories.ts';
 import { CATEGORY_INTROS } from '../../config/nutrientGuides.ts';
 import { RDA_TARGETS, UL_TARGETS } from '../../config/targets.ts';
 import { getNutrientValue, type AggregatedNutrients } from '../../services/nutrition.ts';
 import { getActiveContext, state } from '../../state/store.ts';
 import { renderNutrition } from '../../app/render.ts';
 import { escapeHtml } from '../../utils/html.ts';
-import { formatAmount } from '../../utils/format.ts';
+import { formatIntake, isEstimate } from './amount.ts';
 import { createAnalysisHtml, createComparisonHtml } from './analysisDrawer.ts';
 import { intakeSummary, readNutrient, type PanelData } from './nutrientRow.ts';
 import { getNodes } from './nutrientTree.ts';
@@ -31,7 +31,7 @@ function contributorsHtml(category: CategoryKey, name: string, unit: string): st
         .slice(0, TOP_FOODS)
         .map(
             row =>
-                `<div class="source-item"><span>${escapeHtml(row.label)}</span><span>${formatAmount(row.value)} ${unit}</span></div>`
+                `<div class="source-item"><span>${escapeHtml(row.label)}</span><span>${formatIntake(name, row.value, unit)}</span></div>`
         )
         .join('');
 
@@ -40,16 +40,19 @@ function contributorsHtml(category: CategoryKey, name: string, unit: string): st
 
 function nutrientHtml(category: CategoryKey, name: string, data: PanelData): string {
     const unit = getNodes(category).find(node => node.name === name)?.meta.unit ?? '';
-    const nutrient = { name, rda: RDA_TARGETS[category][name] ?? 0, ul: UL_TARGETS[category][name] ?? 0, unit };
-    const absorbed = (totals: AggregatedNutrients): number => readNutrient(totals, category, name)[1];
+    const nutrient = { name, rda: RDA_TARGETS[category][name] ?? 0, ul: UL_TARGETS[category][name] ?? 0, unit, isLimit: LIMIT_NUTRIENTS.has(name) };
+    const eaten = (totals: AggregatedNutrients): number => readNutrient(totals, category, name)[0];
+    const note = isEstimate(category, name)
+        ? '<p class="pane-hint">≈ Rough estimate: few foods have measured values.</p>'
+        : '';
 
     if (data.mode === 'compare') {
-        const slots = data.sides.map(({ label, color, totals }) => ({ label, color, value: absorbed(totals) }));
-        return createComparisonHtml(nutrient, slots);
+        const slots = data.sides.map(({ label, color, totals }) => ({ label, color, value: eaten(totals) }));
+        return note + createComparisonHtml(nutrient, slots);
     }
 
-    const summary = intakeSummary(...readNutrient(data.totals, category, name), unit);
-    return contributorsHtml(category, name, unit) + createAnalysisHtml(nutrient, absorbed(data.totals), summary);
+    const summary = intakeSummary(name, ...readNutrient(data.totals, category, name), unit);
+    return note + contributorsHtml(category, name, unit) + createAnalysisHtml(nutrient, eaten(data.totals), summary);
 }
 
 function selectedName(category: CategoryKey): string | null {

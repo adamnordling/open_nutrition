@@ -13,7 +13,7 @@ export const potato: SparseFoodProfile = {
         prepTip:
             'Cooling boiled potatoes in the fridge for 12h retrogrades digestible starch into Type-3 Resistant Starch (RS3).'
     },
-    general: { Calories: 77, Water: 79, Ash: 1.1 },
+    general: { Calories: 77, Water: 79 },
     organic_acids: { 'Citric Acid': 320, 'Malic Acid': 90, 'Succinic Acid': 12, 'Salicylic Acid': 0.1 },
     carbohydrates: {
         'Total Carbohydrates': 17,
@@ -122,7 +122,7 @@ export const potato: SparseFoodProfile = {
     cellular_bioactives: {
         'Coenzyme Q10': 0.05,
         'Pyrroloquinoline Quinone (PQQ)': 0.01,
-        'Inositol (B8)': 28,
+        Inositol: 28,
         'Dietary Nitrate': 4.5,
         Ergothioneine: 0.05,
         Spermidine: 0.11
@@ -137,6 +137,7 @@ export const potato: SparseFoodProfile = {
         Saponins: 4,
         'Trypsin Inhibitors': 1
     },
+    contaminants: { Mercury: 0.1, 'Inorganic Arsenic': 0.2, Cadmium: 1.5, Lead: 0.3 },
     antioxidants: {
         'Total Polyphenols': 12,
         'Total Flavonoids': 3.5,

@@ -10,8 +10,11 @@ export function progressBadgeHtml(category: CategoryKey, data: PanelData): strin
         return progress === null ? '' : `${progress}%`;
     }
 
-    return data.sides
-        .map(({ totals, color }) => `<span style="color: ${color};">${getCategoryProgress(category, totals) ?? 0}%</span>`)
+    const sides = data.sides.map(({ totals, color }) => ({ color, progress: getCategoryProgress(category, totals) }));
+    if (sides.some(side => side.progress === null)) return '';
+
+    return sides
+        .map(({ color, progress }) => `<span style="color: ${color};">${String(progress)}%</span>`)
         .join(' <span class="vs-divider">vs</span> ');
 }
 
@@ -19,9 +22,13 @@ export function progressBarsHtml(category: CategoryKey, data: PanelData): string
     const bar = (width: number, fill: string): string =>
         `<div class="category-progress-bar"><div class="category-progress-fill" style="width: ${width}%; ${fill}"></div></div>`;
 
-    if (data.mode === 'single') return bar(getCategoryProgress(category, data.totals) ?? 100, '');
+    if (data.mode === 'single') {
+        const progress = getCategoryProgress(category, data.totals);
+        return progress === null ? '' : bar(progress, '');
+    }
 
     return data.sides
+        .filter(({ totals }) => getCategoryProgress(category, totals) !== null)
         .map(({ totals, color }) =>
             // Limit categories keep their warning color from the stylesheet
             bar(

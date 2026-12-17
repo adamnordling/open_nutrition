@@ -1,11 +1,12 @@
 import type { AggregatedNutrients } from '../../services/nutrition.ts';
 import type { CategoryKey, NutrientMeta } from '../../types/nutrient.ts';
-import { ALWAYS_OPEN_GROUPS, LIMIT_CATEGORIES } from '../../config/categories.ts';
+import { ALWAYS_OPEN_GROUPS, DIMMED_NUTRIENTS, LIMIT_NUTRIENTS } from '../../config/categories.ts';
 import { RDA_TARGETS, UL_TARGETS } from '../../config/targets.ts';
 import { state } from '../../state/store.ts';
 import { renderNutrition } from '../../app/render.ts';
 import type { NutrientNode } from './nutrientTree.ts';
 import { formatAmount } from '../../utils/format.ts';
+import { formatIntake, isEstimate } from './amount.ts';
 
 export interface RowContext {
     category: CategoryKey;
@@ -27,45 +28,58 @@ export function readNutrient(totals: AggregatedNutrients, category: CategoryKey,
     return [totals[category][name] ?? 0, totals[category][`${name}_absorbed`] ?? 0];
 }
 
-/** Full figures for tooltips and the analysis drawer, so rows can show one number. */
-export function intakeSummary(eaten: number, absorbed: number, unit: string): string {
-    return `Eaten: ${formatAmount(eaten)} ${unit} · Absorbed: ${formatAmount(absorbed)} ${unit}`;
+/** Both figures for tooltips and the info panel, so rows can show one number. */
+export function intakeSummary(name: string, eaten: number, absorbed: number, unit: string): string {
+    return `Eaten: ${formatIntake(name, eaten, unit)} · Absorbed (estimate): ${formatIntake(name, absorbed, unit)}`;
 }
 
 const percentOf = (value: number, rda: number): number => (rda > 0 ? (value / rda) * 100 : 0);
 
+/** Nutrients with neither a goal nor a maximum show an amount and no bar. */
+const isInfoOnly = ({ rda, isLimit }: RowContext): boolean => rda <= 0 && !isLimit;
+
+function targetHtml({ meta, rda, isLimit }: RowContext): string {
+    return `<span class="nutrient-target">/ ${isLimit ? 'max ' : ''}${rda} ${meta.unit ?? ''}</span>`;
+}
+
+function nameHtml({ category, name }: RowContext): string {
+    const mark = isEstimate(category, name) ? '<span class="estimate-mark" title="Rough estimate">≈</span>' : '';
+    return `<span class="nutrient-name">${name}${mark}</span>`;
+}
+
+/** A maximum of 0 counts as passed as soon as anything is eaten. */
+function barClass({ rda, ul, isLimit }: RowContext, eaten: number): string {
+    if (isLimit) return eaten > rda ? 'limit-over' : 'limit-under';
+    if (ul > 0 && eaten > ul) return 'over-limit';
+    return eaten > rda ? 'exceeded' : '';
+}
+
 export function singleRowHtml(ctx: RowContext, totals: AggregatedNutrients): string {
     const { category, name, meta, rda, ul, isLimit } = ctx;
     const unit = meta.unit ?? '';
-    const [gross, absorbed] = readNutrient(totals, category, name);
+    const [eaten, absorbed] = readNutrient(totals, category, name);
+    const infoOnly = isInfoOnly(ctx);
+    const amount = infoOnly || unit === 'level' ? formatIntake(name, eaten, unit) : formatAmount(eaten);
 
-    const grossPct = percentOf(gross, rda);
-    const absorbedPct = percentOf(absorbed, rda);
-    const solidWidth = Math.min(100, absorbedPct);
-    const fadedWidth = Math.max(0, Math.min(100, grossPct) - solidWidth);
+    const info = `
+        <div class="nutrient-info" title="${intakeSummary(name, eaten, absorbed, unit)}">
+            ${nameHtml(ctx)}
+            <span class="nutrient-value">${amount} ${infoOnly ? '' : targetHtml(ctx)}</span>
+        </div>
+    `;
+    if (infoOnly) return info;
 
-    let barClass = '';
-    let textClass = '';
-    if (isLimit) {
-        barClass = rda > 0 && gross > rda ? 'limit-over' : 'limit-under';
-    } else if (ul > 0 && gross > ul) {
-        barClass = 'over-limit';
-        textClass = 'over-limit-text';
-    } else if (rda > 0 && gross > rda) {
-        barClass = 'exceeded';
-    }
+    const percent = percentOf(eaten, rda);
+    const width = isLimit && rda <= 0 && eaten > 0 ? 100 : Math.min(100, percent);
+    const textClass = !isLimit && ul > 0 && eaten > ul ? 'over-limit-text' : '';
 
     return `
-        <div class="nutrient-info" title="${intakeSummary(gross, absorbed, unit)}">
-            <span class="nutrient-name">${name}</span>
-            <span class="nutrient-value">${formatAmount(absorbed)} <span class="nutrient-target">/ ${rda} ${unit}</span></span>
-        </div>
+        ${info}
         <div class="rda-container">
             <div class="rda-bar-wrapper">
-                <div class="rda-bar ${barClass}" style="width: ${solidWidth}%;"></div>
-                <div class="rda-bar unabsorbed" style="width: ${fadedWidth}%;"></div>
+                <div class="rda-bar ${barClass(ctx, eaten)}" style="width: ${width}%;"></div>
             </div>
-            <span class="percentage-label ${textClass}">${Math.round(absorbedPct)}%</span>
+            <span class="percentage-label ${textClass}">${rda > 0 ? `${Math.round(percent)}%` : ''}</span>
         </div>
     `;
 }
@@ -73,43 +87,49 @@ export function singleRowHtml(ctx: RowContext, totals: AggregatedNutrients): str
 export function compareRowHtml(ctx: RowContext, sides: CompareSide[]): string {
     const { category, name, meta, rda } = ctx;
     const unit = meta.unit ?? '';
+    const infoOnly = isInfoOnly(ctx);
     const values = sides.map(({ totals, color }) => {
-        const [gross, absorbed] = readNutrient(totals, category, name);
-        return { gross, absorbed, color };
+        const [eaten, absorbed] = readNutrient(totals, category, name);
+        return { eaten, absorbed, color };
     });
 
     const amounts = values
         .map(
             v =>
-                `<span style="color: ${v.color};" title="${intakeSummary(v.gross, v.absorbed, unit)}">${formatAmount(v.absorbed)}</span>`
+                `<span style="color: ${v.color};" title="${intakeSummary(name, v.eaten, v.absorbed, unit)}">${unit === 'level' ? formatIntake(name, v.eaten, unit) : formatAmount(v.eaten)}</span>`
         )
         .join('<span class="vs-divider">vs</span>');
+    const suffix = infoOnly
+        ? `<span class="nutrient-target">${unit === 'level' ? '' : unit}</span>`
+        : targetHtml(ctx);
+
+    const info = `
+        <div class="nutrient-info compare-info">
+            ${nameHtml(ctx)}
+            <span class="compare-vals">${amounts}${suffix}</span>
+        </div>
+    `;
+    if (infoOnly) return info;
 
     const bars = values
-        .map(v => {
-            const solid = Math.min(100, percentOf(v.absorbed, rda));
-            const faded = Math.max(0, Math.min(100, percentOf(v.gross, rda)) - solid);
-            return `
+        .map(
+            v => `
                 <div class="rda-bar-wrapper">
-                    <div class="rda-bar compare-bar" style="width: ${solid}%; background-color: ${v.color};"></div>
-                    <div class="rda-bar compare-bar unabsorbed" style="width: ${faded}%; background-color: ${v.color};"></div>
+                    <div class="rda-bar compare-bar" style="width: ${Math.min(100, percentOf(v.eaten, rda))}%; background-color: ${v.color};"></div>
                 </div>
-            `;
-        })
+            `
+        )
         .join('');
 
     const percentages = values
         .map(
             v =>
-                `<span class="compare-pct" style="color: ${v.color};">${Math.round((v.absorbed / (rda || 1)) * 100)}%</span>`
+                `<span class="compare-pct" style="color: ${v.color};">${rda > 0 ? `${Math.round(percentOf(v.eaten, rda))}%` : ''}</span>`
         )
         .join('');
 
     return `
-        <div class="nutrient-info compare-info">
-            <span class="nutrient-name">${name}</span>
-            <span class="compare-vals">${amounts}<span class="nutrient-target">/ ${rda} ${unit}</span></span>
-        </div>
+        ${info}
         <div class="rda-container compare-container">
             <div class="compare-bars-wrapper">${bars}</div>
             <div class="compare-percentages">${percentages}</div>
@@ -137,7 +157,7 @@ export function createNutrientRow(category: CategoryKey, node: NutrientNode, dat
         meta,
         rda: RDA_TARGETS[category][name] ?? 0,
         ul: UL_TARGETS[category][name] ?? 0,
-        isLimit: LIMIT_CATEGORIES.has(category)
+        isLimit: LIMIT_NUTRIENTS.has(name)
     };
     const selected = state.selectedNutrient;
     const isSelected = selected?.category === category && selected.name === name;
@@ -145,6 +165,7 @@ export function createNutrientRow(category: CategoryKey, node: NutrientNode, dat
     const row = document.createElement('div');
     row.className = `nutrient-row clickable-row ${meta.indent ? `indent-${meta.indent}` : ''}`;
     row.classList.toggle('is-selected', isSelected);
+    row.classList.toggle('is-dim', DIMMED_NUTRIENTS.has(name));
     row.innerHTML = data.mode === 'single' ? singleRowHtml(ctx, data.totals) : compareRowHtml(ctx, data.sides);
 
     if (children > 0 && !ALWAYS_OPEN_GROUPS.has(name)) {

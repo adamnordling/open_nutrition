@@ -2,7 +2,7 @@ import { NUTRIENT_ANALYTICS, type NutrientSourceItem } from '../../config/nutrie
 import { MINERAL_GUIDES } from '../../config/mineralGuides.ts';
 import { VITAMIN_GUIDES } from '../../config/vitaminGuides.ts';
 import { escapeHtml } from '../../utils/html.ts';
-import { formatAmount } from '../../utils/format.ts';
+import { formatIntake } from './amount.ts';
 import { createMeter } from './meters.ts';
 
 export interface DrawerNutrient {
@@ -10,6 +10,7 @@ export interface DrawerNutrient {
     rda: number;
     ul: number;
     unit: string;
+    isLimit: boolean;
 }
 
 export interface DrawerSlot {
@@ -47,7 +48,7 @@ function sourceList(title: string, sources: NutrientSourceItem[]): string {
     return `<div class="sources-list"><h5>${title}</h5>${items}</div>`;
 }
 
-export function createAnalysisHtml({ name, rda, ul, unit }: DrawerNutrient, value: number, summary: string): string {
+export function createAnalysisHtml({ name, rda, ul, unit, isLimit }: DrawerNutrient, value: number, summary: string): string {
     const details = NUTRIENT_ANALYTICS[name];
     let sources = '';
 
@@ -60,25 +61,30 @@ export function createAnalysisHtml({ name, rda, ul, unit }: DrawerNutrient, valu
     return `
         <div class="nutrient-details-panel">
             <p class="intake-summary">${summary}</p>
-            ${createMeter({ value, rda, ul, unit, fillColor: '#10b981' })}
+            ${rda > 0 ? createMeter({ value, rda, ul, unit, isLimit, fillColor: '#10b981' }) : ''}
             ${aboutHtml(name)}
             ${sources}
         </div>
     `;
 }
 
-export function createComparisonHtml({ name, rda, ul, unit }: DrawerNutrient, slots: DrawerSlot[]): string {
+export function createComparisonHtml({ name, rda, ul, unit, isLimit }: DrawerNutrient, slots: DrawerSlot[]): string {
+    // Without a target there is no scale to draw, so the amounts are listed
     const meters = slots
-        .map(({ label, color, value }) =>
-            createMeter({
+        .map(({ label, color, value }) => {
+            const heading = `${escapeHtml(label)} (${formatIntake(name, value, unit)})`;
+            if (rda <= 0) return `<p class="intake-summary" style="color: ${color};">${heading}</p>`;
+
+            return createMeter({
                 value,
                 rda,
                 ul,
                 unit,
+                isLimit,
                 fillColor: color,
-                label: `${escapeHtml(label)} (${formatAmount(value)} ${unit})`
-            })
-        )
+                label: heading
+            });
+        })
         .join('');
 
     return `

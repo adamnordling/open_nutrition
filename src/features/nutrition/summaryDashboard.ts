@@ -1,6 +1,7 @@
 import type { CategoryKey } from '../../types/nutrient.ts';
 import { NUTRIENT_UNITS } from '../../config/nutrients.ts';
 import { RDA_TARGETS } from '../../config/targets.ts';
+import { LIMIT_NUTRIENTS } from '../../config/categories.ts';
 import type { AggregatedNutrients } from '../../services/nutrition.ts';
 import { byId, setText } from '../../utils/dom.ts';
 import { getWaterGlasses, GLASS_ML } from './waterTracker.ts';
@@ -16,7 +17,7 @@ function rdaScore(totals: AggregatedNutrients): number {
     for (const category of SCORED_CATEGORIES) {
         for (const [name, meta] of Object.entries(NUTRIENT_UNITS[category])) {
             const rda = RDA_TARGETS[category][name] ?? 0;
-            if (meta.isSubheader || rda <= 0) continue;
+            if (meta.isSubheader || rda <= 0 || LIMIT_NUTRIENTS.has(name)) continue;
             sum += Math.min(100, ((totals[category][name] ?? 0) / rda) * 100);
             count++;
         }
