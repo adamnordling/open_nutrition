@@ -3,7 +3,7 @@ import { calculateAggregate } from '../../services/nutrition.ts';
 import { getActiveContext, state } from '../../state/store.ts';
 import { renderNutrition } from '../../app/render.ts';
 import { byId, setHidden, setText } from '../../utils/dom.ts';
-import { renderCategoryTabs } from './categoryTabs.ts';
+import { initCategoryTabs, renderCategoryTabs } from './categoryTabs.ts';
 import { createCategoryView } from './categoryView.ts';
 import type { CompareSide, PanelData } from './nutrientRow.ts';
 import { createOverview } from './overview.ts';
@@ -83,6 +83,8 @@ function closeDescription(): void {
 }
 
 export function initNutritionPanel(): void {
+    initCategoryTabs();
+
     // Capture phase, so clicks that other handlers stop (food rows, for one) still count
     document.addEventListener(
         'click',

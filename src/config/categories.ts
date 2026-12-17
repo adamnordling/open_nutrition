@@ -1,10 +1,13 @@
 import type { CategoryKey } from '../types/nutrient.ts';
 
-/** Categories with their own tab. The others sit under "More". */
-export const PRIMARY_CATEGORIES: CategoryKey[] = ['vitamins', 'minerals', 'proteins_and_aminos', 'lipids', 'carbohydrates'];
-
-export const SECONDARY_CATEGORIES: CategoryKey[] = [
+/** Order of the tabs and overview tiles. */
+export const CATEGORY_ORDER: CategoryKey[] = [
     'general',
+    'vitamins',
+    'minerals',
+    'proteins_and_aminos',
+    'lipids',
+    'carbohydrates',
     'cellular_bioactives',
     'antioxidants',
     'organic_acids',

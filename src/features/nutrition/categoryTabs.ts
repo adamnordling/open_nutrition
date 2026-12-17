@@ -1,5 +1,5 @@
 import type { PanelView } from '../../types/state.ts';
-import { CATEGORY_NAMES, PRIMARY_CATEGORIES, SECONDARY_CATEGORIES } from '../../config/categories.ts';
+import { CATEGORY_NAMES, CATEGORY_ORDER } from '../../config/categories.ts';
 import { state } from '../../state/store.ts';
 import { renderNutrition } from '../../app/render.ts';
 import { byId } from '../../utils/dom.ts';
@@ -25,29 +25,89 @@ function createTab(view: PanelView, label: string): HTMLButtonElement {
     return tab;
 }
 
-function createMoreSelect(): HTMLSelectElement {
-    const select = document.createElement('select');
-    select.className = 'category-tab';
-    select.setAttribute('aria-label', 'More categories');
-    select.add(new Option('More', ''));
-    SECONDARY_CATEGORIES.forEach(category => {
-        select.add(new Option(CATEGORY_NAMES[category], category));
-    });
+/** Pixels the mouse must travel before a press counts as a drag rather than a click. */
+const DRAG_THRESHOLD = 4;
+/** Width of the faded edge, kept clear when bringing the active tab into view. */
+const FADE_WIDTH = 32;
 
-    const current = SECONDARY_CATEGORIES.find(category => category === state.view);
-    select.value = current ?? '';
-    select.classList.toggle('active', current !== undefined);
-    select.addEventListener('change', () => {
-        const picked = SECONDARY_CATEGORIES.find(category => category === select.value);
-        if (picked) showView(picked);
-    });
-    return select;
+let shownView: PanelView | null = null;
+
+/** Fades whichever edge has more tabs beyond it. */
+function updateFades(nav: HTMLElement): void {
+    const hidden = nav.scrollWidth - nav.clientWidth;
+    nav.classList.toggle('fade-start', nav.scrollLeft > 1);
+    nav.classList.toggle('fade-end', nav.scrollLeft < hidden - 1);
+}
+
+function revealActiveTab(nav: HTMLElement): void {
+    const tab = nav.querySelector('.category-tab.active');
+    if (!tab) return;
+
+    const bounds = nav.getBoundingClientRect();
+    const { left, right } = tab.getBoundingClientRect();
+    if (left < bounds.left + FADE_WIDTH) nav.scrollLeft -= bounds.left + FADE_WIDTH - left;
+    else if (right > bounds.right - FADE_WIDTH) nav.scrollLeft += right - bounds.right + FADE_WIDTH;
 }
 
 export function renderCategoryTabs(): void {
-    byId('category-tabs')?.replaceChildren(
+    const nav = byId('category-tabs');
+    if (!nav) return;
+
+    nav.replaceChildren(
         createTab('overview', 'Overview'),
-        ...PRIMARY_CATEGORIES.map(category => createTab(category, CATEGORY_NAMES[category])),
-        createMoreSelect()
+        ...CATEGORY_ORDER.map(category => createTab(category, CATEGORY_NAMES[category]))
     );
+    // Only on a change of view, so redraws leave the menu where the user scrolled it
+    if (state.view !== shownView) revealActiveTab(nav);
+    shownView = state.view;
+    updateFades(nav);
+}
+
+/** Lets the menu be scrolled with the wheel and dragged with the mouse. Touch scrolls natively. */
+export function initCategoryTabs(): void {
+    const nav = byId('category-tabs');
+    if (!nav) return;
+
+    let start: { x: number; scroll: number } | null = null;
+    const stop = (): void => {
+        start = null;
+        nav.classList.remove('dragging');
+    };
+
+    nav.addEventListener('pointerdown', e => {
+        if (e.pointerType !== 'mouse' || e.button !== 0) return;
+        e.preventDefault(); // no text selection while dragging
+        start = { x: e.clientX, scroll: nav.scrollLeft };
+    });
+    nav.addEventListener('pointermove', e => {
+        if (!start) return;
+        const distance = e.clientX - start.x;
+        if (!nav.classList.contains('dragging')) {
+            if (Math.abs(distance) < DRAG_THRESHOLD) return;
+            // Capturing also keeps the release from clicking the tab under the pointer
+            nav.setPointerCapture(e.pointerId);
+            nav.classList.add('dragging');
+        }
+        nav.scrollLeft = start.scroll - distance;
+    });
+    nav.addEventListener('pointerup', stop);
+    nav.addEventListener('pointercancel', stop);
+    nav.addEventListener('pointerleave', stop);
+
+    nav.addEventListener(
+        'wheel',
+        e => {
+            if (nav.scrollWidth <= nav.clientWidth || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+            e.preventDefault();
+            nav.scrollLeft += e.deltaY;
+        },
+        { passive: false }
+    );
+
+    nav.addEventListener('scroll', () => {
+        updateFades(nav);
+    });
+    new ResizeObserver(() => {
+        updateFades(nav);
+    }).observe(nav);
 }

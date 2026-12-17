@@ -30,18 +30,41 @@
         border-radius: 999px;
     }
 
-    .category-tabs {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 4px;
+    .category-bar {
         padding: 4px;
         margin-bottom: 12px;
         border-radius: 999px;
         background: rgba(16, 185, 129, 0.09);
     }
 
+    .category-tabs {
+        --fade-start: 0px;
+        --fade-end: 0px;
+
+        display: flex;
+        gap: 4px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        border-radius: 999px;
+        cursor: grab;
+        mask-image: linear-gradient(to right, transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent);
+    }
+
+    .category-tabs.fade-start {
+        --fade-start: 32px;
+    }
+
+    .category-tabs.fade-end {
+        --fade-end: 32px;
+    }
+
+    .category-tabs.dragging,
+    .category-tabs.dragging .category-tab {
+        cursor: grabbing;
+    }
+
     .category-tab {
-        flex: 1 1 auto;
+        flex: 1 0 auto;
         height: 32px;
         padding: 0 12px;
         border: none;
@@ -127,7 +150,7 @@
         grid-template-columns: 1fr;
     }
 
-    /* List on the left with its scrollbar on the outer edge, info pane on the right */
+    /* Scrolling list on the left, info pane on the right */
     .category-body {
         display: flex;
         gap: 16px;
@@ -137,12 +160,9 @@
     .nutrient-scroll {
         width: 44%;
         flex-shrink: 0;
-        /* Right-to-left moves the scrollbar to the left; the list itself is set back */
-        direction: rtl;
     }
 
     .nutrient-list {
-        direction: ltr;
         padding: 0 8px;
     }
 
@@ -216,7 +236,6 @@
     @media (max-width: 1080px) {
         .nutrient-scroll {
             width: 100%;
-            direction: ltr;
         }
 
         .nutrient-pane {

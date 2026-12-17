@@ -4,8 +4,7 @@ import {
     CATEGORY_NAMES,
     ESSENTIAL_NUTRIENTS,
     LIMIT_CATEGORIES,
-    PRIMARY_CATEGORIES,
-    SECONDARY_CATEGORIES
+    CATEGORY_ORDER
 } from '../../config/categories.ts';
 import { RDA_TARGETS } from '../../config/targets.ts';
 import type { AggregatedNutrients } from '../../services/nutrition.ts';
@@ -23,7 +22,7 @@ interface LowNutrient {
 
 /** Essential nutrients furthest below target, by amount eaten (targets already allow for absorption). */
 function findLowest(totals: AggregatedNutrients): LowNutrient[] {
-    return PRIMARY_CATEGORIES.flatMap(category =>
+    return CATEGORY_ORDER.flatMap(category =>
         (ESSENTIAL_NUTRIENTS[category] ?? []).map(name => {
             const rda = RDA_TARGETS[category][name] ?? 0;
             const percent = rda > 0 ? Math.round(((totals[category][name] ?? 0) / rda) * 100) : 100;
@@ -75,7 +74,7 @@ function createTile(category: CategoryKey, data: PanelData): HTMLButtonElement {
 export function createOverview(data: PanelData): HTMLElement[] {
     const tiles = document.createElement('div');
     tiles.className = 'category-tiles';
-    tiles.append(...[...PRIMARY_CATEGORIES, ...SECONDARY_CATEGORIES].map(category => createTile(category, data)));
+    tiles.append(...CATEGORY_ORDER.map(category => createTile(category, data)));
 
     const hasFood = data.mode === 'single' && (data.totals.general['Calories'] ?? 0) > 0;
     return hasFood ? [createLowList(data.totals), tiles] : [tiles];

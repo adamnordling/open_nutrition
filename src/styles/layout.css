@@ -65,7 +65,7 @@
         margin: 0 auto;
         padding: 12px 24px 40px 24px;
         display: grid;
-        grid-template-columns: 400px 1fr;
+        grid-template-columns: 400px minmax(0, 1fr);
         gap: 22px;
         flex-grow: 1;
         position: relative;
@@ -75,7 +75,7 @@
 
     @media (max-width: 1080px) {
         .app-container {
-            grid-template-columns: 1fr;
+            grid-template-columns: minmax(0, 1fr);
         }
     }
 
