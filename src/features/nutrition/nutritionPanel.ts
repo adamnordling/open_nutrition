@@ -74,7 +74,7 @@ export function renderNutritionPanel(): void {
     const pane = byId('overview-pane');
     byId('panel-scroll')?.classList.toggle('is-split', isSplit);
     setHidden('overview-pane', !isSplit);
-    if (pane && isSplit) fillOverviewPane(pane);
+    if (pane && data.mode === 'single' && isSplit) fillOverviewPane(pane, data.totals);
     else pane?.replaceChildren();
 
     renderCategoryTabs();

@@ -26,3 +26,15 @@ export const CATEGORY_INTROS: Record<CategoryKey, string> = {
     bioactive_enzymes: 'Enzymes such as bromelain and papain that break down protein. Heat destroys them.',
     nucleic_acids_and_purines: 'Genetic material in food. Purines break down to uric acid, which matters if you are prone to gout.'
 };
+
+/** Advice for nutrients that are hard to get enough of from ordinary food. */
+export const HARD_TO_GET: Record<string, string> = {
+    'Vitamin D Total': 'Hard to get from food. Many people need a supplement, especially in winter.',
+    'Vitamin B12': 'Only found naturally in animal foods. Vegans need fortified food or a supplement.',
+    'Vitamin E Total': 'Often low. A handful of sunflower seeds or almonds helps a lot.',
+    Choline: 'Few foods are rich in it. Eggs and liver are the easiest sources.',
+    Iodine: 'Depends on fish, dairy or iodised salt. Without them a supplement may be needed.',
+    Magnesium: 'Often low. Seeds, nuts, legumes and leafy greens help most.',
+    EPA: 'Mostly from oily fish. Without fish, an algae supplement is the usual option.',
+    DHA: 'Mostly from oily fish. Without fish, an algae supplement is the usual option.'
+};

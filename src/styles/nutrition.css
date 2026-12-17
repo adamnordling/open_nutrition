@@ -286,6 +286,44 @@
         box-shadow: none;
     }
 
+    .overview-pane h4 {
+        margin-bottom: 8px;
+    }
+
+    .overview-pane .food-insight-card {
+        margin-bottom: 16px;
+    }
+
+    .day-notes {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-bottom: 16px;
+    }
+
+    .day-note {
+        padding: 8px 10px;
+        border-radius: var(--radius-sm);
+        border-left: 3px solid var(--border-strong);
+        background: var(--surface-solid);
+        font-size: 12px;
+    }
+
+    .day-note p {
+        color: var(--text-secondary);
+        line-height: 1.45;
+    }
+
+    .day-note.is-warning {
+        border-left-color: var(--danger-color);
+        background: var(--danger-bg);
+    }
+
+    .day-note.is-gap {
+        border-left-color: var(--warning-color);
+    }
+
     /* Overview */
     .low-list {
         display: grid;
