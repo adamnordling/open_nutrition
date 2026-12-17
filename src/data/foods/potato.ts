@@ -16,7 +16,7 @@ export const potato: SparseFoodProfile = {
     general: { Calories: 77, Water: 79 },
     organic_acids: { 'Citric Acid': 320, 'Malic Acid': 90, 'Succinic Acid': 12, 'Salicylic Acid': 0.1 },
     carbohydrates: {
-        'Total Carbohydrates': 17,
+        'Total Carbohydrates': 18,
         'Soluble Fiber': 0.8,
         Pectin: 0.4,
         'Insoluble Fiber': 1.4,
@@ -116,7 +116,7 @@ export const potato: SparseFoodProfile = {
         Strontium: 0.4,
         Nickel: 0.5,
         Germanium: 0.01,
-        Rubidium: 2.4,
+        Rubidium: 240,
         Tin: 0.01
     },
     cellular_bioactives: {

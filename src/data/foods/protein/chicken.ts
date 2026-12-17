@@ -1,17 +1,15 @@
-import type { SparseFoodProfile } from '../../types/food.ts';
+import type { SparseFoodProfile } from '../../../types/food.ts';
 
 export const chicken: SparseFoodProfile = {
     id: 'chicken',
     displayName: 'Chicken Breast (Cooked)',
-    aliases: ['chicken', 'chicken breast', 'poultry'],
+    aliases: ['chicken', 'chicken breast', 'poultry', 'kyckling'],
     insights: {
-        family: 'Gallus gallus domesticus (Avian Muscle)',
-        tags: ['Zero FODMAP', 'Lean Bioavailable Protein', 'High Methionine'],
-        superpower:
-            'One of the highest DIAAS protein scores (>1.2) known. Exceptionally dense in branched-chain amino acids (leucine), creatine, and carnosine with negligible intramuscular lipid.',
-        nuance: 'Muscle vs. Bone & Collagen Myth: Boneless/skinless breast is pure muscle meat, high in methionine but nearly devoid of glycine and proline. Pair with glycine/collagen sources to balance methylation.',
-        prepTip:
-            'Cooking bone-in leaches collagen into the meat. If eating skinless breast daily, pair with bone broth.'
+        family: 'Gallus gallus domesticus (poultry)',
+        tags: ['Lean protein', 'Rich in niacin and selenium', 'No carbohydrate'],
+        superpower: 'Very protein-dense with little fat, and a good source of leucine, niacin, B6 and selenium.',
+        nuance: 'Low in iron, zinc and omega-3 compared with darker meats and fish.',
+        prepTip: 'Cook to 74 °C. Resting it and not overcooking keeps it juicy.'
     },
     general: { Calories: 165, Water: 65 },
     lipids: {
@@ -69,9 +67,9 @@ export const chicken: SparseFoodProfile = {
         Retinol: 16,
         'Vitamin B1 (Thiamine)': 0.07,
         'Vitamin B2 (Riboflavin)': 0.12,
-        'Vitamin B3 (Niacin)': 8.5,
+        'Vitamin B3 (Niacin)': 13.7,
         'Vitamin B5 (Pantothenic Acid)': 0.9,
-        'Vitamin B6': 0.4,
+        'Vitamin B6': 0.6,
         'Vitamin B7 (Biotin)': 1.9,
         'Vitamin B9 (Folate DFE)': 4,
         'Vitamin B12': 0.3,
@@ -93,7 +91,7 @@ export const chicken: SparseFoodProfile = {
         Zinc: 1.0,
         Copper: 0.05,
         Manganese: 0.02,
-        Selenium: 22.8,
+        Selenium: 27.6,
         Iodine: 4,
         Chromium: 2,
         Molybdenum: 1.5,
@@ -108,7 +106,7 @@ export const chicken: SparseFoodProfile = {
         Strontium: 0.1,
         Nickel: 1.2,
         Germanium: 0.02,
-        Rubidium: 0.4,
+        Rubidium: 400,
         Tin: 0.01
     },
     cellular_bioactives: {
