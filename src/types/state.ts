@@ -45,6 +45,7 @@ export interface AppState {
     hoveredFood: DietItem | null;
     allCollapsed: boolean;
     collapsedCategories: Record<CategoryKey, boolean>;
+    detailedCategories: Partial<Record<CategoryKey, boolean>>;
     expandedNutrient: string | null;
     mode: 'diet' | 'compare';
     compareSlots: [CompareSlot, CompareSlot];

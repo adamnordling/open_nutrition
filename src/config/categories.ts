@@ -53,3 +53,9 @@ export const CATEGORY_ICONS: Record<CategoryKey, string> = {
     nucleic_acids_and_purines: `<svg class="cat-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h20M7 7l5 5-5 5M17 7l-5 5 5 5"/></svg>`,
     organic_acids: `<svg class="cat-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>`
 };
+
+/** Deepest indent level shown before "Show all" is pressed. Unlisted categories show top level only. */
+export const SHORT_VIEW_DEPTH: Partial<Record<CategoryKey, number>> = {
+    carbohydrates: 1,
+    lipids: 1
+};

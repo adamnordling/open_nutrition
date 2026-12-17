@@ -106,9 +106,10 @@
         </script>
     </head>
     <body>
-        <!-- Hero Section -->
-        <section class="hero-section">
-            <div class="hero-container">
+        <!-- Main Workspace -->
+        <main class="app-container">
+            <section class="left-panel">
+                <header class="intro">
                 <div class="hero-header-row">
                     <picture>
                         <img
@@ -137,12 +138,8 @@
                     Track calories, macros, vitamins, minerals, RDA, AI, UL — and go deeper into antioxidants,
                     bioactives, antinutrients, polyphenols, organic acids, purines, enzymes, biogenic amines and more.
                 </p>
-            </div>
-        </section>
+                </header>
 
-        <!-- Main Workspace -->
-        <main class="app-container">
-            <section class="left-panel">
                 <div class="mode-tabs">
                     <button id="tab-diet" class="tab-btn active" type="button">
                         <svg
@@ -615,7 +612,8 @@
                     </div>
                 </div>
 
-                <!-- Cronometer Dashboard -->
+                <div class="panel-scroll resizable-scroll-container">
+                <!-- Summary Dashboard -->
                 <div id="nutrition-summary-dashboard" class="nutrition-summary-dashboard">
                     <div class="summary-left-col">
                         <div class="summary-rings-panel">
@@ -793,11 +791,12 @@
                     </div>
                 </div>
 
-                <div class="resizable-scroll-container nutrition-grid-wrapper">
+                <div class="nutrition-grid-wrapper">
                     <div id="nutrition-columns" class="nutrition-columns">
                         <div id="column-left" class="nutrition-column"></div>
                         <div id="column-right" class="nutrition-column"></div>
                     </div>
+                </div>
                 </div>
             </section>
         </main>

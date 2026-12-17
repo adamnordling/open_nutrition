@@ -28,6 +28,7 @@ export const state: AppState = {
     hoveredFood: null,
     allCollapsed: true,
     collapsedCategories: Object.fromEntries(ALL_CATEGORIES.map(c => [c, true])) as Record<CategoryKey, boolean>,
+    detailedCategories: {},
     expandedNutrient: null,
     mode: 'diet',
     compareSlots: [

@@ -1,5 +1,5 @@
 import type { CategoryKey } from '../../types/nutrient.ts';
-import { CATEGORY_ICONS, CATEGORY_NAMES } from '../../config/categories.ts';
+import { CATEGORY_ICONS, CATEGORY_NAMES, SHORT_VIEW_DEPTH } from '../../config/categories.ts';
 import { NUTRIENT_UNITS } from '../../config/nutrients.ts';
 import { RDA_TARGETS, UL_TARGETS } from '../../config/targets.ts';
 import { getCategoryProgress, type AggregatedNutrients } from '../../services/nutrition.ts';
@@ -69,7 +69,13 @@ function createDrawer(ctx: RowContext, data: PanelData): Element | null {
 }
 
 function appendNutrientRows(content: HTMLElement, category: CategoryKey, data: PanelData, isLimit: boolean): void {
-    for (const [name, meta] of Object.entries(NUTRIENT_UNITS[category])) {
+    const all = Object.entries(NUTRIENT_UNITS[category]);
+    const depth = SHORT_VIEW_DEPTH[category] ?? 0;
+    const short = all.filter(([, meta]) => !meta.isSubheader && (meta.indent ?? 0) <= depth);
+    const total = all.filter(([, meta]) => !meta.isSubheader).length;
+    const isDetailed = state.detailedCategories[category] ?? false;
+
+    for (const [name, meta] of isDetailed ? all : short) {
         const row = document.createElement('div');
 
         if (meta.isSubheader) {
@@ -104,6 +110,18 @@ function appendNutrientRows(content: HTMLElement, category: CategoryKey, data: P
             if (drawer) content.appendChild(drawer);
         }
     }
+
+    if (short.length < total) {
+        const toggle = document.createElement('button');
+        toggle.type = 'button';
+        toggle.className = 'detail-toggle';
+        toggle.textContent = isDetailed ? 'Show less' : `Show all ${total}`;
+        toggle.addEventListener('click', () => {
+            state.detailedCategories[category] = !isDetailed;
+            renderNutrition();
+        });
+        content.appendChild(toggle);
+    }
 }
 
 export function createCategoryCard(category: CategoryKey, data: PanelData): HTMLDivElement {
@@ -113,6 +131,8 @@ export function createCategoryCard(category: CategoryKey, data: PanelData): HTML
 
     const card = document.createElement('div');
     card.className = `nutrient-category ${isLimit ? 'limit-category' : ''} ${isCollapsed ? 'collapsed' : ''}`;
+
+    card.dataset['category'] = category;
 
     const header = document.createElement('h3');
     header.innerHTML = `
@@ -125,7 +145,7 @@ export function createCategoryCard(category: CategoryKey, data: PanelData): HTML
     `;
 
     const content = document.createElement('div');
-    content.className = `category-content ${isCollapsed ? 'hidden' : ''}`;
+    content.className = `category-content resizable-scroll-container ${isCollapsed ? 'hidden' : ''}`;
     if (!isCollapsed) appendNutrientRows(content, category, data, isLimit);
 
     card.append(header, createProgressBar(category, data, isLimit), content);

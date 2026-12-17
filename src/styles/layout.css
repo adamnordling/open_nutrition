@@ -1,15 +1,6 @@
 @layer layout {
-    .hero-section {
-        position: relative;
-        z-index: 10;
-        max-width: 1440px;
-        width: 100%;
-        margin: 0 auto;
-        padding: 32px 24px 12px 24px;
-    }
-
-    .hero-container {
-        max-width: 900px;
+    .intro {
+        padding: 2px 2px 4px;
     }
 
     .hero-header-row {
@@ -29,7 +20,7 @@
     }
 
     .hero-title {
-        font-size: 36px;
+        font-size: 30px;
         font-weight: 800;
         letter-spacing: -0.035em;
         line-height: 1.1;
@@ -46,15 +37,14 @@
     }
 
     .hero-tagline {
-        font-size: 16px;
+        font-size: 14px;
         font-weight: 600;
         color: var(--text-color);
         margin-bottom: 4px;
     }
 
     .hero-badge {
-        margin-left: 6px;
-        padding: 6px 14px;
+        padding: 5px 12px;
         border-radius: 999px;
         background: var(--card-bg);
         border: 1px solid var(--border-strong);
@@ -64,7 +54,7 @@
     }
 
     .hero-description {
-        font-size: 14px;
+        font-size: 13px;
         color: var(--text-muted);
         line-height: 1.55;
     }
@@ -75,7 +65,7 @@
         margin: 0 auto;
         padding: 12px 24px 40px 24px;
         display: grid;
-        grid-template-columns: 370px 1fr;
+        grid-template-columns: 400px 1fr;
         gap: 22px;
         flex-grow: 1;
         position: relative;
@@ -184,6 +174,68 @@
         gap: 14px;
     }
 
+    /* Desktop: the page itself never scrolls, only the boxes inside it */
+    @media (min-width: 1081px) {
+        body {
+            height: 100dvh;
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .app-container {
+            flex: 1 1 0;
+            min-height: 0;
+            grid-template-rows: minmax(0, 1fr);
+            align-items: stretch;
+            padding-top: 18px;
+            padding-bottom: 12px;
+        }
+
+        .left-panel,
+        .right-panel {
+            min-height: 0;
+        }
+
+        /* Scrolls only on screens too short for the whole column */
+        .left-panel {
+            overflow-y: auto;
+            scrollbar-width: thin;
+            padding: 0 4px;
+        }
+
+        .left-panel > * {
+            flex-shrink: 0;
+        }
+
+        .left-panel > .mode-view {
+            flex: 1 0 auto;
+        }
+
+        .left-panel .diet-card {
+            display: flex;
+            flex-direction: column;
+        }
+
+        #diet-mode-views .diet-card {
+            flex: 1;
+        }
+
+        #diet-mode-views .diet-list-wrapper {
+            flex: 1 1 0;
+            min-height: 80px;
+            max-height: none;
+        }
+
+        .panel-scroll {
+            flex: 1;
+            min-height: 0;
+        }
+
+        #footer-scroll-top {
+            display: none;
+        }
+    }
+
     /* Footer */
     .app-footer {
         position: relative;
@@ -191,7 +243,7 @@
         width: 100%;
         max-width: 1440px;
         margin: 0 auto;
-        padding: 0 24px 24px;
+        padding: 0 24px 10px;
     }
 
     .footer-container {
@@ -200,7 +252,7 @@
         justify-content: space-between;
         align-items: center;
         gap: 12px;
-        padding-top: 18px;
+        padding-top: 10px;
         border-top: 1px solid var(--border-strong);
         font-size: 13px;
         color: var(--text-muted);
@@ -244,9 +296,5 @@
         color: var(--primary-hover);
     }
 
-    @media (max-width: 768px) {
-        .hero-badge {
-            margin-left: 0;
-        }
-    }
+    @media (max-width: 768px) {    }
 }

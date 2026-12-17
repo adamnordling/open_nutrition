@@ -27,13 +27,27 @@ function collectData(): PanelData {
     return { mode: 'single', totals: calculateAggregate(items) };
 }
 
+function categoryLists(): [string, Element][] {
+    return [...document.querySelectorAll<HTMLElement>('.nutrient-category')].flatMap((card): [string, Element][] => {
+        const list = card.querySelector('.category-content');
+        const category = card.dataset['category'];
+        return list && category ? [[category, list]] : [];
+    });
+}
+
 export function renderNutritionPanel(): void {
     const data = collectData();
     if (data.mode === 'single') renderSummaryDashboard(data.totals);
     setText('toggle-all-btn', state.allCollapsed ? 'Expand All' : 'Collapse All');
 
+    const scrolled = new Map(categoryLists().map(([category, list]) => [category, list.scrollTop]));
+
     byId('column-left')?.replaceChildren(...leftColumnLayout.map(c => createCategoryCard(c, data)));
     byId('column-right')?.replaceChildren(...rightColumnLayout.map(c => createCategoryCard(c, data)));
+
+    categoryLists().forEach(([category, list]) => {
+        list.scrollTop = scrolled.get(category) ?? 0;
+    });
 }
 
 export function initNutritionPanel(): void {
