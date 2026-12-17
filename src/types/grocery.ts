@@ -1,4 +1,4 @@
-import type { FoodProfile } from './food.types.js';
+import type { FoodProfile } from './food.ts';
 
 export interface ParsedIngredient {
     name: string;
@@ -7,7 +7,6 @@ export interface ParsedIngredient {
 
 export interface ParsedNutrition {
     Calories: number;
-    EnergyKj: number;
     Fat: number;
     SaturatedFat: number;
     Carbs: number;

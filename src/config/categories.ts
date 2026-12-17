@@ -1,4 +1,4 @@
-import type { CategoryKey } from '../types/nutrient.types.js';
+import type { CategoryKey } from '../types/nutrient.ts';
 
 export const leftColumnLayout: CategoryKey[] = [
     'general',

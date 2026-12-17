@@ -1,0 +1,17 @@
+/* Layer order decides which rules win. Each file wraps itself in its layer. */
+@layer reset, tokens, layout, components, utilities;
+
+@import './tokens.css';
+@import './base.css';
+@import './layout.css';
+@import './summary.css';
+@import './nutrition.css';
+@import './week-bar.css';
+@import './food-picker.css';
+@import './diet-list.css';
+@import './insight-card.css';
+@import './modal.css';
+@import './toast.css';
+@import './import.css';
+@import './comparison.css';
+@import './utilities.css';

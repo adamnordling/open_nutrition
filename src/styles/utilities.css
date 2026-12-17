@@ -1,0 +1,6 @@
+/* Highest layer, so it beats component display rules */
+@layer utilities {
+    .hidden {
+        display: none;
+    }
+}

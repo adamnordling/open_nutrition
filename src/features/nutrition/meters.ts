@@ -1,0 +1,44 @@
+interface MeterOptions {
+    value: number;
+    rda: number;
+    ul: number;
+    unit: string;
+    fillColor: string;
+    /** Set for comparison meters: a colored label above the bar. Must already be HTML-safe. */
+    label?: string;
+}
+
+/** A 0 → RDA → UL scale with a marker at the current value. */
+export function createMeter({ value, rda, ul, unit, fillColor, label }: MeterOptions): string {
+    // Without a UL the scale still needs headroom past the RDA; `|| 1` avoids dividing by zero
+    const upper = ul || rda * 1.5;
+    const scale = upper * 1.35 || 1;
+    const rdaPct = (rda / scale) * 100;
+    const ulPct = (upper / scale) * 100;
+    const markerPct = Math.min(100, (value / scale) * 100);
+    const gradient = `linear-gradient(to right, #78909c 0%, #78909c ${rdaPct}%, ${fillColor} ${rdaPct}%, ${fillColor} ${ulPct}%, #e67e22 ${ulPct}%, #e67e22 100%)`;
+    const slotLabel = label
+        ? `<span class="compare-slot-label" style="left: 0; transform: none; font-weight: bold; color: ${fillColor};">${label}</span>`
+        : '';
+
+    return `
+        <div class="detailed-meter-container ${label ? 'compare-slot-meter' : ''}">
+            <div class="meter-labels-top">
+                ${slotLabel}
+                ${ul > 0 ? `<span class="ul-label" style="left: ${ulPct}%">UL: ${ul} ${unit}</span>` : ''}
+            </div>
+            <div class="meter-bar-wrapper">
+                <div class="meter-marker" style="left: ${markerPct}%">▼</div>
+                <div class="meter-bar" style="background: ${gradient}">
+                    <div class="meter-tick zero" style="left: 0%"></div>
+                    ${rda > 0 ? `<div class="meter-tick rda" style="left: ${rdaPct}%"></div>` : ''}
+                    ${ul > 0 ? `<div class="meter-tick ul" style="left: ${ulPct}%"></div>` : ''}
+                </div>
+            </div>
+            <div class="meter-labels-bottom">
+                <span class="zero-label" style="left: 0%">0</span>
+                ${rda > 0 ? `<span class="rda-label" style="left: ${rdaPct}%">RDA: ${rda} ${unit}</span>` : ''}
+            </div>
+        </div>
+    `;
+}

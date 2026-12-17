@@ -1,8 +1,9 @@
-import type { FoodProfile, SparseFoodProfile } from '../types/food.types.js';
-import type { CategoryKey } from '../types/nutrient.types.js';
-import { NUTRIENT_UNITS } from '../config/units.js';
-import { chicken } from './foods/chicken.js';
-import { potato } from './foods/potato.js';
+import type { FoodProfile, SparseFoodProfile } from '../types/food.ts';
+import type { CategoryKey } from '../types/nutrient.ts';
+import { NUTRIENT_UNITS } from '../config/nutrients.ts';
+import { readCustomFoods, writeCustomFoods } from '../services/storage.ts';
+import { chicken } from './foods/chicken.ts';
+import { potato } from './foods/potato.ts';
 
 export function createFood(sparse: SparseFoodProfile): FoodProfile {
     const profile: FoodProfile = {
@@ -50,24 +51,10 @@ export const FOOD_DATABASE: Record<string, FoodProfile> = {
     potato: createFood(potato)
 };
 
-const CUSTOM_FOODS_KEY = 'open_nutrition_custom_foods';
-
-function readCustomFoods(): Record<string, FoodProfile> {
-    try {
-        return JSON.parse(localStorage.getItem(CUSTOM_FOODS_KEY) ?? '{}') as Record<string, FoodProfile>;
-    } catch {
-        return {};
-    }
-}
-
 /** Registers an imported food and stores it, so logged items still resolve after a reload. */
 export function addCustomFood(food: FoodProfile): void {
     FOOD_DATABASE[food.id] = food;
-    try {
-        localStorage.setItem(CUSTOM_FOODS_KEY, JSON.stringify({ ...readCustomFoods(), [food.id]: food }));
-    } catch {
-        // Storage full or blocked: the food still works until reload
-    }
+    writeCustomFoods({ ...readCustomFoods(), [food.id]: food });
 }
 
 Object.assign(FOOD_DATABASE, readCustomFoods());

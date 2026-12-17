@@ -1,11 +1,10 @@
-import type { ParsedIngredient, ParsedNutrition, ExtractedProduct } from '../types/grocery.types.js';
-import type { FoodProfile } from '../types/food.types.js';
-import { createFood, FOOD_DATABASE } from '../data/index.js';
+import type { ParsedIngredient, ParsedNutrition, ExtractedProduct } from '../types/grocery.ts';
+import type { FoodProfile } from '../types/food.ts';
+import { createFood, FOOD_DATABASE } from '../data/foodDatabase.ts';
 
-function parseSwedishFloat(val: unknown): number {
-    if (typeof val === 'number') return val;
+function parseSwedishFloat(val: string | undefined): number {
     if (!val) return 0;
-    const cleaned = String(val)
+    const cleaned = val
         .replace(/\s/g, '')
         .replace(',', '.')
         .replace(/[^0-9.]/g, '');
@@ -24,7 +23,7 @@ export function htmlToText(html: string): string {
     return [title, doc.body.textContent].join('\n');
 }
 
-export function parseIngredients(rawText: string): ParsedIngredient[] {
+function parseIngredients(rawText: string): ParsedIngredient[] {
     if (!rawText) return [];
 
     const ingBlockMatch = rawText.match(
@@ -35,7 +34,7 @@ export function parseIngredients(rawText: string): ParsedIngredient[] {
     const cleanText = targetText.replace(/\.\s*$/, '').trim();
     const parts = cleanText.split(/[,•;]/);
     const results: ParsedIngredient[] = [];
-    const percentRegex = /([a-zA-ZåäöÅÄÖ\s\(\)\-]+?)\s*(\d+(?:[.,]\d+)?)\s*%/;
+    const percentRegex = /([a-zA-ZåäöÅÄÖ\s()-]+?)\s*(\d+(?:[.,]\d+)?)\s*%/;
 
     for (const part of parts) {
         const trimmed = part.trim();
@@ -51,7 +50,7 @@ export function parseIngredients(rawText: string): ParsedIngredient[] {
     return results;
 }
 
-export function parseNutritionDeclaration(text: string): ParsedNutrition {
+function parseNutritionDeclaration(text: string): ParsedNutrition {
     const raw = text.replace(/&nbsp;/g, ' ');
     const findMatch = (regex: RegExp): number => {
         const m = raw.match(regex);
@@ -62,7 +61,6 @@ export function parseNutritionDeclaration(text: string): ParsedNutrition {
         Calories:
             findMatch(/Energi\s*(?:\(kcal\))?[:\s\t]+(\d+(?:[.,]\d+)?)\s*kcal/i) ||
             findMatch(/(\d+(?:[.,]\d+)?)\s*kcal/i),
-        EnergyKj: findMatch(/Energi\s*(?:\(kJ\))?[:\s\t]+(\d+(?:[.,]\d+)?)\s*kJ/i),
         Fat: findMatch(/Fett[:\s\t]+(\d+(?:[.,]\d+)?)\s*g/i),
         SaturatedFat: findMatch(/Varav\s+mättat\s+fett[:\s\t]+(\d+(?:[.,]\d+)?)\s*g/i),
         Carbs: findMatch(/Kolhydrat(?:er)?[:\s\t]+(\d+(?:[.,]\d+)?)\s*g/i),
@@ -98,7 +96,7 @@ export function extractProductFromText(rawInput: string, sourceHint = ''): Extra
     if (firstLine && !/^(ingredienser|näringsvärde|näringsdeklaration)/i.test(firstLine)) {
         title = firstLine;
     } else {
-        title = sourceHint.replace(/^https?:\/\/[^\/]+\//, '').split('/')[0] || 'Imported Food';
+        title = sourceHint.replace(/^https?:\/\/[^/]+\//, '').split('/')[0] || 'Imported Food';
     }
 
     const ingredients = parseIngredients(rawInput);

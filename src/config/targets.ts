@@ -1,4 +1,4 @@
-import type { TargetsConfig } from '../types/nutrient.types.js';
+import type { TargetsConfig } from '../types/nutrient.ts';
 
 export const RDA_TARGETS: TargetsConfig = {
     general: { Calories: 2000, Water: 2500, Alcohol: 0, Caffeine: 100, Theobromine: 200, Ash: 10 },

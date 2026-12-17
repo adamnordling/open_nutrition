@@ -1,4 +1,4 @@
-import type { SparseFoodProfile } from '../../types/food.types.js';
+import type { SparseFoodProfile } from '../../types/food.ts';
 
 export const potato: SparseFoodProfile = {
     id: 'potato',

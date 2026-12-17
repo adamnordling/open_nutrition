@@ -1,78 +1,78 @@
-// src/state/store.ts
-import type { DayOfWeek, WeekData, CompareSlot, DietItem, DayData } from '../types/state.types';
-import type { CategoryKey } from '../types/nutrient.types';
-import { leftColumnLayout, rightColumnLayout } from '../config/layout';
+import type { CategoryKey } from '../types/nutrient.ts';
+import type { AppState, DayData, DayOfWeek, DietItem, WeekData } from '../types/state.ts';
+import { leftColumnLayout, rightColumnLayout } from '../config/categories.ts';
+import { readActiveWeek, writeActiveWeek } from '../services/storage.ts';
 
 export const DAYS: DayOfWeek[] = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-
-export interface AppState {
-    currentDay: DayOfWeek;
-    weekData: WeekData;
-    selectedMealId: string | null;
-    selectedFoodId: number | null;
-    hoveredMealId: string | null;
-    hoveredFood: DietItem | null;
-    allCollapsed: boolean;
-    collapsedCategories: Record<CategoryKey, boolean>;
-    expandedNutrient: string | null;
-    mode: 'diet' | 'compare';
-    compareSlots: [CompareSlot, CompareSlot];
-}
+export const ALL_CATEGORIES: CategoryKey[] = [...leftColumnLayout, ...rightColumnLayout];
+export const QUICK_LOG_ID = 'quick_log';
 
 const emptyDay = (): DayData => ({ unassigned: [], meals: [] });
 
+export const emptyWeek = (): WeekData => ({
+    Mon: emptyDay(),
+    Tue: emptyDay(),
+    Wed: emptyDay(),
+    Thu: emptyDay(),
+    Fri: emptyDay(),
+    Sat: emptyDay(),
+    Sun: emptyDay()
+});
+
 export const state: AppState = {
     currentDay: 'Mon',
-    weekData: {
-        Mon: emptyDay(),
-        Tue: emptyDay(),
-        Wed: emptyDay(),
-        Thu: emptyDay(),
-        Fri: emptyDay(),
-        Sat: emptyDay(),
-        Sun: emptyDay()
-    },
+    weekData: readActiveWeek() ?? emptyWeek(),
     selectedMealId: null,
     selectedFoodId: null,
     hoveredMealId: null,
     hoveredFood: null,
     allCollapsed: true,
-    collapsedCategories: {} as Record<CategoryKey, boolean>,
+    collapsedCategories: Object.fromEntries(ALL_CATEGORIES.map(c => [c, true])) as Record<CategoryKey, boolean>,
     expandedNutrient: null,
     mode: 'diet',
     compareSlots: [
-        { id: 'slot1', parsed: null, color: '#0072b2', displayName: 'Item A' },
-        { id: 'slot2', parsed: null, color: '#e69f00', displayName: 'Item B' }
+        { parsed: null, color: '#0072b2', displayName: 'Item A' },
+        { parsed: null, color: '#e69f00', displayName: 'Item B' }
     ]
 };
 
-[...leftColumnLayout, ...rightColumnLayout].forEach(cat => {
-    state.collapsedCategories[cat] = true;
-});
-
-const stored = localStorage.getItem('open_nutrition_active_week');
-if (stored) {
-    try {
-        state.weekData = JSON.parse(stored) as WeekData;
-    } catch {
-        // fallback
-    }
+export function persistActiveWeek(): void {
+    writeActiveWeek(state.weekData);
 }
 
-export function persistActiveWeek(): void {
-    try {
-        localStorage.setItem('open_nutrition_active_week', JSON.stringify(state.weekData));
-    } catch {
-        // fallback
-    }
+export function clearSelection(): void {
+    state.selectedMealId = null;
+    state.selectedFoodId = null;
 }
 
 export function getCurrentDayData(): DayData {
-    return state.weekData[state.currentDay] ?? emptyDay();
+    return state.weekData[state.currentDay];
 }
 
-export function getAllCurrentDayItems(): DietItem[] {
+function getAllCurrentDayItems(): DietItem[] {
     const day = getCurrentDayData();
-    const mealItems = day.meals.flatMap(m => m.items);
-    return [...day.unassigned, ...mealItems];
+    return [...day.unassigned, ...day.meals.flatMap(m => m.items)];
+}
+
+/** What the nutrition panel should show: hover beats lock, lock beats the whole day. */
+export function getActiveContext(): { items: DietItem[]; label: string } {
+    const day = getCurrentDayData();
+    const allItems = getAllCurrentDayItems();
+
+    if (state.hoveredFood) {
+        return { items: [state.hoveredFood], label: `Preview: ${state.hoveredFood.displayName}` };
+    }
+
+    const lockedFood = allItems.find(i => i.id === state.selectedFoodId);
+    if (lockedFood) return { items: [lockedFood], label: `Locked: ${lockedFood.displayName}` };
+
+    const hoveredMeal = day.meals.find(m => m.id === state.hoveredMealId);
+    if (hoveredMeal) return { items: hoveredMeal.items, label: `Preview: ${hoveredMeal.name}` };
+
+    if (state.selectedMealId === QUICK_LOG_ID) return { items: day.unassigned, label: 'Locked: Quick Log' };
+
+    const lockedMeal = day.meals.find(m => m.id === state.selectedMealId);
+    if (lockedMeal) return { items: lockedMeal.items, label: `Locked: ${lockedMeal.name}` };
+
+    return { items: allItems, label: `${state.currentDay} Summary (${allItems.length} foods)` };
 }

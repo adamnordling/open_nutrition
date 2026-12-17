@@ -1,0 +1,24 @@
+@layer components {
+    .app-toast {
+        position: fixed;
+        bottom: 24px;
+        left: 50%;
+        transform: translateX(-50%) translateY(0);
+        background: #0f172a;
+        color: #ffffff;
+        padding: 9px 16px;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 500;
+        box-shadow: var(--shadow-lg);
+        z-index: 1100;
+        transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        opacity: 1;
+    }
+
+    .app-toast.hidden {
+        opacity: 0;
+        transform: translateX(-50%) translateY(12px);
+        pointer-events: none;
+    }
+}

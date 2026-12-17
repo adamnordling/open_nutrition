@@ -1,4 +1,4 @@
-import type { CategoryKey, NutrientRecord } from './nutrient.types.js';
+import type { CategoryKey, NutrientRecord } from './nutrient.ts';
 
 export interface BioInsights {
     family?: string;

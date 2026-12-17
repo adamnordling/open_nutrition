@@ -19,7 +19,6 @@ export interface NutrientMeta {
     defaultAbsorb?: number;
     indent?: number;
     isSubheader?: boolean;
-    noTarget?: boolean;
     label?: string;
 }
 

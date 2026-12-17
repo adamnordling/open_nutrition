@@ -1,3 +1,5 @@
+import type { CategoryKey } from './nutrient.ts';
+
 export type DayOfWeek = 'Mon' | 'Tue' | 'Wed' | 'Thu' | 'Fri' | 'Sat' | 'Sun';
 
 export interface DietItem {
@@ -21,7 +23,6 @@ export interface DayData {
 export type WeekData = Record<DayOfWeek, DayData>;
 
 export interface CompareSlot {
-    id: 'slot1' | 'slot2';
     parsed: DietItem | null;
     color: string;
     displayName: string;
@@ -31,4 +32,20 @@ export interface SavedPlan {
     name: string;
     date: string;
     data: WeekData;
+}
+
+export type SlotIndex = 0 | 1;
+
+export interface AppState {
+    currentDay: DayOfWeek;
+    weekData: WeekData;
+    selectedMealId: string | null;
+    selectedFoodId: number | null;
+    hoveredMealId: string | null;
+    hoveredFood: DietItem | null;
+    allCollapsed: boolean;
+    collapsedCategories: Record<CategoryKey, boolean>;
+    expandedNutrient: string | null;
+    mode: 'diet' | 'compare';
+    compareSlots: [CompareSlot, CompareSlot];
 }

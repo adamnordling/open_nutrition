@@ -1,0 +1,49 @@
+// The only module that touches localStorage. Changing a key orphans users' saved data.
+import type { FoodProfile } from '../types/food.ts';
+import type { SavedPlan, WeekData } from '../types/state.ts';
+
+const KEYS = {
+    activeWeek: 'open_nutrition_active_week',
+    savedWeeks: 'open_nutrition_saved_weeks',
+    customFoods: 'open_nutrition_custom_foods'
+} as const;
+
+function read(key: string): unknown {
+    try {
+        return JSON.parse(localStorage.getItem(key) ?? 'null');
+    } catch {
+        return null;
+    }
+}
+
+function write(key: string, value: unknown): void {
+    try {
+        localStorage.setItem(key, JSON.stringify(value));
+    } catch {
+        // Storage full or blocked: the app keeps working until reload
+    }
+}
+
+export function readActiveWeek(): WeekData | null {
+    return read(KEYS.activeWeek) as WeekData | null;
+}
+
+export function writeActiveWeek(week: WeekData): void {
+    write(KEYS.activeWeek, week);
+}
+
+export function readSavedPlans(): Record<string, SavedPlan> {
+    return (read(KEYS.savedWeeks) ?? {}) as Record<string, SavedPlan>;
+}
+
+export function writeSavedPlans(plans: Record<string, SavedPlan>): void {
+    write(KEYS.savedWeeks, plans);
+}
+
+export function readCustomFoods(): Record<string, FoodProfile> {
+    return (read(KEYS.customFoods) ?? {}) as Record<string, FoodProfile>;
+}
+
+export function writeCustomFoods(foods: Record<string, FoodProfile>): void {
+    write(KEYS.customFoods, foods);
+}
