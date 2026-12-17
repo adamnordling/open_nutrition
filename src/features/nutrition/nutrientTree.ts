@@ -12,7 +12,7 @@ export interface NutrientNode {
 }
 
 /** Turns a category's flat, indented list into rows that know their parents. */
-function getNodes(category: CategoryKey): NutrientNode[] {
+export function getNodes(category: CategoryKey): NutrientNode[] {
     const open: NutrientNode[] = [];
 
     return Object.entries(NUTRIENT_UNITS[category]).map(([name, meta]) => {
@@ -42,21 +42,11 @@ function sortByImportance(category: CategoryKey, nodes: NutrientNode[]): Nutrien
     return [...nodes].sort((a, b) => rank(a) - rank(b));
 }
 
-/** Rows to show, split into two columns that are read top to bottom, left one first. */
-export function getColumns(category: CategoryKey, selected: string | null): [NutrientNode[], NutrientNode[]] {
+/** Rows to show: the listed ones, plus the sub-rows of the selected group. */
+export function getVisibleNodes(category: CategoryKey, selected: string | null): NutrientNode[] {
     const nodes = sortByImportance(category, getNodes(category));
     const active = nodes.find(node => node.name === selected);
     const opened = new Set(active ? [...active.parents, active.name] : []);
-    const isOpen = (name: string): boolean => ALWAYS_OPEN_GROUPS.has(name);
 
-    // The split is made on the closed list, so opening a row never moves others to the other column
-    const closed = nodes.filter(node => node.parents.every(isOpen)).map(node => node.name);
-    const left = new Set(closed.slice(0, Math.ceil(closed.length / 2)));
-    const visible = nodes.filter(node => node.parents.every(name => isOpen(name) || opened.has(name)));
-    const inLeft = (node: NutrientNode): boolean => {
-        const anchor = [node.name, ...[...node.parents].reverse()].find(name => closed.includes(name));
-        return anchor !== undefined && left.has(anchor);
-    };
-
-    return [visible.filter(inLeft), visible.filter(node => !inLeft(node))];
+    return nodes.filter(node => node.parents.every(name => ALWAYS_OPEN_GROUPS.has(name) || opened.has(name)));
 }

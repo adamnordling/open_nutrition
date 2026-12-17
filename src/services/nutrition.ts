@@ -7,7 +7,7 @@ import { FOOD_DATABASE } from '../data/foodDatabase.ts';
 /** Totals per category. Each nutrient also has a `<name>_absorbed` entry. */
 export type AggregatedNutrients = Record<CategoryKey, Record<string, number>>;
 
-function getNutrientValue(item: DietItem, category: CategoryKey, nutrient: string): number {
+export function getNutrientValue(item: DietItem, category: CategoryKey, nutrient: string): number {
     const baseValue = FOOD_DATABASE[item.foodKey]?.[category][nutrient] ?? 0;
     return baseValue * (item.amount / 100);
 }

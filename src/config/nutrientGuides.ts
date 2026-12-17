@@ -1,0 +1,27 @@
+import type { CategoryKey } from '../types/nutrient.ts';
+
+export interface NutrientGuide {
+    does: string;
+    low: string;
+    high: string;
+    tips: string;
+    foods: string;
+}
+
+/** Shown in the info panel while no nutrient is selected. */
+export const CATEGORY_INTROS: Record<CategoryKey, string> = {
+    vitamins: 'Vitamins are compounds the body needs in small amounts and mostly cannot make itself. A, D, E and K dissolve in fat: they are absorbed with fat and stored, so too much can build up. Vitamin C and the B vitamins dissolve in water: most are stored poorly, so they are needed regularly. B12 is the exception and is stored for years.',
+    minerals: 'Minerals are elements from soil and water that build bone, carry nerve signals, move oxygen and run enzymes. Some are needed in grams, others in micrograms. They often compete for absorption, and plant compounds such as phytate and oxalate can hold on to them.',
+    proteins_and_aminos: 'Protein is built from amino acids. Nine are essential and must come from food. The rest the body can make, though sometimes not enough of them.',
+    lipids: 'Fats carry energy, form cell membranes and help absorb vitamins A, D, E and K. Omega-3 and omega-6 are essential. Trans fat is best kept as low as possible.',
+    carbohydrates: 'Carbohydrates are the main quick fuel. Starch and sugars are digested for energy, while fibre mostly passes on to the gut, where bacteria ferment part of it.',
+    general: 'Energy, water and the everyday compounds that do not belong to another group.',
+    cellular_bioactives: 'Compounds involved in how cells make energy and protect themselves. They are not vitamins, and most have no official intake target.',
+    antioxidants: 'Mostly plant compounds, such as polyphenols. Their effects in the body are still being studied, and the targets here are not official recommendations.',
+    organic_acids: 'Acids that give fruit and fermented food their sour taste. There are no official intake targets.',
+    antinutrients: 'Plant compounds that can reduce how much of a mineral or protein you absorb. Soaking, sprouting, fermenting and cooking lower many of them. In moderate amounts they are not a problem for most people.',
+    biogenic_amines: 'Formed when protein foods age or ferment. Some people react to histamine or tyramine, and tyramine matters for people on MAO inhibitors.',
+    myconutrients_and_adaptogens: 'Compounds from mushrooms and traditional herbs. Evidence in humans is limited, and there are no official targets.',
+    bioactive_enzymes: 'Enzymes such as bromelain and papain that break down protein. Heat destroys them.',
+    nucleic_acids_and_purines: 'Genetic material in food. Purines break down to uric acid, which matters if you are prone to gout.'
+};

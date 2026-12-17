@@ -1,4 +1,6 @@
 import { NUTRIENT_ANALYTICS, type NutrientSourceItem } from '../../config/nutrientInfo.ts';
+import { MINERAL_GUIDES } from '../../config/mineralGuides.ts';
+import { VITAMIN_GUIDES } from '../../config/vitaminGuides.ts';
 import { escapeHtml } from '../../utils/html.ts';
 import { formatAmount } from '../../utils/format.ts';
 import { createMeter } from './meters.ts';
@@ -17,6 +19,26 @@ export interface DrawerSlot {
 }
 
 const NO_DESCRIPTION = 'No description added yet.';
+
+const GUIDES = { ...VITAMIN_GUIDES, ...MINERAL_GUIDES };
+
+function aboutHtml(name: string): string {
+    const guide = GUIDES[name];
+    const description = NUTRIENT_ANALYTICS[name]?.description;
+    const intro = [guide?.does, description].filter(Boolean).join('\n\n') || NO_DESCRIPTION;
+    const sections = guide
+        ? [
+              ['If you get too little', guide.low],
+              ['If you get too much', guide.high],
+              ['Getting the most from it', guide.tips],
+              ['Good sources', guide.foods]
+          ]
+              .map(([title, text]) => `<h5>${title}</h5><p>${text}</p>`)
+              .join('')
+        : '';
+
+    return `<p class="detail-description">${intro}</p><div class="guide">${sections}</div>`;
+}
 
 function sourceList(title: string, sources: NutrientSourceItem[]): string {
     const items = sources
@@ -39,7 +61,7 @@ export function createAnalysisHtml({ name, rda, ul, unit }: DrawerNutrient, valu
         <div class="nutrient-details-panel">
             <p class="intake-summary">${summary}</p>
             ${createMeter({ value, rda, ul, unit, fillColor: '#10b981' })}
-            <p class="detail-description">${details?.description ?? NO_DESCRIPTION}</p>
+            ${aboutHtml(name)}
             ${sources}
         </div>
     `;
@@ -62,7 +84,7 @@ export function createComparisonHtml({ name, rda, ul, unit }: DrawerNutrient, sl
     return `
         <div class="nutrient-details-panel">
             <div class="compare-meters-wrapper">${meters}</div>
-            <p class="detail-description">${NUTRIENT_ANALYTICS[name]?.description ?? `${name} comparison across loaded dietary inputs.`}</p>
+            ${aboutHtml(name)}
         </div>
     `;
 }

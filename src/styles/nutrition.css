@@ -78,33 +78,6 @@
         margin-left: auto;
     }
 
-    .nutrient-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        column-gap: 24px;
-        align-items: start;
-        margin-top: 10px;
-        padding: 0 8px;
-    }
-
-    @media (max-width: 700px) {
-        .nutrient-grid {
-            grid-template-columns: minmax(0, 1fr);
-        }
-    }
-
-    .nutrient-details-panel {
-        background-color: var(--surface-muted);
-        border: 1px solid var(--border-color);
-        border-radius: var(--radius-md);
-        padding: 12px;
-        margin: 4px 0 10px;
-    }
-
-    .nutrient-details-panel .sources-container {
-        grid-template-columns: 1fr;
-    }
-
     .cat-icon-svg {
         width: 28px;
         height: 28px;
@@ -148,6 +121,125 @@
     .limit-category .cat-icon-svg {
         background: var(--danger-bg);
         stroke: var(--danger-color);
+    }
+
+    .nutrient-pane .sources-container {
+        grid-template-columns: 1fr;
+    }
+
+    /* List on the left with its scrollbar on the outer edge, info pane on the right */
+    .category-body {
+        display: flex;
+        gap: 16px;
+        margin-top: 12px;
+    }
+
+    .nutrient-scroll {
+        width: 44%;
+        flex-shrink: 0;
+        /* Right-to-left moves the scrollbar to the left; the list itself is set back */
+        direction: rtl;
+    }
+
+    .nutrient-list {
+        direction: ltr;
+        padding: 0 8px;
+    }
+
+    .nutrient-pane {
+        flex: 1;
+        min-width: 0;
+        padding: 16px;
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-md);
+        background: var(--surface-muted);
+    }
+
+    .nutrient-pane header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .nutrient-pane h4 {
+        font-size: 17px;
+        font-weight: 700;
+        color: var(--text-color);
+    }
+
+    .details-close {
+        border: none;
+        background: none;
+        color: var(--text-muted);
+        font-size: 22px;
+        line-height: 1;
+        cursor: pointer;
+    }
+
+    .pane-hint {
+        font-size: 12px;
+        color: var(--text-muted);
+    }
+
+    .guide h5 {
+        margin: 12px 0 3px;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--primary-dark);
+    }
+
+    .guide p {
+        font-size: 13px;
+        line-height: 1.55;
+        color: var(--text-secondary);
+    }
+
+    @media (min-width: 1081px) {
+        .is-category,
+        .category-view {
+            height: 100%;
+        }
+
+        .category-view {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .category-body {
+            flex: 1;
+            min-height: 0;
+        }
+    }
+
+    /* On narrow screens the list takes the width and a selected nutrient opens as a bottom sheet */
+    @media (max-width: 1080px) {
+        .nutrient-scroll {
+            width: 100%;
+            direction: ltr;
+        }
+
+        .nutrient-pane {
+            display: none;
+        }
+
+        .nutrient-pane.has-selection {
+            display: block;
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 900;
+            max-height: 70vh;
+            background: var(--surface-solid);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* A backdrop filter would trap the fixed sheet inside the card */
+        .right-panel.card {
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+        }
     }
 
     /* Overview */

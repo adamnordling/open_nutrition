@@ -29,6 +29,38 @@ function collectData(): PanelData {
     return { mode: 'single', totals: calculateAggregate(items) };
 }
 
+interface ScrollState {
+    key: string;
+    list: number;
+    pane: number;
+}
+
+/** Where the category view is scrolled to, keyed by what it shows. */
+function readScroll(): ScrollState {
+    const view = document.querySelector<HTMLElement>('#panel-content .category-view');
+    return {
+        key: view?.dataset['category'] ?? '',
+        list: view?.querySelector('.nutrient-scroll')?.scrollTop ?? 0,
+        pane: view?.querySelector('.nutrient-pane')?.scrollTop ?? 0
+    };
+}
+
+let paneSubject = '';
+
+function restoreScroll(before: ScrollState): void {
+    const view = document.querySelector<HTMLElement>('#panel-content .category-view');
+    const list = view?.querySelector('.nutrient-scroll');
+    const pane = view?.querySelector('.nutrient-pane');
+    const subject = state.selectedNutrient?.name ?? '';
+
+    if (view?.dataset['category'] === before.key) {
+        if (list) list.scrollTop = before.list;
+        // A newly opened nutrient starts at the top
+        if (pane && subject === paneSubject) pane.scrollTop = before.pane;
+    }
+    paneSubject = subject;
+}
+
 export function renderNutritionPanel(): void {
     const data = collectData();
     const isOverview = state.view === 'overview';
@@ -37,9 +69,12 @@ export function renderNutritionPanel(): void {
     setHidden('nutrition-summary-dashboard', !isOverview || data.mode !== 'single');
 
     renderCategoryTabs();
+    const scroll = readScroll();
+    byId('panel-content')?.classList.toggle('is-category', !isOverview);
     byId('panel-content')?.replaceChildren(
         ...(state.view === 'overview' ? createOverview(data) : [createCategoryView(state.view, data)])
     );
+    restoreScroll(scroll);
 }
 
 function closeDescription(): void {
