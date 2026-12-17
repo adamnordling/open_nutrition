@@ -3,7 +3,7 @@
     .app-modal-backdrop {
         position: fixed;
         inset: 0;
-        background: rgba(15, 23, 42, 0.45);
+        background: rgba(6, 40, 30, 0.42);
         backdrop-filter: blur(4px);
         display: flex;
         align-items: center;
@@ -14,13 +14,13 @@
     }
 
     .app-modal-card {
-        background: #ffffff;
+        background: var(--surface-solid);
         border: 1px solid var(--border-color);
-        border-radius: 12px;
+        border-radius: var(--radius-lg);
         box-shadow: var(--shadow-lg);
         width: 100%;
         max-width: 380px;
-        padding: 18px;
+        padding: 20px;
         display: flex;
         flex-direction: column;
         gap: 12px;
@@ -122,7 +122,7 @@
         padding: 8px 10px;
         border: 1px solid var(--border-color);
         border-radius: 6px;
-        background: #f8fafc;
+        background: var(--surface-muted);
     }
 
     .saved-plan-name {

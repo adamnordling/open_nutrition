@@ -25,7 +25,7 @@ function sourceList(title: string, sources: NutrientSourceItem[]): string {
     return `<div class="sources-list"><h5>${title}</h5>${items}</div>`;
 }
 
-export function createAnalysisHtml({ name, rda, ul, unit }: DrawerNutrient, value: number): string {
+export function createAnalysisHtml({ name, rda, ul, unit }: DrawerNutrient, value: number, summary: string): string {
     const details = NUTRIENT_ANALYTICS[name];
     let sources = '';
 
@@ -38,7 +38,8 @@ export function createAnalysisHtml({ name, rda, ul, unit }: DrawerNutrient, valu
     return `
         <div class="nutrient-details-panel">
             <h4>${name} Analysis</h4>
-            ${createMeter({ value, rda, ul, unit, fillColor: '#2ecc71' })}
+            <p class="intake-summary">${summary}</p>
+            ${createMeter({ value, rda, ul, unit, fillColor: '#10b981' })}
             <p class="detail-description">${details?.description ?? NO_DESCRIPTION}</p>
             ${sources}
         </div>

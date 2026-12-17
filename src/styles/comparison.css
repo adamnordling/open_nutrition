@@ -60,7 +60,7 @@
         transform: scale(1.15);
     }
     .color-dot.active {
-        border-color: #0f172a;
+        border-color: var(--text-color);
         box-shadow: 0 0 0 2px white inset;
     }
 
@@ -84,8 +84,10 @@
 
     .compare-vals {
         display: flex;
-        align-items: center;
+        align-items: baseline;
         gap: 6px;
+        font-weight: 650;
+        font-variant-numeric: tabular-nums;
     }
 
     .vs-divider {
@@ -93,11 +95,6 @@
         font-size: max(9px, var(--fs-min, 0px));
         text-transform: uppercase;
         font-weight: bold;
-    }
-
-    .target-val {
-        color: var(--text-muted);
-        font-size: max(11px, var(--fs-min, 0px));
     }
 
     .category-progress-bar.compare-category-bar {
@@ -145,8 +142,8 @@
         text-align: right;
         white-space: nowrap;
         flex-shrink: 0;
-        width: 70px;
-        font-family: var(--font-mono);
+        width: 40px;
+        font-variant-numeric: tabular-nums;
     }
 
     .compare-meters-wrapper {

@@ -16,7 +16,7 @@ export function createMeter({ value, rda, ul, unit, fillColor, label }: MeterOpt
     const rdaPct = (rda / scale) * 100;
     const ulPct = (upper / scale) * 100;
     const markerPct = Math.min(100, (value / scale) * 100);
-    const gradient = `linear-gradient(to right, #78909c 0%, #78909c ${rdaPct}%, ${fillColor} ${rdaPct}%, ${fillColor} ${ulPct}%, #e67e22 ${ulPct}%, #e67e22 100%)`;
+    const gradient = `linear-gradient(to right, #b7cfc4 0%, #b7cfc4 ${rdaPct}%, ${fillColor} ${rdaPct}%, ${fillColor} ${ulPct}%, #e8973a ${ulPct}%, #e8973a 100%)`;
     const slotLabel = label
         ? `<span class="compare-slot-label" style="left: 0; transform: none; font-weight: bold; color: ${fillColor};">${label}</span>`
         : '';

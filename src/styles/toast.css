@@ -4,7 +4,7 @@
         bottom: 24px;
         left: 50%;
         transform: translateX(-50%) translateY(0);
-        background: #0f172a;
+        background: var(--text-color);
         color: #ffffff;
         padding: 9px 16px;
         border-radius: 8px;

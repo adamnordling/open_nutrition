@@ -6,7 +6,7 @@ import { getCategoryProgress, type AggregatedNutrients } from '../../services/nu
 import { ALL_CATEGORIES, state } from '../../state/store.ts';
 import { renderNutrition } from '../../app/render.ts';
 import { createAnalysisHtml, createComparisonHtml } from './analysisDrawer.ts';
-import { compareRowHtml, readNutrient, singleRowHtml, type CompareSide, type RowContext } from './nutrientRow.ts';
+import { compareRowHtml, intakeSummary, readNutrient, singleRowHtml, type CompareSide, type RowContext } from './nutrientRow.ts';
 
 export type PanelData =
     { mode: 'single'; totals: AggregatedNutrients } | { mode: 'compare'; sides: [CompareSide, CompareSide] };
@@ -56,7 +56,11 @@ function createDrawer(ctx: RowContext, data: PanelData): Element | null {
     const template = document.createElement('template');
     template.innerHTML =
         data.mode === 'single'
-            ? createAnalysisHtml(nutrient, absorbed(data.totals))
+            ? createAnalysisHtml(
+                  nutrient,
+                  absorbed(data.totals),
+                  intakeSummary(...readNutrient(data.totals, ctx.category, ctx.name), nutrient.unit)
+              )
             : createComparisonHtml(
                   nutrient,
                   data.sides.map(({ label, color, totals }) => ({ label, color, value: absorbed(totals) }))

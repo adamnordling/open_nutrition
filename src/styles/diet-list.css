@@ -16,7 +16,7 @@
     }
 
     .add-meal-btn {
-        background: #f8fafc;
+        background: var(--surface-muted);
         border: 1px dashed var(--border-color);
         border-radius: 6px;
         padding: 3px 10px;
@@ -59,7 +59,7 @@
     }
 
     .diet-item:hover {
-        background-color: #f8fafc;
+        background-color: var(--surface-muted);
     }
     .diet-item.selected {
         background-color: var(--primary-light);
@@ -83,7 +83,7 @@
     .diet-unit-breakdown {
         font-size: max(11px, var(--fs-min, 0px));
         color: var(--text-muted);
-        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
     }
 
     .remove-btn {
@@ -104,7 +104,7 @@
     }
 
     .meal-group-card {
-        background: #fafcfb;
+        background: var(--surface-muted);
         border: 1px solid var(--border-color);
         border-radius: 8px;
         margin-bottom: 8px;
@@ -123,7 +123,7 @@
         justify-content: space-between;
         align-items: center;
         padding: 7px 10px;
-        background: #f1f5f9;
+        background: var(--surface-muted);
         cursor: pointer;
         user-select: none;
     }
@@ -145,7 +145,7 @@
 
     .meal-cals-badge {
         font-size: max(10px, var(--fs-min, 0px));
-        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
         color: var(--text-muted);
     }
 
@@ -162,9 +162,9 @@
     }
 
     .quick-log-card {
-        background: #ffffff;
-        border: 1px dashed var(--border-color);
-        border-radius: 8px;
+        background: var(--surface-solid);
+        border: 1px dashed var(--border-strong);
+        border-radius: var(--radius-sm);
         margin-bottom: 8px;
         overflow: hidden;
         transition: all 0.15s ease;
@@ -182,7 +182,7 @@
         justify-content: space-between;
         align-items: center;
         padding: 7px 10px;
-        background: #f8fafc;
+        background: var(--surface-muted);
         cursor: pointer;
         user-select: none;
     }
@@ -197,7 +197,7 @@
 
     .quick-log-cals {
         font-size: max(10px, var(--fs-min, 0px));
-        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
         color: var(--text-muted);
     }
 }

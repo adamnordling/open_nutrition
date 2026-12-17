@@ -36,6 +36,12 @@
         background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
     }
 
+    button,
+    input,
+    textarea {
+        color: inherit;
+    }
+
     .resizable-scroll-container {
         overflow-y: auto;
         border-radius: 6px;
@@ -47,7 +53,7 @@
     }
 
     .resizable-scroll-container::-webkit-scrollbar-thumb {
-        background: #cbd5e1;
+        background: var(--border-strong);
         border-radius: 4px;
     }
 

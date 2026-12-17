@@ -1,12 +1,11 @@
 @layer tokens {
     :root {
-        --bg-color: #fbfdfc;
-        --card-bg: #ffffff;
-        --card-hover: #f8faf9;
-        --text-color: #0f172a;
-        --text-secondary: #475569;
-        --text-muted: #64748b;
-        --text-subtle: #94a3b8;
+        --bg-color: #fbfefc;
+        --card-bg: rgba(255, 255, 255, 0.78);
+        --text-color: #0c2a20;
+        --text-secondary: #3d5a50;
+        --text-muted: #5f7a70;
+        --text-subtle: #8ba79c;
 
         --primary-color: #10b981;
         --primary-hover: #059669;
@@ -14,8 +13,8 @@
         --primary-light: #ecfdf5;
         --primary-border: rgba(16, 185, 129, 0.25);
 
-        --border-color: #e2e8f0;
-        --border-subtle: #f1f5f9;
+        --border-color: #d9ece3;
+        --border-subtle: #e9f4ee;
 
         --danger-color: #ef4444;
         --danger-bg: #fef2f2;
@@ -23,15 +22,21 @@
 
         --warning-color: #f59e0b;
 
-        --info-color: #3b82f6;
+        --info-color: #0d9488;
 
-        --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.03);
-        --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.03);
-        --shadow-md: 0 8px 24px -4px rgba(0, 0, 0, 0.06), 0 3px 8px -2px rgba(0, 0, 0, 0.03);
-        --shadow-lg: 0 16px 32px -6px rgba(0, 0, 0, 0.08), 0 6px 12px -3px rgba(0, 0, 0, 0.04);
+        --shadow-xs: 0 1px 2px rgba(6, 78, 59, 0.05);
+        --shadow-sm: 0 1px 2px rgba(6, 78, 59, 0.04), 0 4px 14px -6px rgba(6, 78, 59, 0.10);
+        --shadow-md: 0 2px 4px rgba(6, 78, 59, 0.04), 0 12px 28px -10px rgba(6, 78, 59, 0.18);
+        --shadow-lg: 0 24px 48px -16px rgba(6, 78, 59, 0.28);
 
-        --font-stack: -apple-system, BlinkMacSystemFont, 'Segoe UI Variable Text', 'Segoe UI', Roboto, sans-serif;
-        --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        --surface-solid: #ffffff;
+        --surface-muted: #f1f9f5;
+        --track: #e4f1ea;
+        --border-strong: #bfdfd0;
+        --radius-sm: 8px;
+        --radius-md: 14px;
+        --radius-lg: 18px;
+        --font-stack: 'Segoe UI Variable Display', 'Segoe UI Variable Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     }
 
     @media (max-width: 768px) {
