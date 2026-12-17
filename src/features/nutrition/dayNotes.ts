@@ -1,18 +1,16 @@
 // Warnings and gaps for what is logged, shown beside the overview.
 import type { CategoryKey } from '../../types/nutrient.ts';
 import { CATEGORY_ORDER, ESSENTIAL_NUTRIENTS, LIMIT_NUTRIENTS } from '../../config/categories.ts';
-import { MINERAL_GUIDES } from '../../config/mineralGuides.ts';
+import { NUTRIENT_GUIDES, parseSources } from '../../config/guides/index.ts';
 import { HARD_TO_GET } from '../../config/nutrientGuides.ts';
 import { NUTRIENT_UNITS } from '../../config/nutrients.ts';
 import { RDA_TARGETS, REFERENCE_TARGETS, UL_TARGETS } from '../../config/targets.ts';
-import { VITAMIN_GUIDES } from '../../config/vitaminGuides.ts';
 import type { AggregatedNutrients } from '../../services/nutrition.ts';
 import { formatIntake } from './amount.ts';
 
 /** Share of the target under which a nutrient counts as missing. */
 const LOW_SHARE = 0.5;
 const MAX_GAPS = 6;
-const GUIDES = { ...VITAMIN_GUIDES, ...MINERAL_GUIDES };
 
 interface Note {
     title: string;
@@ -57,7 +55,10 @@ function findGaps(totals: AggregatedNutrients): Note[] {
             .sort((a, b) => Number(b.name in HARD_TO_GET) - Number(a.name in HARD_TO_GET) || a.share - b.share)
             .slice(0, MAX_GAPS)
             .map(({ name, share }) => {
-                const sources = GUIDES[name]?.foods;
+                const sources = parseSources(NUTRIENT_GUIDES[name]?.sources)
+                    .slice(0, 4)
+                    .map(source => source.food)
+                    .join(', ');
                 return {
                     title: `Missing ${name} (${Math.round(share * 100)}%)`,
                     text: HARD_TO_GET[name] ?? (sources ? `Good sources: ${sources}` : '')

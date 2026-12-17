@@ -1,6 +1,5 @@
-import { NUTRIENT_ANALYTICS, type NutrientSourceItem } from '../../config/nutrientInfo.ts';
-import { MINERAL_GUIDES } from '../../config/mineralGuides.ts';
-import { VITAMIN_GUIDES } from '../../config/vitaminGuides.ts';
+import { NUTRIENT_GUIDES, parseSources } from '../../config/guides/index.ts';
+import { NUTRIENT_UNITS } from '../../config/nutrients.ts';
 import { escapeHtml } from '../../utils/html.ts';
 import { formatIntake } from './amount.ts';
 import { createMeter } from './meters.ts';
@@ -22,49 +21,51 @@ export interface DrawerSlot {
 
 const NO_DESCRIPTION = 'No description added yet.';
 
-const GUIDES = { ...VITAMIN_GUIDES, ...MINERAL_GUIDES };
+const UNITS = Object.fromEntries(
+    Object.values(NUTRIENT_UNITS).flatMap(compounds => Object.entries(compounds).map(([name, meta]) => [name, meta.unit]))
+);
 
-function aboutHtml(name: string): string {
-    const guide = GUIDES[name];
-    const description = NUTRIENT_ANALYTICS[name]?.description;
-    const intro = [guide?.does, description].filter(Boolean).join('\n\n') || NO_DESCRIPTION;
-    const sections = guide
-        ? [
-              ['If you get too little', guide.low],
-              ['If you get too much', guide.high],
-              ['Getting the most from it', guide.tips],
-              ['Good sources', guide.foods]
-          ]
-              .map(([title, text]) => `<h5>${title}</h5><p>${text}</p>`)
-              .join('')
-        : '';
-
-    return `<p class="detail-description">${intro}</p><div class="guide">${sections}</div>`;
+function sourceList(title: string, list: string | undefined, unit: string): string {
+    const items = parseSources(list)
+        .map(({ food, amount }) => {
+            const value = amount === undefined ? '' : `<span>${amount} ${unit}</span>`;
+            return `<div class="source-item"><span>${food}</span>${value}</div>`;
+        })
+        .join('');
+    return items ? `<div class="sources-list"><h5>${title}</h5>${items}</div>` : '';
 }
 
-function sourceList(title: string, sources: NutrientSourceItem[]): string {
-    const items = sources
-        .map(s => `<div class="source-item"><span>${s.food}</span><span>${s.amount}</span></div>`)
+/** The guide text and food lists. All of it is the app's own config, so none needs escaping. */
+function aboutHtml(name: string): string {
+    const guide = NUTRIENT_GUIDES[name];
+    if (!guide) return `<p class="detail-description">${NO_DESCRIPTION}</p>`;
+
+    const unit = UNITS[name] ?? '';
+    const sections = [
+        ['If you get too little', guide.low],
+        ['If you get too much', guide.high],
+        ['Good to know', guide.tips]
+    ]
+        .map(([title, text]) => (text ? `<h5>${title ?? ''}</h5><p>${text}</p>` : ''))
         .join('');
-    return `<div class="sources-list"><h5>${title}</h5>${items}</div>`;
+    const measured = parseSources(guide.sources).some(source => source.amount !== undefined);
+    const lists =
+        sourceList(measured ? 'Top sources per 100 g' : 'Where it is found', guide.sources, unit) +
+        sourceList('Lowest per 100 g', guide.lowest, unit);
+
+    return `
+        <p class="detail-description">${guide.about}</p>
+        <div class="guide">${sections}</div>
+        <div class="sources-container single-column">${lists}</div>
+    `;
 }
 
 export function createAnalysisHtml({ name, rda, ul, unit, isLimit, isReference }: DrawerNutrient, value: number, summary: string): string {
-    const details = NUTRIENT_ANALYTICS[name];
-    let sources = '';
-
-    if (details) {
-        const left = sourceList(details.sourcesTitleLeft ?? 'Highest Sources', details.sourcesLeft);
-        const right = details.sourcesRight ? sourceList(details.sourcesTitleRight ?? '', details.sourcesRight) : '';
-        sources = `<div class="sources-container ${right ? '' : 'single-column'}">${left}${right}</div>`;
-    }
-
     return `
         <div class="nutrient-details-panel">
             <p class="intake-summary">${summary}</p>
             ${rda > 0 ? createMeter({ value, rda, ul, unit, isLimit, isReference, fillColor: '#10b981' }) : ''}
             ${aboutHtml(name)}
-            ${sources}
         </div>
     `;
 }

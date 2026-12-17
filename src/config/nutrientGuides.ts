@@ -1,13 +1,5 @@
 import type { CategoryKey } from '../types/nutrient.ts';
 
-export interface NutrientGuide {
-    does: string;
-    low: string;
-    high: string;
-    tips: string;
-    foods: string;
-}
-
 /** Shown in the info panel while no nutrient is selected. */
 export const CATEGORY_INTROS: Record<CategoryKey, string> = {
     vitamins: 'Vitamins are compounds the body needs in small amounts and mostly cannot make itself. A, D, E and K dissolve in fat: they are absorbed with fat and stored, so too much can build up. Vitamin C and the B vitamins dissolve in water: most are stored poorly, so they are needed regularly. B12 is the exception and is stored for years.',
