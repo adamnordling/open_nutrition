@@ -6,12 +6,13 @@ interface MeterOptions {
     fillColor: string;
     /** The target is a maximum, so everything past it is a warning. */
     isLimit: boolean;
+    isReference: boolean;
     /** Set for comparison meters: a colored label above the bar. Must already be HTML-safe. */
     label?: string;
 }
 
 /** A 0 → RDA → UL scale with a marker at the current value. */
-export function createMeter({ value, rda, ul, unit, fillColor, isLimit, label }: MeterOptions): string {
+export function createMeter({ value, rda, ul, unit, fillColor, isLimit, isReference, label }: MeterOptions): string {
     // Without a UL the scale still needs headroom past the RDA; `|| 1` avoids dividing by zero
     const upper = isLimit ? rda : ul || rda * 1.5;
     const scale = upper * 1.35 || 1;
@@ -41,7 +42,7 @@ export function createMeter({ value, rda, ul, unit, fillColor, isLimit, label }:
             </div>
             <div class="meter-labels-bottom">
                 <span class="zero-label" style="left: 0%">0</span>
-                ${rda > 0 ? `<span class="rda-label" style="left: ${rdaPct}%">${isLimit ? 'Max' : 'RDA'}: ${rda} ${unit}</span>` : ''}
+                ${rda > 0 ? `<span class="rda-label" style="left: ${rdaPct}%">${isReference ? 'Reference' : isLimit ? 'Max' : 'RDA'}: ${rda} ${unit}</span>` : ''}
             </div>
         </div>
     `;

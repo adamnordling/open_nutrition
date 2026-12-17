@@ -1,5 +1,6 @@
 import type { CategoryKey } from '../../types/nutrient.ts';
-import { CATEGORY_ICONS, CATEGORY_NAMES, LIMIT_CATEGORIES } from '../../config/categories.ts';
+import { CATEGORY_NAMES, LIMIT_CATEGORIES } from '../../config/categories.ts';
+import { CATEGORY_ICONS } from '../../config/icons.ts';
 import { state } from '../../state/store.ts';
 import { progressBadgeHtml, progressBarsHtml } from './categoryProgress.ts';
 import { fillPane } from './nutrientPane.ts';

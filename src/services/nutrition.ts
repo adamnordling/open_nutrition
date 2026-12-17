@@ -1,7 +1,7 @@
 import type { CategoryKey } from '../types/nutrient.ts';
 import type { DietItem } from '../types/state.ts';
 import { NUTRIENT_UNITS } from '../config/nutrients.ts';
-import { RDA_TARGETS } from '../config/targets.ts';
+import { RDA_TARGETS, REFERENCE_TARGETS } from '../config/targets.ts';
 import { LIMIT_CATEGORIES, LIMIT_NUTRIENTS, SUMMED_NUTRIENTS } from '../config/categories.ts';
 import { FOOD_DATABASE } from '../data/foodDatabase.ts';
 
@@ -44,18 +44,21 @@ export function calculateAggregate(items: DietItem[]): AggregatedNutrients {
 }
 
 export function getCategoryProgress(category: CategoryKey, totals: AggregatedNutrients): number | null {
-    let targeted = 0;
-    let percentageSum = 0;
+    const average = (targets: Record<string, number>): number | null => {
+        let targeted = 0;
+        let percentageSum = 0;
 
-    for (const [name, meta] of Object.entries(NUTRIENT_UNITS[category])) {
-        if (meta.isSubheader) continue;
-        const rda = RDA_TARGETS[category][name] ?? 0;
-        // Limit categories measure against maximums, the others only against goals
-        if (rda <= 0 || LIMIT_NUTRIENTS.has(name) !== LIMIT_CATEGORIES.has(category)) continue;
+        for (const [name, meta] of Object.entries(NUTRIENT_UNITS[category])) {
+            const target = targets[name] ?? 0;
+            // Limit categories measure against maximums, the others only against goals
+            if (meta.isSubheader || target <= 0 || LIMIT_NUTRIENTS.has(name) !== LIMIT_CATEGORIES.has(category)) continue;
 
-        percentageSum += Math.min(100, ((totals[category][name] ?? 0) / rda) * 100);
-        targeted++;
-    }
+            percentageSum += Math.min(100, ((totals[category][name] ?? 0) / target) * 100);
+            targeted++;
+        }
 
-    return targeted === 0 ? null : Math.round(percentageSum / targeted);
+        return targeted === 0 ? null : Math.round(percentageSum / targeted);
+    };
+
+    return average(RDA_TARGETS[category]) ?? average(REFERENCE_TARGETS[category]);
 }

@@ -1,5 +1,6 @@
 import type { PanelView } from '../../types/state.ts';
 import { CATEGORY_NAMES, CATEGORY_ORDER } from '../../config/categories.ts';
+import { CATEGORY_ICONS } from '../../config/icons.ts';
 import { state } from '../../state/store.ts';
 import { renderNutrition } from '../../app/render.ts';
 import { byId } from '../../utils/dom.ts';
@@ -17,7 +18,7 @@ function createTab(view: PanelView, label: string): HTMLButtonElement {
     const tab = document.createElement('button');
     tab.type = 'button';
     tab.className = 'category-tab';
-    tab.textContent = label;
+    tab.innerHTML = `${CATEGORY_ICONS[view]}<span>${label}</span>`;
     tab.classList.toggle('active', state.view === view);
     tab.addEventListener('click', () => {
         showView(view);

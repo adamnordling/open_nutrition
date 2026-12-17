@@ -1,7 +1,7 @@
 import type { AggregatedNutrients } from '../../services/nutrition.ts';
 import type { CategoryKey, NutrientMeta } from '../../types/nutrient.ts';
 import { ALWAYS_OPEN_GROUPS, DIMMED_NUTRIENTS, LIMIT_NUTRIENTS } from '../../config/categories.ts';
-import { RDA_TARGETS, UL_TARGETS } from '../../config/targets.ts';
+import { RDA_TARGETS, REFERENCE_TARGETS, UL_TARGETS } from '../../config/targets.ts';
 import { state } from '../../state/store.ts';
 import { renderNutrition } from '../../app/render.ts';
 import type { NutrientNode } from './nutrientTree.ts';
@@ -15,6 +15,8 @@ export interface RowContext {
     rda: number;
     ul: number;
     isLimit: boolean;
+    /** The target is an unofficial reference value. */
+    isReference: boolean;
 }
 
 export interface CompareSide {
@@ -38,8 +40,8 @@ const percentOf = (value: number, rda: number): number => (rda > 0 ? (value / rd
 /** Nutrients with neither a goal nor a maximum show an amount and no bar. */
 const isInfoOnly = ({ rda, isLimit }: RowContext): boolean => rda <= 0 && !isLimit;
 
-function targetHtml({ meta, rda, isLimit }: RowContext): string {
-    return `<span class="nutrient-target">/ ${isLimit ? 'max ' : ''}${rda} ${meta.unit ?? ''}</span>`;
+function targetHtml({ meta, rda, isLimit, isReference }: RowContext): string {
+    return `<span class="nutrient-target">/ ${isLimit ? 'max ' : ''}${isReference ? '~' : ''}${rda} ${meta.unit === 'level' ? '' : (meta.unit ?? '')}</span>`;
 }
 
 function nameHtml({ category, name }: RowContext): string {
@@ -155,9 +157,10 @@ export function createNutrientRow(category: CategoryKey, node: NutrientNode, dat
         category,
         name,
         meta,
-        rda: RDA_TARGETS[category][name] ?? 0,
+        rda: RDA_TARGETS[category][name] ?? REFERENCE_TARGETS[category][name] ?? 0,
         ul: UL_TARGETS[category][name] ?? 0,
-        isLimit: LIMIT_NUTRIENTS.has(name)
+        isLimit: LIMIT_NUTRIENTS.has(name),
+        isReference: RDA_TARGETS[category][name] === undefined
     };
     const selected = state.selectedNutrient;
     const isSelected = selected?.category === category && selected.name === name;

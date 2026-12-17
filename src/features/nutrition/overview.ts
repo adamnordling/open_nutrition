@@ -1,11 +1,11 @@
 import type { CategoryKey } from '../../types/nutrient.ts';
 import {
-    CATEGORY_ICONS,
     CATEGORY_NAMES,
     ESSENTIAL_NUTRIENTS,
     LIMIT_CATEGORIES,
     CATEGORY_ORDER
 } from '../../config/categories.ts';
+import { CATEGORY_ICONS } from '../../config/icons.ts';
 import { RDA_TARGETS } from '../../config/targets.ts';
 import type { AggregatedNutrients } from '../../services/nutrition.ts';
 import { progressBadgeHtml, progressBarsHtml } from './categoryProgress.ts';

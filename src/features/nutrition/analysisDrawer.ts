@@ -11,6 +11,7 @@ export interface DrawerNutrient {
     ul: number;
     unit: string;
     isLimit: boolean;
+    isReference: boolean;
 }
 
 export interface DrawerSlot {
@@ -48,7 +49,7 @@ function sourceList(title: string, sources: NutrientSourceItem[]): string {
     return `<div class="sources-list"><h5>${title}</h5>${items}</div>`;
 }
 
-export function createAnalysisHtml({ name, rda, ul, unit, isLimit }: DrawerNutrient, value: number, summary: string): string {
+export function createAnalysisHtml({ name, rda, ul, unit, isLimit, isReference }: DrawerNutrient, value: number, summary: string): string {
     const details = NUTRIENT_ANALYTICS[name];
     let sources = '';
 
@@ -61,14 +62,14 @@ export function createAnalysisHtml({ name, rda, ul, unit, isLimit }: DrawerNutri
     return `
         <div class="nutrient-details-panel">
             <p class="intake-summary">${summary}</p>
-            ${rda > 0 ? createMeter({ value, rda, ul, unit, isLimit, fillColor: '#10b981' }) : ''}
+            ${rda > 0 ? createMeter({ value, rda, ul, unit, isLimit, isReference, fillColor: '#10b981' }) : ''}
             ${aboutHtml(name)}
             ${sources}
         </div>
     `;
 }
 
-export function createComparisonHtml({ name, rda, ul, unit, isLimit }: DrawerNutrient, slots: DrawerSlot[]): string {
+export function createComparisonHtml({ name, rda, ul, unit, isLimit, isReference }: DrawerNutrient, slots: DrawerSlot[]): string {
     // Without a target there is no scale to draw, so the amounts are listed
     const meters = slots
         .map(({ label, color, value }) => {
@@ -81,6 +82,7 @@ export function createComparisonHtml({ name, rda, ul, unit, isLimit }: DrawerNut
                 ul,
                 unit,
                 isLimit,
+                isReference,
                 fillColor: color,
                 label: heading
             });

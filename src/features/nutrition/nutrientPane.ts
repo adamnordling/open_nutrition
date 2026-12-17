@@ -2,7 +2,7 @@
 import type { CategoryKey } from '../../types/nutrient.ts';
 import { CATEGORY_NAMES, LIMIT_NUTRIENTS } from '../../config/categories.ts';
 import { CATEGORY_INTROS } from '../../config/nutrientGuides.ts';
-import { RDA_TARGETS, UL_TARGETS } from '../../config/targets.ts';
+import { RDA_TARGETS, REFERENCE_TARGETS, UL_TARGETS } from '../../config/targets.ts';
 import { getNutrientValue, type AggregatedNutrients } from '../../services/nutrition.ts';
 import { getActiveContext, state } from '../../state/store.ts';
 import { renderNutrition } from '../../app/render.ts';
@@ -40,11 +40,21 @@ function contributorsHtml(category: CategoryKey, name: string, unit: string): st
 
 function nutrientHtml(category: CategoryKey, name: string, data: PanelData): string {
     const unit = getNodes(category).find(node => node.name === name)?.meta.unit ?? '';
-    const nutrient = { name, rda: RDA_TARGETS[category][name] ?? 0, ul: UL_TARGETS[category][name] ?? 0, unit, isLimit: LIMIT_NUTRIENTS.has(name) };
+    const official = RDA_TARGETS[category][name];
+    const nutrient = {
+        name,
+        rda: official ?? REFERENCE_TARGETS[category][name] ?? 0,
+        ul: UL_TARGETS[category][name] ?? 0,
+        unit,
+        isLimit: LIMIT_NUTRIENTS.has(name),
+        isReference: official === undefined
+    };
     const eaten = (totals: AggregatedNutrients): number => readNutrient(totals, category, name)[0];
-    const note = isEstimate(category, name)
-        ? '<p class="pane-hint">≈ Rough estimate: few foods have measured values.</p>'
-        : '';
+    const notes = [
+        isEstimate(category, name) ? '≈ Rough estimate: few foods have measured values.' : '',
+        nutrient.isReference && nutrient.rda > 0 ? '~ Unofficial reference value, not a recommendation.' : ''
+    ];
+    const note = notes.map(text => (text ? `<p class="pane-hint">${text}</p>` : '')).join('');
 
     if (data.mode === 'compare') {
         const slots = data.sides.map(({ label, color, totals }) => ({ label, color, value: eaten(totals) }));
