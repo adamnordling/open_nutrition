@@ -1,10 +1,10 @@
 import type { CategoryKey } from '../../types/nutrient.ts';
-import { CATEGORY_ICONS, CATEGORY_NAMES, SHORT_VIEW_DEPTH } from '../../config/categories.ts';
-import { NUTRIENT_UNITS } from '../../config/nutrients.ts';
+import { ALWAYS_OPEN_GROUPS, CATEGORY_ICONS, CATEGORY_NAMES } from '../../config/categories.ts';
 import { RDA_TARGETS, UL_TARGETS } from '../../config/targets.ts';
 import { getCategoryProgress, type AggregatedNutrients } from '../../services/nutrition.ts';
-import { ALL_CATEGORIES, state } from '../../state/store.ts';
+import { state } from '../../state/store.ts';
 import { renderNutrition } from '../../app/render.ts';
+import { getVisibleNodes } from './nutrientTree.ts';
 import { createAnalysisHtml, createComparisonHtml } from './analysisDrawer.ts';
 import { compareRowHtml, intakeSummary, readNutrient, singleRowHtml, type CompareSide, type RowContext } from './nutrientRow.ts';
 
@@ -69,13 +69,17 @@ function createDrawer(ctx: RowContext, data: PanelData): Element | null {
 }
 
 function appendNutrientRows(content: HTMLElement, category: CategoryKey, data: PanelData, isLimit: boolean): void {
-    const all = Object.entries(NUTRIENT_UNITS[category]);
-    const depth = SHORT_VIEW_DEPTH[category] ?? 0;
-    const short = all.filter(([, meta]) => !meta.isSubheader && (meta.indent ?? 0) <= depth);
-    const total = all.filter(([, meta]) => !meta.isSubheader).length;
-    const isDetailed = state.detailedCategories[category] ?? false;
+    const prefix = `${category}_`;
+    const selected = state.expandedNutrient?.startsWith(prefix) ? state.expandedNutrient.slice(prefix.length) : null;
+    // An opened group's analysis waits until its sub-rows are listed, so they appear right under the click
+    let pending: { indent: number; drawer: Element } | null = null;
 
-    for (const [name, meta] of isDetailed ? all : short) {
+    for (const { name, meta, children } of getVisibleNodes(category, selected)) {
+        if (pending && (meta.isSubheader || (meta.indent ?? 0) <= pending.indent)) {
+            content.appendChild(pending.drawer);
+            pending = null;
+        }
+
         const row = document.createElement('div');
 
         if (meta.isSubheader) {
@@ -93,44 +97,39 @@ function appendNutrientRows(content: HTMLElement, category: CategoryKey, data: P
             ul: UL_TARGETS[category][name] ?? 0,
             isLimit
         };
-        const key = `${category}_${name}`;
+        const key = `${prefix}${name}`;
+        const isSelected = state.expandedNutrient === key;
+        const isGroup = children > 0 && !ALWAYS_OPEN_GROUPS.has(name);
 
         row.className = `nutrient-row clickable-row ${meta.indent ? `indent-${meta.indent}` : ''}`;
         row.innerHTML = data.mode === 'single' ? singleRowHtml(ctx, data.totals) : compareRowHtml(ctx, data.sides);
+        if (isGroup && !isSelected) {
+            const count = document.createElement('span');
+            count.className = 'sub-count';
+            count.textContent = `+${children}`;
+            row.querySelector('.nutrient-name')?.append(count);
+        }
         row.addEventListener('click', e => {
             if (e.target instanceof Element && e.target.closest('.rda-container')) return;
-            e.stopPropagation();
-            state.expandedNutrient = state.expandedNutrient === key ? null : key;
+            state.expandedNutrient = isSelected ? null : key;
             renderNutrition();
         });
         content.appendChild(row);
 
-        if (state.expandedNutrient === key) {
-            const drawer = createDrawer(ctx, data);
-            if (drawer) content.appendChild(drawer);
-        }
+        const drawer = isSelected ? createDrawer(ctx, data) : null;
+        if (drawer && isGroup) pending = { indent: meta.indent ?? 0, drawer };
+        else if (drawer) content.appendChild(drawer);
     }
 
-    if (short.length < total) {
-        const toggle = document.createElement('button');
-        toggle.type = 'button';
-        toggle.className = 'detail-toggle';
-        toggle.textContent = isDetailed ? 'Show less' : `Show all ${total}`;
-        toggle.addEventListener('click', () => {
-            state.detailedCategories[category] = !isDetailed;
-            renderNutrition();
-        });
-        content.appendChild(toggle);
-    }
+    if (pending) content.appendChild(pending.drawer);
 }
 
 export function createCategoryCard(category: CategoryKey, data: PanelData): HTMLDivElement {
-    const isCollapsed = state.collapsedCategories[category];
     const isLimit = category === 'antinutrients' || category === 'biogenic_amines';
     const badge = progressBadge(category, data);
 
     const card = document.createElement('div');
-    card.className = `nutrient-category ${isLimit ? 'limit-category' : ''} ${isCollapsed ? 'collapsed' : ''}`;
+    card.className = `nutrient-category ${isLimit ? 'limit-category' : ''}`;
 
     card.dataset['category'] = category;
 
@@ -141,20 +140,12 @@ export function createCategoryCard(category: CategoryKey, data: PanelData): HTML
             <span>${CATEGORY_NAMES[category]}</span>
             ${badge ? `<span class="cat-progress-badge">${badge}</span>` : ''}
         </span>
-        <span class="toggle-icon">▼</span>
     `;
 
     const content = document.createElement('div');
-    content.className = `category-content resizable-scroll-container ${isCollapsed ? 'hidden' : ''}`;
-    if (!isCollapsed) appendNutrientRows(content, category, data, isLimit);
+    content.className = 'category-content resizable-scroll-container';
+    appendNutrientRows(content, category, data, isLimit);
 
     card.append(header, createProgressBar(category, data, isLimit), content);
-    card.addEventListener('click', e => {
-        if (e.target instanceof Element && e.target.closest('.category-content')) return;
-        state.collapsedCategories[category] = !isCollapsed;
-        state.allCollapsed = ALL_CATEGORIES.every(c => state.collapsedCategories[c]);
-        renderNutrition();
-    });
-
     return card;
 }

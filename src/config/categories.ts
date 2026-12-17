@@ -54,8 +54,5 @@ export const CATEGORY_ICONS: Record<CategoryKey, string> = {
     organic_acids: `<svg class="cat-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>`
 };
 
-/** Deepest indent level shown before "Show all" is pressed. Unlisted categories show top level only. */
-export const SHORT_VIEW_DEPTH: Partial<Record<CategoryKey, number>> = {
-    carbohydrates: 1,
-    lipids: 1
-};
+/** Groups whose sub-rows are always listed. Other sub-rows appear when their parent is opened. */
+export const ALWAYS_OPEN_GROUPS: ReadonlySet<string> = new Set(['Total Carbohydrates', 'Total Fat', 'Total Protein']);

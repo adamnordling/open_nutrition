@@ -1,8 +1,8 @@
 import type { SlotIndex } from '../../types/state.ts';
 import { leftColumnLayout, rightColumnLayout } from '../../config/categories.ts';
 import { calculateAggregate } from '../../services/nutrition.ts';
-import { ALL_CATEGORIES, getActiveContext, state } from '../../state/store.ts';
-import { byId, onClick, setText } from '../../utils/dom.ts';
+import { getActiveContext, state } from '../../state/store.ts';
+import { byId, setText } from '../../utils/dom.ts';
 import { createCategoryCard, type PanelData } from './categoryCard.ts';
 import type { CompareSide } from './nutrientRow.ts';
 import { renderSummaryDashboard } from './summaryDashboard.ts';
@@ -38,7 +38,6 @@ function categoryLists(): [string, Element][] {
 export function renderNutritionPanel(): void {
     const data = collectData();
     if (data.mode === 'single') renderSummaryDashboard(data.totals);
-    setText('toggle-all-btn', state.allCollapsed ? 'Expand All' : 'Collapse All');
 
     const scrolled = new Map(categoryLists().map(([category, list]) => [category, list.scrollTop]));
 
@@ -47,15 +46,5 @@ export function renderNutritionPanel(): void {
 
     categoryLists().forEach(([category, list]) => {
         list.scrollTop = scrolled.get(category) ?? 0;
-    });
-}
-
-export function initNutritionPanel(): void {
-    onClick('toggle-all-btn', () => {
-        state.allCollapsed = !state.allCollapsed;
-        ALL_CATEGORIES.forEach(category => {
-            state.collapsedCategories[category] = state.allCollapsed;
-        });
-        renderNutritionPanel();
     });
 }

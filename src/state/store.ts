@@ -1,10 +1,7 @@
-import type { CategoryKey } from '../types/nutrient.ts';
 import type { AppState, DayData, DayOfWeek, DietItem, WeekData } from '../types/state.ts';
-import { leftColumnLayout, rightColumnLayout } from '../config/categories.ts';
 import { readActiveWeek, writeActiveWeek } from '../services/storage.ts';
 
 export const DAYS: DayOfWeek[] = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-export const ALL_CATEGORIES: CategoryKey[] = [...leftColumnLayout, ...rightColumnLayout];
 export const QUICK_LOG_ID = 'quick_log';
 
 const emptyDay = (): DayData => ({ unassigned: [], meals: [] });
@@ -26,9 +23,6 @@ export const state: AppState = {
     selectedFoodId: null,
     hoveredMealId: null,
     hoveredFood: null,
-    allCollapsed: true,
-    collapsedCategories: Object.fromEntries(ALL_CATEGORIES.map(c => [c, true])) as Record<CategoryKey, boolean>,
-    detailedCategories: {},
     expandedNutrient: null,
     mode: 'diet',
     compareSlots: [

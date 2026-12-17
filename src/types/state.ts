@@ -1,5 +1,3 @@
-import type { CategoryKey } from './nutrient.ts';
-
 export type DayOfWeek = 'Mon' | 'Tue' | 'Wed' | 'Thu' | 'Fri' | 'Sat' | 'Sun';
 
 export interface DietItem {
@@ -43,9 +41,6 @@ export interface AppState {
     selectedFoodId: number | null;
     hoveredMealId: string | null;
     hoveredFood: DietItem | null;
-    allCollapsed: boolean;
-    collapsedCategories: Record<CategoryKey, boolean>;
-    detailedCategories: Partial<Record<CategoryKey, boolean>>;
     expandedNutrient: string | null;
     mode: 'diet' | 'compare';
     compareSlots: [CompareSlot, CompareSlot];
