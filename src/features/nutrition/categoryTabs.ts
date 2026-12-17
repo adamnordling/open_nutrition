@@ -8,9 +8,7 @@ import { byId } from '../../utils/dom.ts';
 /** Switches the panel to a category or back to the overview, starting at the top, optionally with a nutrient open. */
 export function showView(view: PanelView, nutrient?: string): void {
     state.view = view;
-    // General opens on Calories, but not on narrow screens where that would raise a sheet over the list
-    const opened = nutrient ?? (view === 'general' && window.matchMedia('(min-width: 1081px)').matches ? 'Calories' : '');
-    state.selectedNutrient = opened && view !== 'overview' ? { category: view, name: opened } : null;
+    state.selectedNutrient = nutrient && view !== 'overview' ? { category: view, name: nutrient } : null;
     renderNutrition();
     byId('panel-main')?.scrollTo({ top: 0 });
     document.querySelector('#panel-content .is-selected')?.scrollIntoView({ block: 'nearest' });

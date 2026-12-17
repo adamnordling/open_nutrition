@@ -32,7 +32,7 @@ export function readNutrient(totals: AggregatedNutrients, category: CategoryKey,
 
 const percentOf = (value: number, rda: number): number => (rda > 0 ? (value / rda) * 100 : 0);
 
-/** The explanation behind a row, for its hover text and the info panel. */
+/** The explanation behind a row, shown in the info panel. */
 export function intakeSummary(
     totals: AggregatedNutrients,
     { category, name, meta, rda, isLimit }: Pick<RowContext, 'category' | 'name' | 'meta' | 'rda' | 'isLimit'>
@@ -66,7 +66,7 @@ function targetHtml({ meta, rda, isLimit, isReference }: RowContext): string {
 }
 
 function nameHtml({ category, name }: RowContext): string {
-    const mark = isEstimate(category, name) ? '<span class="estimate-mark" title="Rough estimate">≈</span>' : '';
+    const mark = isEstimate(category, name) ? '<span class="estimate-mark">≈</span>' : '';
     return `<span class="nutrient-name">${name}${mark}</span>`;
 }
 
@@ -92,7 +92,7 @@ export function singleRowHtml(ctx: RowContext, totals: AggregatedNutrients): str
     const amount = infoOnly || unit === 'level' ? formatIntake(name, eaten, unit) : formatAmount(eaten);
 
     const info = `
-        <div class="nutrient-info" title="${intakeSummary(totals, ctx)}">
+        <div class="nutrient-info">
             ${nameHtml(ctx)}
             <span class="nutrient-value">${amount} ${infoOnly ? '' : targetHtml(ctx)}</span>
         </div>
@@ -124,13 +124,13 @@ export function compareRowHtml(ctx: RowContext, sides: CompareSide[]): string {
     const values = sides.map(({ totals, color }) => {
         const [eaten] = readNutrient(totals, category, name);
         const counted = isLimit ? eaten : countedAmount(totals, category, name);
-        return { eaten, counted, widths: barWidths(ctx, eaten, counted), color, tip: intakeSummary(totals, ctx) };
+        return { eaten, counted, widths: barWidths(ctx, eaten, counted), color };
     });
 
     const amounts = values
         .map(
             v =>
-                `<span style="color: ${v.color};" title="${v.tip}">${unit === 'level' ? formatIntake(name, v.eaten, unit) : formatAmount(v.eaten)}</span>`
+                `<span style="color: ${v.color};">${unit === 'level' ? formatIntake(name, v.eaten, unit) : formatAmount(v.eaten)}</span>`
         )
         .join('<span class="vs-divider">vs</span>');
     const suffix = infoOnly

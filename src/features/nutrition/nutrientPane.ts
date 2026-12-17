@@ -59,7 +59,14 @@ function nutrientHtml(category: CategoryKey, name: string, data: PanelData): str
 
     if (data.mode === 'compare') {
         const slots = data.sides.map(({ label, color, totals }) => ({ label, color, value: eaten(totals) }));
-        return note + createComparisonHtml(nutrient, slots);
+        const meta = { unit };
+        const summaries = data.sides
+            .map(({ label, color, totals }) => {
+                const summary = intakeSummary(totals, { category, name, meta, rda: nutrient.rda, isLimit: nutrient.isLimit });
+                return `<p class="intake-summary" style="color: ${color};">${escapeHtml(label)}\n${summary}</p>`;
+            })
+            .join('');
+        return note + summaries + createComparisonHtml(nutrient, slots);
     }
 
     const meta = { unit };
