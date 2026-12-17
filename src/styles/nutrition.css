@@ -63,16 +63,6 @@
         box-shadow: var(--shadow-sm);
     }
 
-    .panel-body {
-        display: flex;
-        gap: 14px;
-    }
-
-    .panel-scroll {
-        flex: 1;
-        min-width: 0;
-    }
-
     /* Category view */
     .category-view h3,
     .low-list h3 {
@@ -90,16 +80,29 @@
 
     .nutrient-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         column-gap: 24px;
-        row-gap: 2px;
         align-items: start;
         margin-top: 10px;
         padding: 0 8px;
     }
 
-    .nutrient-grid .subheader {
-        grid-column: 1 / -1;
+    @media (max-width: 700px) {
+        .nutrient-grid {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+
+    .nutrient-details-panel {
+        background-color: var(--surface-muted);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-md);
+        padding: 12px;
+        margin: 4px 0 10px;
+    }
+
+    .nutrient-details-panel .sources-container {
+        grid-template-columns: 1fr;
     }
 
     .cat-icon-svg {
@@ -219,83 +222,6 @@
         flex: 1;
         font-size: 13px;
         font-weight: 650;
-    }
-
-    /* Details pane */
-    .nutrient-details {
-        width: 320px;
-        flex-shrink: 0;
-        padding: 14px;
-        border: 1px solid var(--border-color);
-        border-radius: var(--radius-md);
-        background: var(--surface-muted);
-    }
-
-    .nutrient-details header {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        align-items: center;
-        gap: 6px;
-        margin-bottom: 8px;
-    }
-
-    .nutrient-details h4 {
-        font-size: 16px;
-        font-weight: 700;
-        color: var(--text-color);
-    }
-
-    .nutrient-details .sources-container {
-        grid-template-columns: 1fr;
-    }
-
-    .details-close {
-        border: none;
-        background: none;
-        color: var(--text-muted);
-        font-size: 20px;
-        line-height: 1;
-        cursor: pointer;
-    }
-
-    .details-back {
-        width: 100%;
-        border: none;
-        background: none;
-        color: var(--primary-hover);
-        font-size: 12px;
-        font-weight: 600;
-        text-align: left;
-        cursor: pointer;
-    }
-
-    .details-children {
-        padding: 0 8px;
-        margin-bottom: 10px;
-        border-radius: var(--radius-sm);
-        background: var(--surface-solid);
-    }
-
-    /* On narrow screens the pane is a sheet from the bottom */
-    @media (max-width: 1080px) {
-        .nutrient-details {
-            position: fixed;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            z-index: 900;
-            width: auto;
-            max-height: 70vh;
-            border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-            box-shadow: var(--shadow-lg);
-        }
-
-        /* A backdrop filter would trap the fixed sheet inside the card */
-        .right-panel.card {
-            backdrop-filter: none;
-            -webkit-backdrop-filter: none;
-        }
     }
 
     /* Nutrient Rows */

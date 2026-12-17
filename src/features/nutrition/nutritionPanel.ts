@@ -5,7 +5,6 @@ import { renderNutrition } from '../../app/render.ts';
 import { byId, setHidden, setText } from '../../utils/dom.ts';
 import { renderCategoryTabs } from './categoryTabs.ts';
 import { createCategoryView } from './categoryView.ts';
-import { renderDetailsPane } from './detailsPane.ts';
 import type { CompareSide, PanelData } from './nutrientRow.ts';
 import { createOverview } from './overview.ts';
 import { renderSummaryDashboard } from './summaryDashboard.ts';
@@ -41,7 +40,6 @@ export function renderNutritionPanel(): void {
     byId('panel-content')?.replaceChildren(
         ...(state.view === 'overview' ? createOverview(data) : [createCategoryView(state.view, data)])
     );
-    renderDetailsPane(data);
 }
 
 export function initNutritionPanel(): void {

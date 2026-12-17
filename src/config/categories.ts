@@ -85,3 +85,56 @@ export const CATEGORY_ICONS: Record<CategoryKey, string> = {
 
 /** Groups whose sub-rows are always listed. Other sub-rows appear when their parent is opened. */
 export const ALWAYS_OPEN_GROUPS: ReadonlySet<string> = new Set(['Total Carbohydrates', 'Total Fat', 'Total Protein']);
+
+/** Display order, most important first. A judgment call: reorder freely. Unlisted nutrients go last. */
+export const IMPORTANCE_ORDER: Partial<Record<CategoryKey, string[]>> = {
+    vitamins: [
+        'Vitamin D Total',
+        'Vitamin B12',
+        'Vitamin B9 (Folate DFE)',
+        'Vitamin C',
+        'Vitamin A Total',
+        'Choline',
+        'Vitamin B6',
+        'Vitamin B1 (Thiamine)',
+        'Vitamin B2 (Riboflavin)',
+        'Vitamin B3 (Niacin)',
+        'Vitamin E Total',
+        'Vitamin K1',
+        'Vitamin K2 (MK-4)',
+        'Vitamin K2 (MK-7)',
+        'Vitamin K2 (MK-9)',
+        'Vitamin B5 (Pantothenic Acid)',
+        'Vitamin B7 (Biotin)',
+        'Betaine',
+        'Vitamin U (S-Methylmethionine)'
+    ],
+    minerals: [
+        'Magnesium',
+        'Potassium',
+        'Calcium',
+        'Iron',
+        'Zinc',
+        'Iodine',
+        'Selenium',
+        'Sodium',
+        'Phosphorus',
+        'Copper',
+        'Manganese',
+        'Chloride',
+        'Molybdenum',
+        'Chromium',
+        'Fluoride',
+        'Sulfur',
+        'Boron',
+        'Silicon',
+        'Cobalt',
+        'Lithium',
+        'Nickel',
+        'Vanadium',
+        'Strontium',
+        'Rubidium',
+        'Germanium',
+        'Tin'
+    ]
+};
