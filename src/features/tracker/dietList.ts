@@ -109,7 +109,7 @@ function createQuickLogCard(items: DietItem[]): HTMLDivElement {
     card.className = `quick-log-card ${state.selectedMealId === QUICK_LOG_ID ? 'selected' : ''}`;
     card.innerHTML = `
         <div class="quick-log-header">
-            <span class="quick-log-title">⚡ Quick Log</span>
+            <span class="quick-log-title">Quick Log</span>
             <span class="quick-log-cals">${sumCalories(items)} kcal</span>
         </div>
         <ul class="diet-list quick-items-list" style="padding: 4px;"></ul>

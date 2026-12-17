@@ -15,8 +15,9 @@
     .hero-header-row {
         display: flex;
         align-items: center;
+        flex-wrap: wrap;
         gap: 12px;
-        margin-bottom: 4px;
+        margin-bottom: 8px;
     }
 
     .hero-inline-logo {
@@ -45,36 +46,27 @@
     }
 
     .hero-tagline {
-        font-size: 15px;
-        font-weight: 500;
-        color: var(--text-secondary);
-        margin-bottom: 14px;
-    }
-
-    .hero-callout {
-        background: var(--card-bg);
-        backdrop-filter: blur(14px);
-        -webkit-backdrop-filter: blur(14px);
-        padding: 14px 20px;
-        border-radius: var(--radius-md);
-        display: flex;
-        flex-direction: column;
-        gap: 6px;
-        box-shadow: var(--shadow-sm);
-        border: 1px solid var(--border-color);
-    }
-
-    .callout-highlight {
-        font-size: 13px;
-        font-weight: 700;
+        font-size: 16px;
+        font-weight: 600;
         color: var(--text-color);
-        letter-spacing: -0.01em;
+        margin-bottom: 4px;
     }
 
-    .callout-body {
-        font-size: 13px;
-        color: var(--text-secondary);
-        line-height: 1.5;
+    .hero-badge {
+        margin-left: 6px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: var(--card-bg);
+        border: 1px solid var(--border-strong);
+        font-size: 12px;
+        font-weight: 650;
+        color: var(--primary-dark);
+    }
+
+    .hero-description {
+        font-size: 14px;
+        color: var(--text-muted);
+        line-height: 1.55;
     }
 
     .app-container {
@@ -136,17 +128,17 @@
     }
 
     .card-header-row h3 {
-        font-size: 14px;
+        font-size: 17px;
         font-weight: 700;
         color: var(--text-color);
-        letter-spacing: -0.01em;
+        letter-spacing: -0.02em;
     }
 
     .subtitle {
         font-size: 12px;
         color: var(--text-muted);
         margin-top: 2px;
-        margin-bottom: 10px;
+        margin-bottom: 12px;
     }
 
     /* Mode Tabs */
@@ -195,88 +187,66 @@
     /* Footer */
     .app-footer {
         position: relative;
-        margin-top: 16px;
+        z-index: 1;
         width: 100%;
-        padding-top: 88px;
-        background: linear-gradient(180deg, rgba(16, 185, 129, 0) 0%, rgba(52, 211, 153, 0.28) 34%, #0b6a4c 66%, #0a5c43 80%, #0f7a58 100%);
-        color: #d1fae5;
-    }
-
-    .footer-slim-container {
         max-width: 1440px;
         margin: 0 auto;
-        padding: 18px 28px 22px;
+        padding: 0 24px 24px;
+    }
+
+    .footer-container {
         display: flex;
+        flex-wrap: wrap;
         justify-content: space-between;
         align-items: center;
-        font-size: 12px;
+        gap: 12px;
+        padding-top: 18px;
+        border-top: 1px solid var(--border-strong);
+        font-size: 13px;
+        color: var(--text-muted);
     }
 
     .footer-brand {
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
-        gap: 8px;
-        color: #ffffff;
+        gap: 10px;
     }
 
     .footer-logo {
-        width: 18px;
-        height: 18px;
+        width: 20px;
+        height: 20px;
         object-fit: contain;
     }
 
     .footer-title {
         font-weight: 700;
+        color: var(--text-color);
     }
 
     .footer-title-green {
-        color: #6ee7b7;
-    }
-
-    .footer-sep {
-        color: #6ee7b7;
-        font-size: max(10px, var(--fs-min, 0px));
-    }
-
-    .footer-author a {
-        color: #ecfdf5;
-        text-decoration: none;
-        font-weight: 500;
-    }
-
-    .footer-author a:hover {
-        color: #ffffff;
-        text-decoration: underline;
-    }
-
-    .footer-center {
-        color: #a7f3d0;
-        font-size: max(11px, var(--fs-min, 0px));
+        color: var(--primary-hover);
     }
 
     .footer-links {
         display: flex;
-        align-items: center;
-        gap: 16px;
+        gap: 18px;
     }
 
-    .footer-links a {
-        font-size: 12px;
-        color: #d1fae5;
+    .app-footer a {
+        color: var(--text-secondary);
+        font-weight: 600;
         text-decoration: none;
         transition: color 0.15s ease;
     }
 
-    .footer-links a:hover {
-        color: #ffffff;
+    .app-footer a:hover {
+        color: var(--primary-hover);
     }
 
     @media (max-width: 768px) {
-        .footer-slim-container {
-            flex-direction: column;
-            gap: 8px;
-            padding: 16px 20px;
-            text-align: center;
+        .hero-badge {
+            margin-left: 0;
         }
     }
 }

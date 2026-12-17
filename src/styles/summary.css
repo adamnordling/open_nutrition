@@ -77,7 +77,7 @@
     }
 
     .ring-val {
-        font-size: 13px;
+        font-size: 14px;
         font-weight: 800;
         color: var(--text-color);
         line-height: 1;
@@ -87,17 +87,14 @@
     .ring-unit {
         font-size: max(9px, var(--fs-min, 0px));
         color: var(--text-muted);
-        font-weight: 700;
-        text-transform: uppercase;
+        font-weight: 600;
         margin-top: 2px;
     }
 
     .ring-label {
-        font-size: max(10px, var(--fs-min, 0px));
-        font-weight: 700;
-        color: var(--text-muted);
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text-secondary);
     }
 
     /* Water Tracker */
@@ -124,7 +121,7 @@
     }
 
     .water-title {
-        font-size: max(11px, var(--fs-min, 0px));
+        font-size: 12px;
         font-weight: 700;
         color: var(--text-color);
     }
@@ -209,10 +206,10 @@
 
     .macro-target-row {
         display: grid;
-        grid-template-columns: 75px 1fr 135px 38px;
+        grid-template-columns: 64px 1fr 130px 40px;
         align-items: center;
         gap: 10px;
-        font-size: max(11px, var(--fs-min, 0px));
+        font-size: 12px;
     }
 
     .macro-name {
@@ -278,7 +275,8 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
-        font-size: max(10px, var(--fs-min, 0px));
+        gap: 8px;
+        font-size: max(11px, var(--fs-min, 0px));
     }
 
     .glycine-title {

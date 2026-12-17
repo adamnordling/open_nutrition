@@ -24,9 +24,7 @@
     }
 
     .insight-badge {
-        font-size: max(9px, var(--fs-min, 0px));
-        text-transform: uppercase;
-        letter-spacing: 0.6px;
+        font-size: 12px;
         font-weight: 700;
         color: var(--primary-hover);
     }
@@ -89,10 +87,8 @@
     }
 
     .insight-label {
-        font-size: max(10px, var(--fs-min, 0px));
+        font-size: 12px;
         font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.3px;
     }
 
     .label-superpower {

@@ -6,30 +6,29 @@
     }
 
     .active-day-badge {
-        font-size: max(10px, var(--fs-min, 0px));
+        font-size: 12px;
         font-weight: 700;
         background: var(--primary-light);
         color: var(--primary-dark);
-        padding: 2px 7px;
-        border-radius: 4px;
-        text-transform: uppercase;
+        padding: 3px 10px;
+        border-radius: 999px;
     }
 
     .add-meal-btn {
-        background: var(--surface-muted);
-        border: 1px dashed var(--border-color);
-        border-radius: 6px;
-        padding: 3px 10px;
-        font-size: max(11px, var(--fs-min, 0px));
-        font-weight: 700;
-        color: var(--primary-dark);
+        height: 32px;
+        padding: 0 14px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 600;
         cursor: pointer;
         transition: all 0.15s ease;
+        background: var(--primary-hover);
+        border: none;
+        color: #ffffff;
     }
 
     .add-meal-btn:hover {
-        background: var(--primary-light);
-        border-color: var(--primary-border);
+        background: var(--primary-dark);
     }
 
     /* Meal & Diet Items */
@@ -104,9 +103,9 @@
     }
 
     .meal-group-card {
-        background: var(--surface-muted);
+        background: var(--surface-solid);
         border: 1px solid var(--border-color);
-        border-radius: 8px;
+        border-radius: var(--radius-md);
         margin-bottom: 8px;
         overflow: hidden;
         transition: border-color 0.15s ease;
@@ -122,7 +121,7 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
-        padding: 7px 10px;
+        padding: 10px 12px;
         background: var(--surface-muted);
         cursor: pointer;
         user-select: none;
@@ -131,8 +130,8 @@
     .meal-header-left {
         display: flex;
         align-items: center;
-        gap: 6px;
-        font-size: 12px;
+        gap: 8px;
+        font-size: 13px;
         font-weight: 700;
         color: var(--text-color);
     }
@@ -144,7 +143,8 @@
     }
 
     .meal-cals-badge {
-        font-size: max(10px, var(--fs-min, 0px));
+        font-size: 12px;
+        font-weight: 600;
         font-variant-numeric: tabular-nums;
         color: var(--text-muted);
     }
@@ -163,8 +163,8 @@
 
     .quick-log-card {
         background: var(--surface-solid);
-        border: 1px dashed var(--border-strong);
-        border-radius: var(--radius-sm);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-md);
         margin-bottom: 8px;
         overflow: hidden;
         transition: all 0.15s ease;
@@ -181,22 +181,21 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
-        padding: 7px 10px;
+        padding: 10px 12px;
         background: var(--surface-muted);
         cursor: pointer;
         user-select: none;
     }
 
     .quick-log-title {
-        font-size: max(11px, var(--fs-min, 0px));
+        font-size: 13px;
         font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-        color: var(--text-secondary);
+        color: var(--text-color);
     }
 
     .quick-log-cals {
-        font-size: max(10px, var(--fs-min, 0px));
+        font-size: 12px;
+        font-weight: 600;
         font-variant-numeric: tabular-nums;
         color: var(--text-muted);
     }

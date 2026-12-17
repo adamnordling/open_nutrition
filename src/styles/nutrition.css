@@ -202,9 +202,7 @@
         font-weight: 700;
         color: var(--primary-hover);
         padding: 10px 0 2px;
-        font-size: max(10px, var(--fs-min, 0px));
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
+        font-size: 12px;
     }
 
     .nutrient-info {
@@ -344,9 +342,7 @@
     }
 
     .sources-list h5 {
-        font-size: max(10px, var(--fs-min, 0px));
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
+        font-size: 12px;
         color: var(--primary-hover);
         margin-bottom: 5px;
     }

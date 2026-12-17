@@ -24,6 +24,9 @@
         "bracketSpacing": true,
         "arrowParens": "avoid"
     },
+    "dependencies": {
+        "@fontsource-variable/plus-jakarta-sans": "^5.3.1"
+    },
     "devDependencies": {
         "@eslint/css": "^2.0.1",
         "@eslint/js": "^10.0.1",

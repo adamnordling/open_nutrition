@@ -14,39 +14,41 @@
     .week-days-row {
         display: grid;
         grid-template-columns: repeat(7, 1fr);
-        gap: 4px;
+        gap: 2px;
+        background: rgba(16, 185, 129, 0.09);
+        border-radius: 999px;
+        padding: 4px;
     }
 
     .day-btn {
-        height: 30px;
-        background: var(--surface-muted);
-        border: 1px solid var(--border-color);
-        border-radius: 6px;
-        font-size: max(11px, var(--fs-min, 0px));
-        font-weight: 700;
-        color: var(--text-secondary);
+        height: 32px;
+        background: transparent;
+        border: none;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text-muted);
         cursor: pointer;
         transition: all 0.15s ease;
     }
 
     .day-btn:hover {
-        background: var(--surface-muted);
         color: var(--text-color);
     }
 
     .day-btn.active {
-        background: var(--primary-color);
-        border-color: var(--primary-color);
-        color: #ffffff;
-        box-shadow: 0 1px 3px rgba(16, 185, 129, 0.3);
+        background: var(--surface-solid);
+        color: var(--primary-dark);
+        box-shadow: var(--shadow-sm);
     }
 
     .week-actions-row {
         display: flex;
+        flex-wrap: wrap;
         justify-content: space-between;
         align-items: center;
-        border-top: 1px solid var(--border-subtle);
-        padding-top: 6px;
+        gap: 6px;
+        padding-top: 2px;
     }
 
     .save-load-group {
@@ -55,21 +57,22 @@
     }
 
     .week-action-btn {
-        background: transparent;
+        height: 28px;
+        padding: 0 10px;
+        border-radius: 999px;
+        background: var(--surface-solid);
         border: 1px solid var(--border-color);
-        border-radius: 5px;
-        padding: 3px 8px;
+        color: var(--text-secondary);
         font-size: max(11px, var(--fs-min, 0px));
         font-weight: 600;
-        color: var(--text-muted);
         cursor: pointer;
         transition: all 0.15s ease;
     }
 
     .week-action-btn:hover {
-        color: var(--text-color);
-        border-color: var(--border-strong);
-        background: var(--surface-muted);
+        color: var(--primary-dark);
+        border-color: var(--primary-color);
+        background: var(--primary-light);
     }
 
     .week-action-btn.danger:hover {

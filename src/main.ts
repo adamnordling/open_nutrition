@@ -1,3 +1,4 @@
+import '@fontsource-variable/plus-jakarta-sans/index.css';
 import './styles/index.css';
 import { registerRenderers, renderAll } from './app/render.ts';
 import { initAmbientBackground } from './app/ambientBackground.ts';

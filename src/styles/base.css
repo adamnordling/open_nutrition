@@ -16,7 +16,7 @@
         flex-direction: column;
         overflow-x: hidden;
         position: relative;
-        letter-spacing: -0.015em;
+        letter-spacing: -0.006em;
     }
 
     /* Ambient backdrop: soft green light over white, with grain from ambientBackground.ts on top */
