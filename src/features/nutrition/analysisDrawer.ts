@@ -1,7 +1,7 @@
 import { NUTRIENT_GUIDES, parseSources } from '../../config/guides/index.ts';
 import { NUTRIENT_UNITS } from '../../config/nutrients.ts';
 import { escapeHtml } from '../../utils/html.ts';
-import { formatIntake } from './amount.ts';
+import { amountHtml, formatIntake } from './amount.ts';
 import { createMeter } from './meters.ts';
 
 export interface DrawerNutrient {
@@ -25,10 +25,10 @@ const UNITS = Object.fromEntries(
     Object.values(NUTRIENT_UNITS).flatMap(compounds => Object.entries(compounds).map(([name, meta]) => [name, meta.unit]))
 );
 
-function sourceList(title: string, list: string | undefined, unit: string): string {
+function sourceList(title: string, list: string | undefined, unit: string, target: number): string {
     const items = parseSources(list)
         .map(({ food, amount }) => {
-            const value = amount === undefined ? '' : `<span>${amount} ${unit}</span>`;
+            const value = amount === undefined ? '' : amountHtml(`${amount} ${unit}`, Number(amount), target);
             return `<div class="source-item"><span>${food}</span>${value}</div>`;
         })
         .join('');
@@ -36,7 +36,7 @@ function sourceList(title: string, list: string | undefined, unit: string): stri
 }
 
 /** The guide text and food lists. All of it is the app's own config, so none needs escaping. */
-function aboutHtml(name: string): string {
+function aboutHtml({ name, rda, isLimit }: DrawerNutrient): string {
     const guide = NUTRIENT_GUIDES[name];
     if (!guide) return `<p class="detail-description">${NO_DESCRIPTION}</p>`;
 
@@ -49,9 +49,10 @@ function aboutHtml(name: string): string {
         .map(([title, text]) => (text ? `<h5>${title ?? ''}</h5><p>${text}</p>` : ''))
         .join('');
     const measured = parseSources(guide.sources).some(source => source.amount !== undefined);
+    const share = rda > 0 ? ` · % of daily ${isLimit ? 'max' : 'target'}` : '';
     const lists =
-        sourceList(measured ? 'Top sources per 100 g' : 'Where it is found', guide.sources, unit) +
-        sourceList('Lowest per 100 g', guide.lowest, unit);
+        sourceList(measured ? `Top sources per 100 g${share}` : 'Where it is found', guide.sources, unit, rda) +
+        sourceList(`Lowest per 100 g${share}`, guide.lowest, unit, rda);
 
     return `
         <p class="detail-description">${guide.about}</p>
@@ -60,17 +61,19 @@ function aboutHtml(name: string): string {
     `;
 }
 
-export function createAnalysisHtml({ name, rda, ul, unit, isLimit, isReference }: DrawerNutrient, value: number, summary: string): string {
+export function createAnalysisHtml(nutrient: DrawerNutrient, value: number, summary: string): string {
+    const { rda, ul, unit, isLimit, isReference } = nutrient;
     return `
         <div class="nutrient-details-panel">
             <p class="intake-summary">${summary}</p>
             ${rda > 0 ? createMeter({ value, rda, ul, unit, isLimit, isReference, fillColor: '#10b981' }) : ''}
-            ${aboutHtml(name)}
+            ${aboutHtml(nutrient)}
         </div>
     `;
 }
 
-export function createComparisonHtml({ name, rda, ul, unit, isLimit, isReference }: DrawerNutrient, slots: DrawerSlot[]): string {
+export function createComparisonHtml(nutrient: DrawerNutrient, slots: DrawerSlot[]): string {
+    const { name, rda, ul, unit, isLimit, isReference } = nutrient;
     // Without a target there is no scale to draw, so the amounts are listed
     const meters = slots
         .map(({ label, color, value }) => {
@@ -93,7 +96,7 @@ export function createComparisonHtml({ name, rda, ul, unit, isLimit, isReference
     return `
         <div class="nutrient-details-panel">
             <div class="compare-meters-wrapper">${meters}</div>
-            ${aboutHtml(name)}
+            ${aboutHtml(nutrient)}
         </div>
     `;
 }

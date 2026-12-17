@@ -12,6 +12,15 @@ export function formatIntake(name: string, value: number, unit: string): string 
     return share >= 1 / 3 ? 'Medium' : 'Low';
 }
 
+/** An amount followed by its share of the daily target, where there is one. */
+export function amountHtml(amount: string, value: number, target: number): string {
+    if (target <= 0) return `<span class="source-amount">${amount}</span>`;
+
+    const percent = (value / target) * 100;
+    const label = percent > 0 && percent < 1 ? '<1' : String(Math.round(percent));
+    return `<span class="source-amount">${amount}<span class="source-percent">${label}%</span></span>`;
+}
+
 export function isEstimate(category: CategoryKey, name: string): boolean {
     return ESTIMATE_CATEGORIES.has(category) || ESTIMATE_NUTRIENTS.has(name);
 }

@@ -7,7 +7,7 @@ import { getNutrientValue, type AggregatedNutrients } from '../../services/nutri
 import { getActiveContext, state } from '../../state/store.ts';
 import { renderNutrition } from '../../app/render.ts';
 import { escapeHtml } from '../../utils/html.ts';
-import { formatIntake, isEstimate } from './amount.ts';
+import { amountHtml, formatIntake, isEstimate } from './amount.ts';
 import { createAnalysisHtml, createComparisonHtml } from './analysisDrawer.ts';
 import { showFoodProfile } from '../tracker/insightCard.ts';
 import { intakeSummary, readNutrient, type PanelData } from './nutrientRow.ts';
@@ -24,7 +24,7 @@ function introHtml(category: CategoryKey): string {
 }
 
 /** Which logged foods supply the nutrient, largest first. */
-function contributorsHtml(category: CategoryKey, name: string, unit: string): string {
+function contributorsHtml(category: CategoryKey, name: string, unit: string, target: number): string {
     const rows = getActiveContext()
         .items.map(item => ({ label: item.displayName, value: getNutrientValue(item, category, name) }))
         .filter(row => row.value > 0)
@@ -32,7 +32,7 @@ function contributorsHtml(category: CategoryKey, name: string, unit: string): st
         .slice(0, TOP_FOODS)
         .map(
             row =>
-                `<div class="source-item"><span>${escapeHtml(row.label)}</span><span>${formatIntake(name, row.value, unit)}</span></div>`
+                `<div class="source-item"><span>${escapeHtml(row.label)}</span>${amountHtml(formatIntake(name, row.value, unit), row.value, target)}</div>`
         )
         .join('');
 
@@ -63,7 +63,7 @@ function nutrientHtml(category: CategoryKey, name: string, data: PanelData): str
     }
 
     const summary = intakeSummary(name, ...readNutrient(data.totals, category, name), unit);
-    return note + contributorsHtml(category, name, unit) + createAnalysisHtml(nutrient, eaten(data.totals), summary);
+    return note + contributorsHtml(category, name, unit, nutrient.rda) + createAnalysisHtml(nutrient, eaten(data.totals), summary);
 }
 
 function selectedName(category: CategoryKey): string | null {
