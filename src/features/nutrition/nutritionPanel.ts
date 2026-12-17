@@ -1,10 +1,13 @@
 import type { SlotIndex } from '../../types/state.ts';
-import { leftColumnLayout, rightColumnLayout } from '../../config/categories.ts';
 import { calculateAggregate } from '../../services/nutrition.ts';
 import { getActiveContext, state } from '../../state/store.ts';
-import { byId, setText } from '../../utils/dom.ts';
-import { createCategoryCard, type PanelData } from './categoryCard.ts';
-import type { CompareSide } from './nutrientRow.ts';
+import { renderNutrition } from '../../app/render.ts';
+import { byId, setHidden, setText } from '../../utils/dom.ts';
+import { renderCategoryTabs } from './categoryTabs.ts';
+import { createCategoryView } from './categoryView.ts';
+import { renderDetailsPane } from './detailsPane.ts';
+import type { CompareSide, PanelData } from './nutrientRow.ts';
+import { createOverview } from './overview.ts';
 import { renderSummaryDashboard } from './summaryDashboard.ts';
 
 function compareSide(index: SlotIndex): CompareSide {
@@ -27,24 +30,24 @@ function collectData(): PanelData {
     return { mode: 'single', totals: calculateAggregate(items) };
 }
 
-function categoryLists(): [string, Element][] {
-    return [...document.querySelectorAll<HTMLElement>('.nutrient-category')].flatMap((card): [string, Element][] => {
-        const list = card.querySelector('.category-content');
-        const category = card.dataset['category'];
-        return list && category ? [[category, list]] : [];
-    });
-}
-
 export function renderNutritionPanel(): void {
     const data = collectData();
+    const isOverview = state.view === 'overview';
+
     if (data.mode === 'single') renderSummaryDashboard(data.totals);
+    setHidden('nutrition-summary-dashboard', !isOverview || data.mode !== 'single');
 
-    const scrolled = new Map(categoryLists().map(([category, list]) => [category, list.scrollTop]));
+    renderCategoryTabs();
+    byId('panel-content')?.replaceChildren(
+        ...(state.view === 'overview' ? createOverview(data) : [createCategoryView(state.view, data)])
+    );
+    renderDetailsPane(data);
+}
 
-    byId('column-left')?.replaceChildren(...leftColumnLayout.map(c => createCategoryCard(c, data)));
-    byId('column-right')?.replaceChildren(...rightColumnLayout.map(c => createCategoryCard(c, data)));
-
-    categoryLists().forEach(([category, list]) => {
-        list.scrollTop = scrolled.get(category) ?? 0;
+export function initNutritionPanel(): void {
+    document.addEventListener('keydown', e => {
+        if (e.key !== 'Escape' || !state.selectedNutrient) return;
+        state.selectedNutrient = null;
+        renderNutrition();
     });
 }

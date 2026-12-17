@@ -12,7 +12,7 @@ export interface NutrientNode {
 }
 
 /** Turns a category's flat, indented list into rows that know their parents. */
-function buildNodes(category: CategoryKey): NutrientNode[] {
+export function getNodes(category: CategoryKey): NutrientNode[] {
     const open: NutrientNode[] = [];
 
     return Object.entries(NUTRIENT_UNITS[category]).map(([name, meta]) => {
@@ -29,11 +29,7 @@ function buildNodes(category: CategoryKey): NutrientNode[] {
     });
 }
 
-/** The rows to show: a nested row needs each parent to be always open, selected, or above the selection. */
-export function getVisibleNodes(category: CategoryKey, selected: string | null): NutrientNode[] {
-    const nodes = buildNodes(category);
-    const active = nodes.find(node => node.name === selected);
-    const opened = new Set(active ? [...active.parents, active.name] : []);
-
-    return nodes.filter(node => node.parents.every(name => ALWAYS_OPEN_GROUPS.has(name) || opened.has(name)));
+/** Rows for the category list. Sub-rows of other groups are shown in the details pane instead. */
+export function getListedNodes(category: CategoryKey): NutrientNode[] {
+    return getNodes(category).filter(node => node.parents.every(name => ALWAYS_OPEN_GROUPS.has(name)));
 }

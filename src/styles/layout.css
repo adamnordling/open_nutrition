@@ -226,6 +226,11 @@
             max-height: none;
         }
 
+        .panel-body {
+            flex: 1;
+            min-height: 0;
+        }
+
         .panel-scroll {
             flex: 1;
             min-height: 0;

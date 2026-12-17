@@ -96,16 +96,6 @@
         font-weight: bold;
     }
 
-    .category-progress-bar.compare-category-bar {
-        background-color: transparent;
-        height: auto;
-        display: flex;
-        flex-direction: column;
-        gap: 3px;
-        overflow: visible;
-        margin-bottom: 10px;
-    }
-
     .rda-container.compare-container {
         height: 16px;
         display: flex;

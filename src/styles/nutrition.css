@@ -30,61 +30,76 @@
         border-radius: 999px;
     }
 
-    .nutrition-columns {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 12px;
-        align-items: start;
-    }
-
-    @media (max-width: 950px) {
-        .nutrition-columns {
-            grid-template-columns: 1fr;
-        }
-    }
-
-    .nutrition-column {
+    .category-tabs {
         display: flex;
-        flex-direction: column;
-        gap: 12px;
+        flex-wrap: wrap;
+        gap: 4px;
+        padding: 4px;
+        margin-bottom: 12px;
+        border-radius: 999px;
+        background: rgba(16, 185, 129, 0.09);
     }
 
-    .nutrient-category {
-        background: var(--surface-solid);
-        border-radius: var(--radius-md);
-        padding: 14px 16px;
-        border: 1px solid var(--border-color);
-        box-shadow: var(--shadow-xs);
-        transition:
-            border-color 0.15s ease,
-            box-shadow 0.15s ease;
-        display: flex;
-        flex-direction: column;
-        height: 380px;
+    .category-tab {
+        flex: 1 1 auto;
+        height: 32px;
+        padding: 0 12px;
+        border: none;
+        border-radius: 999px;
+        background: transparent;
+        color: var(--text-muted);
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
     }
 
-    .nutrient-category:hover {
-        border-color: var(--primary-border);
-        box-shadow: var(--shadow-md);
-    }
-
-    .nutrient-category h3 {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 8px;
-        user-select: none;
-        font-size: 14px;
-        font-weight: 650;
+    .category-tab:hover {
         color: var(--text-color);
-        letter-spacing: -0.01em;
     }
 
-    .cat-title-left {
+    .category-tab.active {
+        background: var(--surface-solid);
+        color: var(--primary-dark);
+        box-shadow: var(--shadow-sm);
+    }
+
+    .panel-body {
+        display: flex;
+        gap: 14px;
+    }
+
+    .panel-scroll {
+        flex: 1;
+        min-width: 0;
+    }
+
+    /* Category view */
+    .category-view h3,
+    .low-list h3 {
         display: flex;
         align-items: center;
         gap: 10px;
-        flex: 1;
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--text-color);
+    }
+
+    .category-view .cat-progress-badge {
+        margin-left: auto;
+    }
+
+    .nutrient-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+        column-gap: 24px;
+        row-gap: 2px;
+        align-items: start;
+        margin-top: 10px;
+        padding: 0 8px;
+    }
+
+    .nutrient-grid .subheader {
+        grid-column: 1 / -1;
     }
 
     .cat-icon-svg {
@@ -98,7 +113,6 @@
     }
 
     .cat-progress-badge {
-        margin-left: auto;
         font-size: max(11px, var(--fs-min, 0px));
         font-weight: 700;
         color: var(--primary-dark);
@@ -106,15 +120,17 @@
     }
 
     .category-progress-bar {
+        display: block;
         width: 100%;
         height: 4px;
         background-color: var(--track);
-        margin-top: 10px;
+        margin-top: 8px;
         border-radius: 999px;
         overflow: hidden;
     }
 
     .category-progress-fill {
+        display: block;
         height: 100%;
         background-color: var(--primary-color);
         width: 0%;
@@ -131,14 +147,155 @@
         stroke: var(--danger-color);
     }
 
-    .category-content {
-        display: block;
+    /* Overview */
+    .low-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 8px;
+        margin-bottom: 16px;
+    }
+
+    .low-list h3 {
+        grid-column: 1 / -1;
+    }
+
+    .low-list small {
+        font-size: max(11px, var(--fs-min, 0px));
+        font-weight: 500;
+        color: var(--text-muted);
+    }
+
+    .low-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 12px;
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-sm);
+        background: var(--surface-solid);
+        font-size: 12px;
+        font-weight: 500;
+        text-align: left;
+        cursor: pointer;
+    }
+
+    .low-item strong {
+        color: #c2560c;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .category-tiles {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 10px;
+    }
+
+    .category-tile {
+        padding: 12px;
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-md);
+        background: var(--surface-solid);
+        text-align: left;
+        cursor: pointer;
+        transition:
+            border-color 0.15s ease,
+            box-shadow 0.15s ease;
+    }
+
+    .category-tile:hover,
+    .low-item:hover {
+        border-color: var(--primary-color);
+        box-shadow: var(--shadow-md);
+    }
+
+    .tile-head {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .tile-name {
         flex: 1;
-        min-height: 0;
-        margin: 12px -8px 0;
+        font-size: 13px;
+        font-weight: 650;
+    }
+
+    /* Details pane */
+    .nutrient-details {
+        width: 320px;
+        flex-shrink: 0;
+        padding: 14px;
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-md);
+        background: var(--surface-muted);
+    }
+
+    .nutrient-details header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 8px;
+    }
+
+    .nutrient-details h4 {
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--text-color);
+    }
+
+    .nutrient-details .sources-container {
+        grid-template-columns: 1fr;
+    }
+
+    .details-close {
+        border: none;
+        background: none;
+        color: var(--text-muted);
+        font-size: 20px;
+        line-height: 1;
+        cursor: pointer;
+    }
+
+    .details-back {
+        width: 100%;
+        border: none;
+        background: none;
+        color: var(--primary-hover);
+        font-size: 12px;
+        font-weight: 600;
+        text-align: left;
+        cursor: pointer;
+    }
+
+    .details-children {
         padding: 0 8px;
-        overflow: hidden auto;
-        cursor: default;
+        margin-bottom: 10px;
+        border-radius: var(--radius-sm);
+        background: var(--surface-solid);
+    }
+
+    /* On narrow screens the pane is a sheet from the bottom */
+    @media (max-width: 1080px) {
+        .nutrient-details {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 900;
+            width: auto;
+            max-height: 70vh;
+            border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* A backdrop filter would trap the fixed sheet inside the card */
+        .right-panel.card {
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+        }
     }
 
     /* Nutrient Rows */
@@ -155,7 +312,8 @@
         border-radius: var(--radius-sm);
     }
 
-    .nutrient-row.clickable-row:hover {
+    .nutrient-row.clickable-row:hover,
+    .nutrient-row.clickable-row.is-selected {
         background-color: var(--surface-muted);
     }
 
@@ -278,22 +436,6 @@
     }
 
     /* Analysis Drawer */
-    .nutrient-details-panel {
-        background-color: var(--surface-muted);
-        border: 1px solid var(--border-color);
-        border-radius: var(--radius-md);
-        flex-shrink: 0;
-        padding: 14px;
-        margin: 4px 0 8px;
-    }
-
-    .nutrient-details-panel h4 {
-        font-size: 13px;
-        margin-bottom: 2px;
-        font-weight: 700;
-        color: var(--text-color);
-    }
-
     .intake-summary {
         font-size: max(11px, var(--fs-min, 0px));
         color: var(--text-muted);

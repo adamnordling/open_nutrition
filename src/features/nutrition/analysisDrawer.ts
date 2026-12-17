@@ -37,7 +37,6 @@ export function createAnalysisHtml({ name, rda, ul, unit }: DrawerNutrient, valu
 
     return `
         <div class="nutrient-details-panel">
-            <h4>${name} Analysis</h4>
             <p class="intake-summary">${summary}</p>
             ${createMeter({ value, rda, ul, unit, fillColor: '#10b981' })}
             <p class="detail-description">${details?.description ?? NO_DESCRIPTION}</p>
@@ -62,7 +61,6 @@ export function createComparisonHtml({ name, rda, ul, unit }: DrawerNutrient, sl
 
     return `
         <div class="nutrient-details-panel">
-            <h4>${name} Comparison</h4>
             <div class="compare-meters-wrapper">${meters}</div>
             <p class="detail-description">${NUTRIENT_ANALYTICS[name]?.description ?? `${name} comparison across loaded dietary inputs.`}</p>
         </div>

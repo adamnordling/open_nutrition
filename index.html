@@ -611,7 +611,10 @@
                     </div>
                 </div>
 
-                <div class="panel-scroll resizable-scroll-container">
+                <nav id="category-tabs" class="category-tabs" aria-label="Nutrient categories"></nav>
+
+                <div class="panel-body">
+                <div id="panel-scroll" class="panel-scroll resizable-scroll-container">
                 <!-- Summary Dashboard -->
                 <div id="nutrition-summary-dashboard" class="nutrition-summary-dashboard">
                     <div class="summary-left-col">
@@ -790,12 +793,9 @@
                     </div>
                 </div>
 
-                <div class="nutrition-grid-wrapper">
-                    <div id="nutrition-columns" class="nutrition-columns">
-                        <div id="column-left" class="nutrition-column"></div>
-                        <div id="column-right" class="nutrition-column"></div>
-                    </div>
+                <div id="panel-content"></div>
                 </div>
+                <aside id="nutrient-details" class="nutrient-details resizable-scroll-container hidden" aria-label="Nutrient details"></aside>
                 </div>
             </section>
         </main>

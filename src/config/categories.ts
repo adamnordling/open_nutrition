@@ -1,25 +1,54 @@
 import type { CategoryKey } from '../types/nutrient.ts';
 
-export const leftColumnLayout: CategoryKey[] = [
-    'general',
-    'carbohydrates',
-    'lipids',
-    'proteins_and_aminos',
-    'organic_acids',
-    'antinutrients',
-    'biogenic_amines'
-];
+/** Categories with their own tab. The others sit under "More". */
+export const PRIMARY_CATEGORIES: CategoryKey[] = ['vitamins', 'minerals', 'proteins_and_aminos', 'lipids', 'carbohydrates'];
 
-export const rightColumnLayout: CategoryKey[] = [
-    'vitamins',
-    'minerals',
+export const SECONDARY_CATEGORIES: CategoryKey[] = [
+    'general',
     'cellular_bioactives',
     'antioxidants',
+    'organic_acids',
+    'antinutrients',
+    'biogenic_amines',
     'myconutrients_and_adaptogens',
     'bioactive_enzymes',
     'nucleic_acids_and_purines'
 ];
 
+/** Categories where less is better. */
+export const LIMIT_CATEGORIES: ReadonlySet<CategoryKey> = new Set<CategoryKey>(['antinutrients', 'biogenic_amines']);
+
+/** Nutrients with an established intake target, the only ones worth ranking as "low". */
+export const ESSENTIAL_NUTRIENTS: Partial<Record<CategoryKey, string[]>> = {
+    vitamins: [
+        'Vitamin A Total',
+        'Vitamin B1 (Thiamine)',
+        'Vitamin B2 (Riboflavin)',
+        'Vitamin B3 (Niacin)',
+        'Vitamin B5 (Pantothenic Acid)',
+        'Vitamin B6',
+        'Vitamin B7 (Biotin)',
+        'Vitamin B9 (Folate DFE)',
+        'Vitamin B12',
+        'Vitamin C',
+        'Vitamin D Total',
+        'Vitamin E Total',
+        'Vitamin K1',
+        'Choline'
+    ],
+    minerals: [
+        'Calcium',
+        'Iron',
+        'Magnesium',
+        'Phosphorus',
+        'Potassium',
+        'Zinc',
+        'Copper',
+        'Manganese',
+        'Selenium',
+        'Iodine'
+    ]
+};
 export const CATEGORY_NAMES: Record<CategoryKey, string> = {
     general: 'General',
     lipids: 'Lipids & Fats',

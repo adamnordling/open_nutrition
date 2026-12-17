@@ -23,7 +23,8 @@ export const state: AppState = {
     selectedFoodId: null,
     hoveredMealId: null,
     hoveredFood: null,
-    expandedNutrient: null,
+    view: 'overview',
+    selectedNutrient: null,
     mode: 'diet',
     compareSlots: [
         { parsed: null, color: '#0072b2', displayName: 'Item A' },

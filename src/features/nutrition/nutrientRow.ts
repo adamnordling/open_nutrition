@@ -1,5 +1,10 @@
 import type { AggregatedNutrients } from '../../services/nutrition.ts';
 import type { CategoryKey, NutrientMeta } from '../../types/nutrient.ts';
+import { ALWAYS_OPEN_GROUPS, LIMIT_CATEGORIES } from '../../config/categories.ts';
+import { RDA_TARGETS, UL_TARGETS } from '../../config/targets.ts';
+import { state } from '../../state/store.ts';
+import { renderNutrition } from '../../app/render.ts';
+import type { NutrientNode } from './nutrientTree.ts';
 import { formatAmount } from '../../utils/format.ts';
 
 export interface RowContext {
@@ -110,4 +115,48 @@ export function compareRowHtml(ctx: RowContext, sides: CompareSide[]): string {
             <div class="compare-percentages">${percentages}</div>
         </div>
     `;
+}
+
+export type PanelData =
+    { mode: 'single'; totals: AggregatedNutrients } | { mode: 'compare'; sides: [CompareSide, CompareSide] };
+
+/** A clickable row. Clicking opens the nutrient in the details pane. */
+export function createNutrientRow(category: CategoryKey, node: NutrientNode, data: PanelData): HTMLElement {
+    const { name, meta, children } = node;
+
+    if (meta.isSubheader) {
+        const heading = document.createElement('div');
+        heading.className = 'nutrient-row subheader';
+        heading.textContent = meta.label ?? '';
+        return heading;
+    }
+
+    const ctx: RowContext = {
+        category,
+        name,
+        meta,
+        rda: RDA_TARGETS[category][name] ?? 0,
+        ul: UL_TARGETS[category][name] ?? 0,
+        isLimit: LIMIT_CATEGORIES.has(category)
+    };
+    const selected = state.selectedNutrient;
+    const isSelected = selected?.category === category && selected.name === name;
+
+    const row = document.createElement('div');
+    row.className = `nutrient-row clickable-row ${meta.indent ? `indent-${meta.indent}` : ''}`;
+    row.classList.toggle('is-selected', isSelected);
+    row.innerHTML = data.mode === 'single' ? singleRowHtml(ctx, data.totals) : compareRowHtml(ctx, data.sides);
+
+    if (children > 0 && !ALWAYS_OPEN_GROUPS.has(name)) {
+        const count = document.createElement('span');
+        count.className = 'sub-count';
+        count.textContent = `+${children}`;
+        row.querySelector('.nutrient-name')?.append(count);
+    }
+
+    row.addEventListener('click', () => {
+        state.selectedNutrient = isSelected ? null : { category, name };
+        renderNutrition();
+    });
+    return row;
 }
