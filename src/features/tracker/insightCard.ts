@@ -1,41 +1,59 @@
+// The biological profile of the locked food, shown in the nutrition panel's side pane.
 import { FOOD_DATABASE } from '../../data/foodDatabase.ts';
-import { state } from '../../state/store.ts';
+import { getCurrentDayData, state } from '../../state/store.ts';
 import { renderAll } from '../../app/render.ts';
-import { byId, onClick, setHidden, setText } from '../../utils/dom.ts';
+import { escapeHtml } from '../../utils/html.ts';
 
-const CARD_ID = 'food-insight-card';
+const NO_PROFILE = '<p class="pane-hint">Click a food in your tracker to see its biological profile here.</p>';
 
-export function showFoodInsight(foodKey: string): void {
-    const food = FOOD_DATABASE[foodKey];
-    if (!food?.insights) return;
+function lockedFoodProfile(): string | null {
+    const day = getCurrentDayData();
+    const items = [...day.unassigned, ...day.meals.flatMap(meal => meal.items)];
+    const locked = items.find(item => item.id === state.selectedFoodId);
+    const food = locked ? FOOD_DATABASE[locked.foodKey] : undefined;
+    if (!food?.insights) return null;
+
     const info = food.insights;
+    const tags = (info.tags ?? []).map(tag => `<span class="insight-tag">${escapeHtml(tag)}</span>`).join('');
+    const block = (label: string, style: string, text = ''): string =>
+        `<div class="insight-block"><span class="insight-label ${style}">${label}</span><p>${escapeHtml(text)}</p></div>`;
 
-    setText('insight-food-title', food.displayName);
-    setText('insight-family', info.family ?? '');
-    setText('insight-superpower', info.superpower ?? '');
-    setText('insight-nuance', info.nuance ?? '');
-    setText('insight-prep', info.prepTip ?? '');
-
-    byId('insight-tags')?.replaceChildren(
-        ...(info.tags ?? []).map(tag => {
-            const span = document.createElement('span');
-            span.className = 'insight-tag';
-            span.textContent = tag;
-            return span;
-        })
-    );
-
-    setHidden(CARD_ID, false);
+    return `
+        <div class="food-insight-card">
+            <div class="insight-header">
+                <div class="insight-title-group">
+                    <span class="insight-badge">Biological Profile</span>
+                    <h4>${escapeHtml(food.displayName)}</h4>
+                </div>
+                <button type="button" class="close-insight-btn" aria-label="Close">&times;</button>
+            </div>
+            <p class="insight-family">${escapeHtml(info.family ?? '')}</p>
+            <div class="insight-tags">${tags}</div>
+            <div class="insight-body">
+                ${block('Physiological Role', 'label-superpower', info.superpower)}
+                ${block('Metabolic Nuance', 'label-nuance', info.nuance)}
+                ${block('Biochemical Prep Tip', 'label-prep', info.prepTip)}
+            </div>
+        </div>
+    `;
 }
 
-export function hideFoodInsight(): void {
-    setHidden(CARD_ID, true);
-}
+/** Fills the pane with the locked food's profile. Returns false, leaving the pane alone, if there is none. */
+export function showFoodProfile(pane: HTMLElement): boolean {
+    const html = lockedFoodProfile();
+    if (!html) return false;
 
-export function initInsightCard(): void {
-    onClick('close-insight-btn', () => {
-        hideFoodInsight();
+    pane.innerHTML = html;
+    pane.classList.add('has-selection');
+    pane.querySelector('.close-insight-btn')?.addEventListener('click', () => {
         state.selectedFoodId = null;
         renderAll();
     });
+    return true;
+}
+
+export function fillOverviewPane(pane: HTMLElement): void {
+    if (showFoodProfile(pane)) return;
+    pane.classList.remove('has-selection');
+    pane.innerHTML = NO_PROFILE;
 }

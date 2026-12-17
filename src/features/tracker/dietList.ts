@@ -5,16 +5,13 @@ import { renderAll, renderNutrition } from '../../app/render.ts';
 import { byId, setText } from '../../utils/dom.ts';
 import { escapeHtml } from '../../utils/html.ts';
 import { formatMultiUnits } from '../../utils/format.ts';
-import { hideFoodInsight, showFoodInsight } from './insightCard.ts';
 
 function toggleFoodLock(item: DietItem): void {
     if (state.selectedFoodId === item.id) {
         state.selectedFoodId = null;
-        hideFoodInsight();
     } else {
         state.selectedFoodId = item.id;
         state.selectedMealId = null;
-        showFoodInsight(item.foodKey);
     }
     renderAll();
 }
@@ -22,7 +19,6 @@ function toggleFoodLock(item: DietItem): void {
 function toggleMealLock(mealId: string): void {
     state.selectedMealId = state.selectedMealId === mealId ? null : mealId;
     state.selectedFoodId = null;
-    hideFoodInsight();
     renderAll();
 }
 
@@ -35,7 +31,6 @@ function previewFood(item: DietItem | null): void {
 function removeFood(items: DietItem[], item: DietItem): void {
     if (state.selectedFoodId === item.id) {
         state.selectedFoodId = null;
-        hideFoodInsight();
     }
     items.splice(items.indexOf(item), 1);
     persistActiveWeek();
@@ -126,6 +121,8 @@ function createQuickLogCard(items: DietItem[]): HTMLDivElement {
 
 export function renderDietList(): void {
     setText('active-day-badge', state.currentDay);
+    // The rows are rebuilt and removed ones never fire mouseleave, so drop any hover preview
+    state.hoveredFood = null;
 
     const day = getCurrentDayData();
     byId('tracker-meals-container')?.replaceChildren(...day.meals.map(meal => createMealCard(day, meal)));

@@ -10,7 +10,7 @@ export function showView(view: PanelView, nutrient?: string): void {
     state.view = view;
     state.selectedNutrient = nutrient && view !== 'overview' ? { category: view, name: nutrient } : null;
     renderNutrition();
-    byId('panel-scroll')?.scrollTo({ top: 0 });
+    byId('panel-main')?.scrollTo({ top: 0 });
     document.querySelector('#panel-content .is-selected')?.scrollIntoView({ block: 'nearest' });
 }
 

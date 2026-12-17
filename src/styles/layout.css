@@ -216,19 +216,17 @@
             flex-direction: column;
         }
 
-        #diet-mode-views .diet-card {
-            flex: 1;
-        }
-
-        #diet-mode-views .diet-list-wrapper {
-            flex: 1 1 0;
-            min-height: 80px;
-            max-height: none;
-        }
-
         .panel-scroll {
+            display: flex;
+            gap: 16px;
             flex: 1;
             min-height: 0;
+        }
+
+        .panel-main {
+            flex: 1;
+            min-width: 0;
+            height: 100%;
         }
 
         #footer-scroll-top {

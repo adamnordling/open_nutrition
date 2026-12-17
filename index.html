@@ -179,35 +179,6 @@
 
                 <!-- Diet Mode Workspace -->
                 <div id="diet-mode-views" class="mode-view">
-                    <!-- Dynamic Biological Field Note -->
-                    <div id="food-insight-card" class="food-insight-card hidden">
-                        <div class="insight-header">
-                            <div class="insight-title-group">
-                                <span class="insight-badge">Biological Profile</span>
-                                <h4 id="insight-food-title">Food Name</h4>
-                            </div>
-                            <button type="button" id="close-insight-btn" class="close-insight-btn" title="Close note">
-                                &times;
-                            </button>
-                        </div>
-                        <p class="insight-family" id="insight-family">Family / Origin</p>
-                        <div class="insight-tags" id="insight-tags"></div>
-                        <div class="insight-body">
-                            <div class="insight-block">
-                                <span class="insight-label label-superpower">Physiological Role</span>
-                                <p id="insight-superpower"></p>
-                            </div>
-                            <div class="insight-block">
-                                <span class="insight-label label-nuance">Metabolic Nuance</span>
-                                <p id="insight-nuance"></p>
-                            </div>
-                            <div class="insight-block prep-block">
-                                <span class="insight-label label-prep">Biochemical Prep Tip</span>
-                                <p id="insight-prep"></p>
-                            </div>
-                        </div>
-                    </div>
-
                     <!-- Weekdays Selector -->
                     <div class="week-bar-container">
                         <div class="week-days-row" id="week-days-row">
@@ -381,7 +352,7 @@
                             <button type="button" id="add-meal-btn" class="add-meal-btn">+ Add Meal</button>
                         </div>
                         <p class="subtitle">Hover items or meals to preview, click to lock</p>
-                        <div class="resizable-scroll-container diet-list-wrapper">
+                        <div class="diet-list-wrapper">
                             <div id="tracker-meals-container"></div>
                             <ul id="diet-list" class="diet-list"></ul>
                         </div>
@@ -615,7 +586,8 @@
                     <nav id="category-tabs" class="category-tabs" aria-label="Nutrient categories"></nav>
                 </div>
 
-                <div id="panel-scroll" class="panel-scroll resizable-scroll-container">
+                <div id="panel-scroll" class="panel-scroll">
+                <div id="panel-main" class="panel-main resizable-scroll-container">
                 <!-- Summary Dashboard -->
                 <div id="nutrition-summary-dashboard" class="nutrition-summary-dashboard">
                     <div class="summary-left-col">
@@ -795,6 +767,8 @@
                 </div>
 
                 <div id="panel-content"></div>
+                </div>
+                <aside id="overview-pane" class="nutrient-pane overview-pane resizable-scroll-container hidden" aria-label="Food profile"></aside>
                 </div>
             </section>
         </main>

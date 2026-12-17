@@ -9,6 +9,7 @@ import { renderNutrition } from '../../app/render.ts';
 import { escapeHtml } from '../../utils/html.ts';
 import { formatIntake, isEstimate } from './amount.ts';
 import { createAnalysisHtml, createComparisonHtml } from './analysisDrawer.ts';
+import { showFoodProfile } from '../tracker/insightCard.ts';
 import { intakeSummary, readNutrient, type PanelData } from './nutrientRow.ts';
 import { getNodes } from './nutrientTree.ts';
 
@@ -76,7 +77,7 @@ export function fillPane(pane: HTMLElement, category: CategoryKey, data: PanelDa
     pane.classList.toggle('has-selection', selected !== null);
 
     if (!name) {
-        pane.innerHTML = introHtml(category);
+        if (!showFoodProfile(pane)) pane.innerHTML = introHtml(category);
         return;
     }
 

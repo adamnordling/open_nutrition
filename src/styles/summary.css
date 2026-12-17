@@ -11,6 +11,19 @@
         align-items: center;
     }
 
+    /* Beside the food profile there is only room for one column */
+    .is-split .nutrition-summary-dashboard {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    .is-split .summary-left-col {
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+        padding-right: 0;
+        padding-bottom: 14px;
+    }
+
     .summary-left-col {
         display: flex;
         flex-direction: column;

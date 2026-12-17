@@ -10,7 +10,6 @@ import { initNutritionPanel, renderNutritionPanel } from './features/nutrition/n
 import { initWaterTracker } from './features/nutrition/waterTracker.ts';
 import { renderDietList } from './features/tracker/dietList.ts';
 import { initFoodSelector } from './features/tracker/foodSelector.ts';
-import { initInsightCard } from './features/tracker/insightCard.ts';
 import { initSavedPlans } from './features/tracker/savedPlans.ts';
 import { initSelectionReset } from './features/tracker/selectionReset.ts';
 import { initWeekControls } from './features/tracker/weekControls.ts';
@@ -23,7 +22,6 @@ initModals();
 initModeTabs();
 initWeekControls();
 initSavedPlans();
-initInsightCard();
 initWaterTracker();
 initNutritionPanel();
 initFoodSelector();

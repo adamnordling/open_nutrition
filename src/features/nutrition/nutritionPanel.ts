@@ -3,6 +3,7 @@ import { calculateAggregate } from '../../services/nutrition.ts';
 import { getActiveContext, state } from '../../state/store.ts';
 import { renderNutrition } from '../../app/render.ts';
 import { byId, setHidden, setText } from '../../utils/dom.ts';
+import { fillOverviewPane } from '../tracker/insightCard.ts';
 import { initCategoryTabs, renderCategoryTabs } from './categoryTabs.ts';
 import { createCategoryView } from './categoryView.ts';
 import type { CompareSide, PanelData } from './nutrientRow.ts';
@@ -67,6 +68,14 @@ export function renderNutritionPanel(): void {
 
     if (data.mode === 'single') renderSummaryDashboard(data.totals);
     setHidden('nutrition-summary-dashboard', !isOverview || data.mode !== 'single');
+
+    // The overview shares the panel with the food profile
+    const isSplit = isOverview && data.mode === 'single';
+    const pane = byId('overview-pane');
+    byId('panel-scroll')?.classList.toggle('is-split', isSplit);
+    setHidden('overview-pane', !isSplit);
+    if (pane && isSplit) fillOverviewPane(pane);
+    else pane?.replaceChildren();
 
     renderCategoryTabs();
     const scroll = readScroll();

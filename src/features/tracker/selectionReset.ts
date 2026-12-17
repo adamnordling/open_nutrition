@@ -1,8 +1,7 @@
 import { clearSelection, state } from '../../state/store.ts';
 import { renderAll } from '../../app/render.ts';
-import { hideFoodInsight } from './insightCard.ts';
 
-const KEEPS_SELECTION = '.meal-group-card, .quick-log-card, #food-insight-card, .input-card, .right-panel';
+const KEEPS_SELECTION = '.meal-group-card, .quick-log-card, .input-card, .right-panel';
 
 /** A click outside the tracker and the nutrition panel releases the locked food or meal. */
 export function initSelectionReset(): void {
@@ -12,7 +11,6 @@ export function initSelectionReset(): void {
         if (isInside || (state.selectedMealId === null && state.selectedFoodId === null)) return;
 
         clearSelection();
-        hideFoodInsight();
         renderAll();
     });
 }
