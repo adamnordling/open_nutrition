@@ -30,18 +30,7 @@ export function createCategoryView(category: CategoryKey, data: PanelData): HTML
     const selected = state.selectedNutrient?.category === category ? state.selectedNutrient.name : null;
     if (!list || !pane) return view;
 
-    for (const node of getVisibleNodes(category, selected)) {
-        const row = createNutrientRow(category, node, data);
-        list.append(row);
-        if (!row.classList.contains('clickable-row') || row.classList.contains('is-static')) continue;
-
-        row.addEventListener('mouseenter', () => {
-            if (!selected) fillPane(pane, category, data, node.name);
-        });
-        row.addEventListener('mouseleave', () => {
-            if (!selected) fillPane(pane, category, data);
-        });
-    }
+    list.append(...getVisibleNodes(category, selected).map(node => createNutrientRow(category, node, data)));
 
     fillPane(pane, category, data);
     return view;

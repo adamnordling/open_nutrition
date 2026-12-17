@@ -43,6 +43,17 @@ export function calculateAggregate(items: DietItem[]): AggregatedNutrients {
     return totals;
 }
 
+/**
+ * The amount that counts towards a target. Targets are amounts to eat that already assume typical absorption,
+ * so what was absorbed is measured against that: poorly absorbed foods count for less than what was eaten.
+ */
+export function countedAmount(totals: AggregatedNutrients, category: CategoryKey, name: string): number {
+    const typical = NUTRIENT_UNITS[category][name]?.defaultAbsorb ?? 1;
+    // Fiber and the like are never absorbed, so eating them is what counts
+    if (typical <= 0) return totals[category][name] ?? 0;
+    return (totals[category][`${name}_absorbed`] ?? 0) / typical;
+}
+
 export function getCategoryProgress(category: CategoryKey, totals: AggregatedNutrients): number | null {
     const average = (targets: Record<string, number>): number | null => {
         let targeted = 0;
@@ -53,7 +64,8 @@ export function getCategoryProgress(category: CategoryKey, totals: AggregatedNut
             // Limit categories measure against maximums, the others only against goals
             if (meta.isSubheader || target <= 0 || LIMIT_NUTRIENTS.has(name) !== LIMIT_CATEGORIES.has(category)) continue;
 
-            percentageSum += Math.min(100, ((totals[category][name] ?? 0) / target) * 100);
+            const value = LIMIT_NUTRIENTS.has(name) ? (totals[category][name] ?? 0) : countedAmount(totals, category, name);
+            percentageSum += Math.min(100, (value / target) * 100);
             targeted++;
         }
 

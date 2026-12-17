@@ -11,6 +11,7 @@ import { initWaterTracker } from './features/nutrition/waterTracker.ts';
 import { renderDietList } from './features/tracker/dietList.ts';
 import { initFoodSelector } from './features/tracker/foodSelector.ts';
 import { initSavedPlans } from './features/tracker/savedPlans.ts';
+import { initTooltip } from './ui/tooltip.ts';
 import { initSelectionReset } from './features/tracker/selectionReset.ts';
 import { initWeekControls } from './features/tracker/weekControls.ts';
 import { initModals } from './ui/modal.ts';
@@ -28,6 +29,7 @@ initFoodSelector();
 initComparisonMode();
 initImportModal();
 initSelectionReset();
+initTooltip();
 initFooter();
 
 renderAll();

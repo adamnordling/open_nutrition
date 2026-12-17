@@ -7,7 +7,7 @@ import {
 } from '../../config/categories.ts';
 import { CATEGORY_ICONS } from '../../config/icons.ts';
 import { RDA_TARGETS } from '../../config/targets.ts';
-import type { AggregatedNutrients } from '../../services/nutrition.ts';
+import { countedAmount, type AggregatedNutrients } from '../../services/nutrition.ts';
 import { progressBadgeHtml, progressBarsHtml } from './categoryProgress.ts';
 import { showView } from './categoryTabs.ts';
 import type { PanelData } from './nutrientRow.ts';
@@ -20,12 +20,12 @@ interface LowNutrient {
     percent: number;
 }
 
-/** Essential nutrients furthest below target, by amount eaten (targets already allow for absorption). */
+/** Essential nutrients furthest below target, adjusted for absorption. */
 function findLowest(totals: AggregatedNutrients): LowNutrient[] {
     return CATEGORY_ORDER.flatMap(category =>
         (ESSENTIAL_NUTRIENTS[category] ?? []).map(name => {
             const rda = RDA_TARGETS[category][name] ?? 0;
-            const percent = rda > 0 ? Math.round(((totals[category][name] ?? 0) / rda) * 100) : 100;
+            const percent = rda > 0 ? Math.round((countedAmount(totals, category, name) / rda) * 100) : 100;
             return { category, name, percent };
         })
     )
@@ -37,7 +37,7 @@ function findLowest(totals: AggregatedNutrients): LowNutrient[] {
 function createLowList(totals: AggregatedNutrients): HTMLElement {
     const section = document.createElement('section');
     section.className = 'low-list';
-    section.innerHTML = '<h3>Lowest right now <small>share of target eaten</small></h3>';
+    section.innerHTML = '<h3>Lowest right now <small>share of target, after absorption</small></h3>';
 
     for (const { category, name, percent } of findLowest(totals)) {
         const item = document.createElement('button');

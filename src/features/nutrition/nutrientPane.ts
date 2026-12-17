@@ -19,7 +19,7 @@ function introHtml(category: CategoryKey): string {
     return `
         <h4>About ${CATEGORY_NAMES[category].toLowerCase()}</h4>
         <p class="detail-description">${CATEGORY_INTROS[category]}</p>
-        <p class="pane-hint">Hover a nutrient for a preview, click it to keep it open.</p>
+        <p class="pane-hint">Click a nutrient to read about it.</p>
     `;
 }
 
@@ -62,7 +62,8 @@ function nutrientHtml(category: CategoryKey, name: string, data: PanelData): str
         return note + createComparisonHtml(nutrient, slots);
     }
 
-    const summary = intakeSummary(name, ...readNutrient(data.totals, category, name), unit);
+    const meta = { unit };
+    const summary = intakeSummary(data.totals, { category, name, meta, rda: nutrient.rda, isLimit: nutrient.isLimit });
     return note + contributorsHtml(category, name, unit, nutrient.rda) + createAnalysisHtml(nutrient, eaten(data.totals), summary);
 }
 
@@ -70,11 +71,10 @@ function selectedName(category: CategoryKey): string | null {
     return state.selectedNutrient?.category === category ? state.selectedNutrient.name : null;
 }
 
-/** Fills the pane. `preview` is a hovered nutrient and only counts while nothing is selected. */
-export function fillPane(pane: HTMLElement, category: CategoryKey, data: PanelData, preview?: string): void {
-    const selected = selectedName(category);
-    const name = selected ?? preview ?? null;
-    pane.classList.toggle('has-selection', selected !== null);
+/** Fills the pane with the selected nutrient, or the food profile or category intro when there is none. */
+export function fillPane(pane: HTMLElement, category: CategoryKey, data: PanelData): void {
+    const name = selectedName(category);
+    pane.classList.toggle('has-selection', name !== null);
 
     if (!name) {
         if (!showFoodProfile(pane)) pane.innerHTML = introHtml(category);
@@ -82,8 +82,6 @@ export function fillPane(pane: HTMLElement, category: CategoryKey, data: PanelDa
     }
 
     pane.innerHTML = `<header><h4>${name}</h4></header>${nutrientHtml(category, name, data)}`;
-    if (!selected) return;
-
     const close = document.createElement('button');
     close.type = 'button';
     close.className = 'details-close';

@@ -5,7 +5,7 @@ import { NUTRIENT_GUIDES, parseSources } from '../../config/guides/index.ts';
 import { HARD_TO_GET } from '../../config/nutrientGuides.ts';
 import { NUTRIENT_UNITS } from '../../config/nutrients.ts';
 import { RDA_TARGETS, REFERENCE_TARGETS, UL_TARGETS } from '../../config/targets.ts';
-import type { AggregatedNutrients } from '../../services/nutrition.ts';
+import { countedAmount, type AggregatedNutrients } from '../../services/nutrition.ts';
 import { formatIntake } from './amount.ts';
 
 /** Share of the target under which a nutrient counts as missing. */
@@ -47,7 +47,7 @@ function findGaps(totals: AggregatedNutrients): Note[] {
         candidates
             .map(([category, name]) => {
                 const target = RDA_TARGETS[category][name] ?? 0;
-                const share = target > 0 ? (totals[category][name] ?? 0) / target : 1;
+                const share = target > 0 ? countedAmount(totals, category, name) / target : 1;
                 return { name, share };
             })
             .filter(gap => gap.share < LOW_SHARE)

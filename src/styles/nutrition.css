@@ -558,6 +558,11 @@
         color: #c2560c;
     }
 
+    /* The part eaten but not absorbed */
+    .rda-bar.unabsorbed {
+        opacity: 0.3;
+    }
+
     .nutrient-row.is-dim {
         opacity: 0.6;
     }
@@ -569,6 +574,7 @@
 
     /* Analysis Drawer */
     .intake-summary {
+        white-space: pre-line;
         font-size: max(11px, var(--fs-min, 0px));
         color: var(--text-muted);
         font-variant-numeric: tabular-nums;
