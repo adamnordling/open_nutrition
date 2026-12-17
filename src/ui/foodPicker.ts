@@ -30,8 +30,6 @@ export interface FoodPicker {
     reset: () => void;
 }
 
-const MAX_RESULTS = 10;
-
 function isUnitKey(value: string | null): value is UnitKey {
     return value !== null && value in UNIT_CONVERSIONS;
 }
@@ -43,8 +41,7 @@ function searchFoods(query: string): [string, FoodProfile][] {
             ([, food]) =>
                 !q || food.displayName.toLowerCase().includes(q) || food.aliases.some(a => a.toLowerCase().includes(q))
         )
-        .sort(([, a], [, b]) => a.displayName.localeCompare(b.displayName))
-        .slice(0, MAX_RESULTS);
+        .sort(([, a], [, b]) => a.displayName.localeCompare(b.displayName));
 }
 
 /** Next highlighted index for the arrow keys, wrapping at both ends. */
