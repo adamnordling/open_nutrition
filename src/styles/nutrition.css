@@ -407,7 +407,7 @@
     .meter-marker {
         position: absolute;
         top: -5px;
-        font-size: 8px;
+        font-size: max(8px, var(--fs-min, 0px));
         color: #e67e22;
         transform: translateX(-50%);
         z-index: 10;

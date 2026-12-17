@@ -61,12 +61,12 @@ export function groceryProxyPlugin(): Plugin {
 
     return {
         name: 'grocery-cors-proxy',
-        configureServer(server) {
+        configureServer(server): void {
             server.middlewares.use('/api/proxy-scrape', (req, res) => {
                 void handleProxy(req, res);
             });
         },
-        configurePreviewServer(server) {
+        configurePreviewServer(server): void {
             server.middlewares.use('/api/proxy-scrape', (req, res) => {
                 void handleProxy(req, res);
             });
