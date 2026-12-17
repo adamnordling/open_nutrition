@@ -23,7 +23,7 @@
     }
 
     .indicator {
-        font-size: 11px;
+        font-size: max(11px, var(--fs-min, 0px));
         font-weight: 600;
         color: var(--primary-color);
         background: var(--primary-light);
@@ -37,7 +37,7 @@
         color: var(--text-muted);
         padding: 4px 10px;
         border-radius: 6px;
-        font-size: 11px;
+        font-size: max(11px, var(--fs-min, 0px));
         font-weight: 600;
         cursor: pointer;
         transition: all 0.15s;
@@ -111,7 +111,7 @@
     }
 
     .cat-progress-badge {
-        font-size: 11px;
+        font-size: max(11px, var(--fs-min, 0px));
         color: var(--primary-dark);
         font-weight: 600;
         background: var(--primary-light);
@@ -120,7 +120,7 @@
     }
 
     .toggle-icon {
-        font-size: 11px;
+        font-size: max(11px, var(--fs-min, 0px));
         color: var(--text-muted);
         transition: transform 0.2s ease;
     }
@@ -148,7 +148,7 @@
     }
 
     .limit-category .category-progress-fill {
-        background-color: var(--danger-color) !important;
+        background-color: var(--danger-color);
     }
 
     .nutrient-category.limit-category {
@@ -231,7 +231,7 @@
         margin-top: 10px;
         margin-bottom: 4px;
         border-radius: 4px;
-        font-size: 10px;
+        font-size: max(10px, var(--fs-min, 0px));
         text-transform: uppercase;
         letter-spacing: 0.5px;
     }
@@ -279,17 +279,17 @@
         background-color: var(--info-color);
     }
     .rda-bar.over-limit {
-        background-color: var(--warning-color) !important;
+        background-color: var(--warning-color);
     }
     .rda-bar.limit-under {
-        background-color: #fecaca !important;
+        background-color: #fecaca;
     }
     .rda-bar.limit-over {
-        background-color: var(--danger-color) !important;
+        background-color: var(--danger-color);
     }
 
     .percentage-label {
-        font-size: 10px;
+        font-size: max(10px, var(--fs-min, 0px));
         font-weight: 700;
         color: var(--text-muted);
         text-align: right;
@@ -299,11 +299,11 @@
     }
 
     .percentage-label.over-limit-text {
-        color: #ea580c !important;
+        color: #ea580c;
     }
 
     .rda-bar.unabsorbed {
-        opacity: 0.35 !important;
+        opacity: 0.35;
         background-image: linear-gradient(
             45deg,
             rgba(255, 255, 255, 0.25) 25%,
@@ -313,12 +313,12 @@
             rgba(255, 255, 255, 0.25) 75%,
             transparent 75%,
             transparent
-        ) !important;
-        background-size: 8px 8px !important;
+        );
+        background-size: 8px 8px;
     }
 
     .rda-container.no-target-layout {
-        background-color: transparent !important;
+        background-color: transparent;
     }
 
     .rda-dots {
@@ -328,7 +328,7 @@
     }
 
     .nt-badge {
-        font-size: 10px;
+        font-size: max(10px, var(--fs-min, 0px));
         font-weight: 700;
         color: var(--text-subtle);
         width: 70px;
@@ -385,7 +385,7 @@
     }
 
     .sources-list h5 {
-        font-size: 10px;
+        font-size: max(10px, var(--fs-min, 0px));
         text-transform: uppercase;
         letter-spacing: 0.3px;
         color: var(--text-muted);
@@ -397,7 +397,7 @@
     .source-item {
         display: flex;
         justify-content: space-between;
-        font-size: 11px;
+        font-size: max(11px, var(--fs-min, 0px));
         padding: 3px 0;
     }
 
@@ -449,7 +449,7 @@
     .meter-labels-bottom {
         position: relative;
         height: 12px;
-        font-size: 9px;
+        font-size: max(9px, var(--fs-min, 0px));
         font-weight: 700;
         color: var(--text-muted);
     }

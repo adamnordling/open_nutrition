@@ -3,6 +3,7 @@ import { state, getCurrentDayData, persistActiveWeek } from '../state/store.js';
 import { getNutrientValue, formatMultiUnits } from '../services/calculations.js';
 import { renderNutritionPanel } from './nutritionPanel.js';
 import { showFoodInsight, hideFoodInsight } from './insightCard.js';
+import { escapeHtml } from '../services/html.js';
 
 export function renderDietList(): void {
     const mealsContainer = document.getElementById('tracker-meals-container');
@@ -23,7 +24,7 @@ export function renderDietList(): void {
         li.className = `diet-item ${isSelected ? 'selected' : ''}`;
         li.innerHTML = `
             <div class="diet-item-info">
-                <span class="diet-food-title">${item.displayName}</span>
+                <span class="diet-food-title">${escapeHtml(item.displayName)}</span>
                 <span class="diet-unit-breakdown">(${formatMultiUnits(item.amount)})</span>
             </div>
             <button class="remove-btn" type="button" title="Remove">&times;</button>
@@ -85,7 +86,7 @@ export function renderDietList(): void {
         card.innerHTML = `
             <div class="meal-group-header">
                 <span class="meal-header-left">
-                    <span>${meal.name}</span>
+                    <span>${escapeHtml(meal.name)}</span>
                     <span class="meal-cals-badge">${cals} kcal</span>
                 </span>
                 <span class="meal-header-right">

@@ -12,6 +12,7 @@ import {
 } from '../services/calculations.js';
 import { NUTRIENT_ANALYTICS } from '../config/analytics.js';
 import { renderSummaryDashboard } from './summaryDashboard.js';
+import { escapeHtml } from '../services/html.js';
 
 interface CompareAggregate {
     isCompare: true;
@@ -35,7 +36,7 @@ function createRdaUlMeter(
 ): string {
     const rda = rdaTarget || 0;
     const ul = ulTarget || rda * 1.5;
-    const maxScale = ul * 1.35;
+    const maxScale = ul * 1.35 || 1;
 
     const rdaPercent = (rda / maxScale) * 100;
     const ulPercent = (ul / maxScale) * 100;
@@ -74,7 +75,7 @@ function createCompareSlotMeter(
 ): string {
     const rda = rdaTarget || 0;
     const ul = ulTarget || rda * 1.5;
-    const maxScale = ul * 1.35;
+    const maxScale = ul * 1.35 || 1;
 
     const rdaPercent = (rda / maxScale) * 100;
     const ulPercent = (ul / maxScale) * 100;
@@ -86,7 +87,7 @@ function createCompareSlotMeter(
         <div class="detailed-meter-container compare-slot-meter">
             <div class="meter-labels-top">
                 <span class="compare-slot-label" style="left: 0; transform: none; font-weight: bold; color: ${color};">
-                    ${label} (${currentValue % 1 === 0 ? currentValue : currentValue.toFixed(2)} ${unit})
+                    ${escapeHtml(label)} (${currentValue % 1 === 0 ? currentValue : currentValue.toFixed(2)} ${unit})
                 </span>
                 ${ulTarget > 0 ? `<span class="ul-label" style="left: ${ulPercent}%">UL: ${ulTarget} ${unit}</span>` : ''}
             </div>
@@ -115,19 +116,17 @@ function getNutrientAnalysisHTML(
     unit: string
 ): string {
     const details = NUTRIENT_ANALYTICS[nutrientName] ?? {
-        description: `${nutrientName} is a biochemically active compound vital for enzymatic regulation, cellular transport, and structural integrity.`,
-        sourcesTitleLeft: 'Highest Sources',
-        sourcesLeft: [
-            { food: 'Primary Food Source A', amount: 'High' },
-            { food: 'Primary Food Source B', amount: 'Moderate' }
-        ]
+        description: 'No description added yet.',
+        sourcesLeft: []
     };
 
     const scaleHtml = createRdaUlMeter(category, nutrientName, currentValue, rdaTarget, ulTarget, unit);
     const leftTitle = details.sourcesTitleLeft ?? 'Highest Sources';
     const rightTitle = details.sourcesTitleRight ?? '';
 
-    const sourcesHtml = details.sourcesRight
+    const sourcesHtml = details.sourcesLeft.length === 0
+        ? ''
+        : details.sourcesRight
         ? `
             <div class="sources-container">
                 <div class="sources-list">
@@ -238,10 +237,10 @@ export function createCategoryCard(category: CategoryKey, activeData: ActivePane
         progressContainer.className = 'category-progress-bar compare-category-bar';
         progressContainer.innerHTML = `
             <div class="category-progress-bar" style="margin: 0; height: 3px;">
-                <div class="category-progress-fill" style="width: ${progress1 ?? 0}%; background-color: ${col1};"></div>
+                <div class="category-progress-fill" style="width: ${progress1 ?? 0}%; ${isLimitCategory ? '' : `background-color: ${col1};`}"></div>
             </div>
             <div class="category-progress-bar" style="margin: 0; height: 3px;">
-                <div class="category-progress-fill" style="width: ${progress2 ?? 0}%; background-color: ${col2};"></div>
+                <div class="category-progress-fill" style="width: ${progress2 ?? 0}%; ${isLimitCategory ? '' : `background-color: ${col2};`}"></div>
             </div>
         `;
     } else {
@@ -453,6 +452,16 @@ export function createCategoryCard(category: CategoryKey, activeData: ActivePane
     });
 
     return catEl;
+}
+
+export function initNutritionPanel(): void {
+    document.getElementById('toggle-all-btn')?.addEventListener('click', () => {
+        state.allCollapsed = !state.allCollapsed;
+        [...leftColumnLayout, ...rightColumnLayout].forEach(category => {
+            state.collapsedCategories[category] = state.allCollapsed;
+        });
+        renderNutritionPanel();
+    });
 }
 
 export function renderNutritionPanel(): void {

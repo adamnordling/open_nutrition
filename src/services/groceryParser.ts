@@ -13,6 +13,17 @@ function parseSwedishFloat(val: unknown): number {
     return isNaN(num) ? 0 : num;
 }
 
+/** Turns a fetched product page into the plain text the parser expects, title first. */
+export function htmlToText(html: string): string {
+    const withBreaks = html.replace(/<(?=\/(?:p|div|li|tr|h[1-6])>|br\b)/gi, '\n<').replace(/<\/t[dh]>/gi, ' $&');
+    const doc = new DOMParser().parseFromString(withBreaks, 'text/html');
+    doc.querySelectorAll('script, style, noscript, nav, header, footer').forEach(el => {
+        el.remove();
+    });
+    const title = doc.querySelector('h1')?.innerText.trim() || doc.title;
+    return [title, doc.body.textContent].join('\n');
+}
+
 export function parseIngredients(rawText: string): ParsedIngredient[] {
     if (!rawText) return [];
 
@@ -20,7 +31,7 @@ export function parseIngredients(rawText: string): ParsedIngredient[] {
         /(?:Ingredienser|Innehåll)[:\s]*([\s\S]*?)(?=(?:\r?\n\s*(?:Förvaring|Ursprung|Lägsta|Högsta|Tillverkningsland|Näringsvärde|Näringsdeklaration|Hållbarhet|Bäst före)|$))/i
     );
 
-    const targetText = ingBlockMatch ? ingBlockMatch[1] : rawText;
+    const targetText = ingBlockMatch?.[1] ?? rawText;
     const cleanText = targetText.replace(/\.\s*$/, '').trim();
     const parts = cleanText.split(/[,•;]/);
     const results: ParsedIngredient[] = [];
@@ -32,7 +43,7 @@ export function parseIngredients(rawText: string): ParsedIngredient[] {
 
         const match = trimmed.match(percentRegex);
         if (match) {
-            results.push({ name: match[1].trim(), percent: parseSwedishFloat(match[2]) });
+            results.push({ name: (match[1] ?? '').trim(), percent: parseSwedishFloat(match[2]) });
         } else if (trimmed.length > 1) {
             results.push({ name: trimmed, percent: null });
         }
@@ -81,10 +92,11 @@ export function extractProductFromText(rawInput: string, sourceHint = ''): Extra
         .split('\n')
         .map(l => l.trim())
         .filter(Boolean);
-    let title = '';
+    let title: string;
 
-    if (lines.length > 0 && !/^(ingredienser|näringsvärde|näringsdeklaration)/i.test(lines[0])) {
-        title = lines[0];
+    const firstLine = lines[0];
+    if (firstLine && !/^(ingredienser|näringsvärde|näringsdeklaration)/i.test(firstLine)) {
+        title = firstLine;
     } else {
         title = sourceHint.replace(/^https?:\/\/[^\/]+\//, '').split('/')[0] || 'Imported Food';
     }

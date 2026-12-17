@@ -3,6 +3,7 @@ import { FOOD_DATABASE } from '../data/index.js';
 import { UNIT_CONVERSIONS, type UnitKey } from '../config/units.js';
 import { state, getCurrentDayData, persistActiveWeek } from '../state/store.js';
 import { renderDietList } from './foodTracker.js';
+import { escapeHtml } from '../services/html.js';
 import { renderNutritionPanel } from './nutritionPanel.js';
 import type { FoodProfile } from '../types/food.types.js';
 
@@ -28,8 +29,8 @@ const unitMenu = document.getElementById('unit-menu');
 const currentUnitLabel = document.getElementById('current-unit-label');
 
 function getSortedFoods(): Array<{ key: string } & FoodProfile> {
-    return Object.keys(FOOD_DATABASE)
-        .map(key => ({ key, ...FOOD_DATABASE[key] }))
+    return Object.entries(FOOD_DATABASE)
+        .map(([key, food]) => ({ key, ...food }))
         .sort((a, b) => a.displayName.localeCompare(b.displayName));
 }
 
@@ -65,7 +66,7 @@ function renderFoodDropdown(filterQuery = ''): void {
 
         const calories = food.general.Calories ?? 0;
         li.innerHTML = `
-            <span>${food.displayName}</span>
+            <span>${escapeHtml(food.displayName)}</span>
             <span class="item-calories">${calories} kcal/100g</span>
         `;
 
@@ -271,7 +272,7 @@ export function initFoodSelector(): void {
         } else if (e.key === 'Enter') {
             if (!amountDropdown?.classList.contains('hidden') && highlightedAmountIndex >= 0) {
                 e.preventDefault();
-                amountInput.value = String(presets[highlightedAmountIndex]);
+                amountInput.value = String(presets[highlightedAmountIndex] ?? amountInput.value);
                 closeAmountDropdown();
             } else {
                 commitAddFood();
@@ -309,11 +310,8 @@ export function initFoodSelector(): void {
             const filtered = getSortedFoods().filter(
                 f => !q || f.displayName.toLowerCase().includes(q) || f.aliases.some(a => a.toLowerCase().includes(q))
             );
-            if (highlightedFoodIndex >= 0 && filtered[highlightedFoodIndex]) {
-                selectFood(filtered[highlightedFoodIndex].key);
-            } else if (filtered.length > 0) {
-                selectFood(filtered[0].key);
-            }
+            const pick = filtered[highlightedFoodIndex] ?? filtered[0];
+            if (pick) selectFood(pick.key);
         } else if (e.key === 'Escape') {
             closeFoodDropdown();
         }

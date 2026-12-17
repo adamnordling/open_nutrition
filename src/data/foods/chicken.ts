@@ -17,9 +17,9 @@ export const chicken: SparseFoodProfile = {
     lipids: {
         'Total Fat': 3.6,
         'Saturated Fat': 1.01,
-        'Myristic Acid (C14:0)': 0.03,
-        'Palmitic Acid (C16:0)': 0.72,
-        'Stearic Acid (C18:0)': 0.26,
+        'Myristic Acid (C14:0)': 30,
+        'Palmitic Acid (C16:0)': 720,
+        'Stearic Acid (C18:0)': 260,
         'Monounsaturated Fat': 1.15,
         'Oleic Acid (C18:1)': 1.1,
         'Palmitoleic Acid (C16:1)': 0.05,

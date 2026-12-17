@@ -1,13 +1,14 @@
 // src/main.ts
 import './style.css';
 import { state, DAYS, getCurrentDayData, persistActiveWeek } from './state/store';
-import { renderNutritionPanel } from './ui/nutritionPanel';
+import { renderNutritionPanel, initNutritionPanel } from './ui/nutritionPanel';
 import { renderDietList } from './ui/foodTracker';
 import { initWaterTracker } from './ui/summaryDashboard';
 import { initFoodSelector } from './ui/foodSelector';
 import { initComparisonMode } from './ui/comparisonMode';
 import { initImportModal } from './ui/importModal';
 import { initInsightCard, hideFoodInsight } from './ui/insightCard';
+import { escapeHtml } from './services/html';
 import type { DayOfWeek, SavedPlan } from './types/state.types';
 
 export function showToast(message: string): void {
@@ -40,54 +41,6 @@ modalBackdrop?.addEventListener('click', e => {
     if (e.target === modalBackdrop) closeModal();
 });
 
-// 2. Corner Navigation (☰ -> |||)
-const navToggleBtn = document.getElementById('nav-toggle-btn');
-const navDropdown = document.getElementById('nav-dropdown');
-
-function closeNav(): void {
-    navToggleBtn?.classList.remove('is-active');
-    navToggleBtn?.setAttribute('aria-expanded', 'false');
-    navDropdown?.classList.add('hidden');
-}
-
-navToggleBtn?.addEventListener('click', e => {
-    e.stopPropagation();
-    const isOpen = navToggleBtn.classList.toggle('is-active');
-    navToggleBtn.setAttribute('aria-expanded', String(isOpen));
-    navDropdown?.classList.toggle('hidden', !isOpen);
-});
-
-document.addEventListener('click', e => {
-    const target = e.target as HTMLElement;
-    if (!target.closest('.corner-nav-wrapper')) closeNav();
-});
-
-document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') closeNav();
-});
-
-document.getElementById('menu-btn-clear')?.addEventListener('click', () => {
-    const day = getCurrentDayData();
-    if (day.unassigned.length === 0 && day.meals.length === 0) {
-        closeNav();
-        return;
-    }
-    day.unassigned = [];
-    day.meals = [];
-    state.selectedMealId = null;
-    state.selectedFoodId = null;
-    hideFoodInsight();
-    persistActiveWeek();
-    renderDietList();
-    renderNutritionPanel();
-    closeNav();
-});
-
-document.getElementById('menu-btn-profile')?.addEventListener('click', () => {
-    alert('Calorie & DRI Profile customizer coming in next module!');
-    closeNav();
-});
-
 // 3. Day Tabs
 document.querySelectorAll('.day-btn').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -117,15 +70,15 @@ document.getElementById('add-meal-btn')?.addEventListener('click', () => {
 });
 
 document.getElementById('copy-prev-day-btn')?.addEventListener('click', () => {
-    const idx = DAYS.indexOf(state.currentDay);
-    if (idx === 0) {
+    const prevName = DAYS[DAYS.indexOf(state.currentDay) - 1];
+    if (!prevName) {
         alert('No previous day for Monday!');
         return;
     }
-    const prevDay = state.weekData[DAYS[idx - 1]];
+    const prevDay = state.weekData[prevName];
 
     if (!prevDay || (prevDay.unassigned.length === 0 && prevDay.meals.length === 0)) {
-        alert(`No meals found on ${DAYS[idx - 1]} to copy.`);
+        alert(`No meals found on ${prevName} to copy.`);
         return;
     }
 
@@ -172,21 +125,20 @@ function renderSavedPlansList(): void {
         string,
         SavedPlan
     >;
-    const names = Object.keys(allPlans);
+    const plans = Object.entries(allPlans);
 
-    if (names.length === 0) {
+    if (plans.length === 0) {
         listEl.innerHTML = `<div style="padding: 16px; text-align: center; color: var(--text-muted); font-size: 12px;">No saved week plans yet.</div>`;
         return;
     }
 
-    names.forEach(name => {
-        const item = allPlans[name];
+    plans.forEach(([name, item]) => {
         const row = document.createElement('div');
         row.className = 'saved-plan-item';
         row.innerHTML = `
             <div>
-                <div class="saved-plan-name">${item.name}</div>
-                <div class="saved-plan-date">Saved on ${item.date}</div>
+                <div class="saved-plan-name">${escapeHtml(item.name)}</div>
+                <div class="saved-plan-date">Saved on ${escapeHtml(item.date)}</div>
             </div>
             <div class="plan-item-actions">
                 <button type="button" class="plan-load-btn">Load</button>
@@ -264,13 +216,9 @@ if (footerYear) footerYear.textContent = String(new Date().getFullYear());
 
 // 8. Global Click
 document.addEventListener('click', e => {
-    const target = e.target as HTMLElement;
-    const isInside =
-        target.closest('.meal-group-card') ||
-        target.closest('.quick-log-card') ||
-        target.closest('#food-insight-card') ||
-        target.closest('.input-card') ||
-        target.closest('.corner-nav-wrapper');
+    // composedPath is fixed at dispatch, so it still works after a panel has re-rendered the clicked node
+    const keep = '.meal-group-card, .quick-log-card, #food-insight-card, .input-card, .right-panel';
+    const isInside = e.composedPath().some(el => el instanceof Element && el.matches(keep));
 
     if (!isInside && (state.selectedMealId !== null || state.selectedFoodId !== null)) {
         state.selectedMealId = null;
@@ -283,6 +231,7 @@ document.addEventListener('click', e => {
 
 // 9. Bootstrap
 initInsightCard();
+initNutritionPanel();
 initWaterTracker();
 initFoodSelector();
 initComparisonMode();

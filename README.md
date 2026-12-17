@@ -3,7 +3,7 @@
 > The nutrition tracker that shows you more. 100% free, open source, zero ads, no account required.
 
 [![Lighthouse Performance](https://img.shields.io/badge/Lighthouse-100%2F100-10b981?style=flat-square&logo=lighthouse)](https://opennutrition.adamnordling.se/)
-[![TypeScript Strict](https://img.shields.io/badge/TypeScript-Strict%205.8-3178c6?style=flat-square&logo=typescript)](tsconfig.json)
+[![TypeScript Strict](https://img.shields.io/badge/TypeScript-Strict%206.0-3178c6?style=flat-square&logo=typescript)](tsconfig.json)
 [![Vite](https://img.shields.io/badge/Bundler-Vite%208-646cff?style=flat-square&logo=vite)](vite.config.ts)
 [![License: MIT](https://img.shields.io/badge/License-MIT-0f172a?style=flat-square)](LICENSE)
 [![Zero Telemetry](https://img.shields.io/badge/Privacy-100%25%20Local--First-10b981?style=flat-square)](#privacy--telemetry)

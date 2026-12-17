@@ -86,7 +86,7 @@
     }
 
     .ring-unit {
-        font-size: 9px;
+        font-size: max(9px, var(--fs-min, 0px));
         color: var(--text-muted);
         font-weight: 700;
         text-transform: uppercase;
@@ -94,7 +94,7 @@
     }
 
     .ring-label {
-        font-size: 10px;
+        font-size: max(10px, var(--fs-min, 0px));
         font-weight: 700;
         color: var(--text-muted);
         text-transform: uppercase;
@@ -125,13 +125,13 @@
     }
 
     .water-title {
-        font-size: 11px;
+        font-size: max(11px, var(--fs-min, 0px));
         font-weight: 700;
         color: var(--text-color);
     }
 
     .water-vol-text {
-        font-size: 11px;
+        font-size: max(11px, var(--fs-min, 0px));
         color: #0284c7;
         font-weight: 700;
         font-family: var(--font-mono);
@@ -213,7 +213,7 @@
         grid-template-columns: 75px 1fr 135px 38px;
         align-items: center;
         gap: 10px;
-        font-size: 11px;
+        font-size: max(11px, var(--fs-min, 0px));
     }
 
     .macro-name {
@@ -280,7 +280,7 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
-        font-size: 10px;
+        font-size: max(10px, var(--fs-min, 0px));
     }
 
     .glycine-title {

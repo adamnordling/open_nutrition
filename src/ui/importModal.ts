@@ -1,5 +1,5 @@
-import { extractProductFromText } from '../services/groceryParser.js';
-import { FOOD_DATABASE } from '../data/index.js';
+import { extractProductFromText, htmlToText } from '../services/groceryParser.js';
+import { addCustomFood } from '../data/index.js';
 import { getCurrentDayData, persistActiveWeek } from '../state/store.js';
 import { renderDietList } from './foodTracker.js';
 import { renderNutritionPanel } from './nutritionPanel.js';
@@ -141,7 +141,7 @@ export function initImportModal(showToast: (msg: string) => void): void {
             const res = await fetch(proxy);
             if (!res.ok) throw new Error(String(res.status));
             const html = await res.text();
-            displayProduct(extractProductFromText(html, url));
+            displayProduct(extractProductFromText(htmlToText(html), url));
         } catch {
             botWarning?.classList.remove('hidden');
         } finally {
@@ -155,7 +155,7 @@ export function initImportModal(showToast: (msg: string) => void): void {
         const amountGrams = parseFloat(amountInput?.value ?? '100') || 100;
         const food = parsedProduct.foodDef;
 
-        FOOD_DATABASE[food.id] = food;
+        addCustomFood(food);
 
         const day = getCurrentDayData();
         day.unassigned.push({

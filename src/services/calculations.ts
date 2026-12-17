@@ -37,8 +37,8 @@ export function calculateAggregate(items: DietItem[]): AggregatedNutrients {
             for (const compound of Object.keys(NUTRIENT_UNITS[cat])) {
                 const rawVal = getNutrientValue(item, cat, compound);
                 const rate = absorptionMap[compound] ?? 1.0;
-                totals[cat][compound] += rawVal;
-                totals[cat][`${compound}_absorbed`] += rawVal * rate;
+                totals[cat][compound] = (totals[cat][compound] ?? 0) + rawVal;
+                totals[cat][`${compound}_absorbed`] = (totals[cat][`${compound}_absorbed`] ?? 0) + rawVal * rate;
             }
         }
     });

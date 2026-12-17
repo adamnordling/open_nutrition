@@ -183,100 +183,6 @@
         gap: 14px;
     }
 
-    .mode-view.hidden,
-    .hidden {
-        display: none !important;
-    }
-
-    /* Top Corner Navigation */
-    .corner-nav-wrapper {
-        position: fixed;
-        top: 24px;
-        left: 28px;
-        z-index: 500;
-    }
-
-    .nav-toggle-btn {
-        display: inline-flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 3.5px;
-        width: 32px;
-        height: 32px;
-        border-radius: 6px;
-        background: transparent;
-        border: none;
-        cursor: pointer;
-        padding: 0;
-        transition:
-            transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-            opacity 0.2s ease;
-    }
-
-    .nav-toggle-btn:hover {
-        opacity: 0.7;
-    }
-
-    .nav-toggle-btn .bar {
-        display: block;
-        width: 15px;
-        height: 2px;
-        background-color: var(--text-color);
-        border-radius: 1px;
-    }
-
-    .nav-toggle-btn.is-active {
-        transform: rotate(90deg);
-    }
-
-    .nav-toggle-btn.is-active .bar {
-        background-color: var(--primary-color);
-    }
-
-    .minimal-nav-dropdown {
-        position: absolute;
-        top: calc(100% + 14px);
-        left: 0;
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
-        padding: 10px 4px;
-        z-index: 501;
-        opacity: 1;
-        transform: translateY(0);
-        transition:
-            opacity 0.18s ease,
-            transform 0.18s ease;
-    }
-
-    .minimal-nav-dropdown.hidden {
-        opacity: 0;
-        transform: translateY(-6px);
-        pointer-events: none;
-    }
-
-    .min-nav-link {
-        font-family: var(--font-mono);
-        font-size: 13px;
-        letter-spacing: 0.02em;
-        color: var(--text-muted);
-        text-decoration: none;
-        background: none;
-        border: none;
-        padding: 0;
-        margin: 0;
-        text-align: left;
-        cursor: pointer;
-        transition: color 0.15s ease;
-    }
-
-    .min-nav-link:hover {
-        color: var(--text-color);
-        text-decoration: underline;
-        text-underline-offset: 4px;
-    }
-
     /* Footer */
     .app-footer {
         position: relative;
@@ -320,7 +226,7 @@
 
     .footer-sep {
         color: #475569;
-        font-size: 10px;
+        font-size: max(10px, var(--fs-min, 0px));
     }
 
     .footer-author a {
@@ -336,7 +242,7 @@
 
     .footer-center {
         color: #64748b;
-        font-size: 11px;
+        font-size: max(11px, var(--fs-min, 0px));
     }
 
     .footer-links {
@@ -357,10 +263,6 @@
     }
 
     @media (max-width: 768px) {
-        .corner-nav-wrapper {
-            top: 16px;
-            left: 16px;
-        }
         .footer-slim-container {
             flex-direction: column;
             gap: 8px;

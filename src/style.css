@@ -10,3 +10,10 @@
 @import './styles/nutrition.css' layer(components);
 @import './styles/tracker.css' layer(components);
 @import './styles/comparison.css' layer(components);
+
+/* Highest layer, so it beats component display rules */
+@layer utilities {
+    .hidden {
+        display: none;
+    }
+}

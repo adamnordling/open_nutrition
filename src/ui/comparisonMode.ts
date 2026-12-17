@@ -3,8 +3,9 @@ import { FOOD_DATABASE } from '../data/index.js';
 import { UNIT_CONVERSIONS, type UnitKey } from '../config/units.js';
 import { state } from '../state/store.js';
 import { renderNutritionPanel } from './nutritionPanel.js';
+import { escapeHtml } from '../services/html.js';
 
-export function updateSlotUI(slotIndex: number): void {
+export function updateSlotUI(slotIndex: 0 | 1): void {
     const slot = state.compareSlots[slotIndex];
     const cardEl = document.getElementById(`slot-${slotIndex + 1}-card`);
     const statusEl = document.getElementById(`slot-${slotIndex + 1}-status`);
@@ -14,7 +15,7 @@ export function updateSlotUI(slotIndex: number): void {
 
     if (statusEl) {
         if (slot.parsed) {
-            statusEl.innerHTML = `Loaded: <strong>${slot.parsed.amount}g</strong> ${slot.parsed.displayName}`;
+            statusEl.innerHTML = `Loaded: <strong>${slot.parsed.amount}g</strong> ${escapeHtml(slot.parsed.displayName)}`;
             statusEl.classList.add('active');
         } else {
             statusEl.textContent = 'No food loaded';
@@ -23,7 +24,7 @@ export function updateSlotUI(slotIndex: number): void {
     }
 }
 
-function setupComparisonSlot(slotIndex: number): void {
+function setupComparisonSlot(slotIndex: 0 | 1): void {
     const num = slotIndex + 1;
     let slotFoodKey: string | null = null;
     let slotUnit: UnitKey = 'g';
@@ -50,8 +51,8 @@ function setupComparisonSlot(slotIndex: number): void {
         if (!dropdownList) return;
         dropdownList.innerHTML = '';
         const query = q.trim().toLowerCase();
-        const filtered = Object.keys(FOOD_DATABASE)
-            .map(k => ({ key: k, ...FOOD_DATABASE[k] }))
+        const filtered = Object.entries(FOOD_DATABASE)
+            .map(([key, food]) => ({ key, ...food }))
             .filter(
                 f =>
                     !query ||
@@ -64,7 +65,7 @@ function setupComparisonSlot(slotIndex: number): void {
             const li = document.createElement('li');
             li.className = 'food-dropdown-item';
             if (idx === highlightedIndex) li.classList.add('is-selected');
-            li.innerHTML = `<span>${food.displayName}</span><span class="item-calories">${food.general.Calories ?? 0} kcal/100g</span>`;
+            li.innerHTML = `<span>${escapeHtml(food.displayName)}</span><span class="item-calories">${food.general.Calories ?? 0} kcal/100g</span>`;
             li.addEventListener('mousedown', e => {
                 e.preventDefault();
                 slotFoodKey = food.key;
@@ -179,7 +180,7 @@ export function initComparisonMode(): void {
     setupComparisonSlot(1);
 
     document.querySelectorAll('.color-options').forEach(optionsContainer => {
-        const slotIndex = parseInt(optionsContainer.getAttribute('data-slot') ?? '1', 10) - 1;
+        const slotIndex = optionsContainer.getAttribute('data-slot') === '2' ? 1 : 0;
         optionsContainer.querySelectorAll<HTMLElement>('.color-dot').forEach(dot => {
             dot.addEventListener('click', () => {
                 optionsContainer.querySelectorAll('.color-dot').forEach(d => {

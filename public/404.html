@@ -4,9 +4,9 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>404 | Page Not Found | Open Nutrition</title>
-        <link rel="icon" type="image/png" sizes="32x32" href="favicons/favicon-32x32.png" />
-        <link rel="icon" type="image/png" sizes="16x16" href="favicons/favicon-16x16.png" />
-        <link rel="apple-touch-icon" sizes="180x180" href="favicons/apple-touch-icon.png" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicons/favicon-32x32.png" />
+        <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicons/favicon-16x16.png" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicons/apple-touch-icon.png" />
         <style>
             :root {
                 --bg-color: #fbfdfc;
@@ -148,12 +148,12 @@
             </p>
 
             <div class="error-actions">
-                <a href=".." class="btn-home">
+                <a href="/" class="btn-home">
                     <span lang="en">Return Home</span>
                     <span lang="sv">Tillbaka hem</span>
                 </a>
                 <a
-                    href="https://opennutrition.adamnordling.se"
+                    href="https://github.com/adamnordling/open_nutrition"
                     target="_blank"
                     rel="noopener noreferrer"
                     class="btn-github"
@@ -168,24 +168,6 @@
             </p>
         </main>
 
-        <script>
-            const savedLang =
-                localStorage.getItem('site_lang') || (navigator.languages?.some(l => l.startsWith('sv')) ? 'sv' : 'en');
-            document.documentElement.lang = savedLang;
-
-            let seconds = 6;
-            const cdEn = document.getElementById('countdown');
-            const cdSv = document.getElementById('countdown-sv');
-
-            const timer = setInterval(() => {
-                seconds--;
-                if (cdEn) cdEn.textContent = seconds;
-                if (cdSv) cdSv.textContent = seconds;
-                if (seconds <= 0) {
-                    clearInterval(timer);
-                    window.location.href = './'; // Relative path safely navigates to repository root on GitHub Pages
-                }
-            }, 1000);
-        </script>
+        <script src="/404.js"></script>
     </body>
 </html>

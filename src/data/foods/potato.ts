@@ -31,8 +31,8 @@ export const potato: SparseFoodProfile = {
     lipids: {
         'Total Fat': 0.1,
         'Saturated Fat': 0.03,
-        'Palmitic Acid (C16:0)': 0.02,
-        'Stearic Acid (C18:0)': 0.01,
+        'Palmitic Acid (C16:0)': 20,
+        'Stearic Acid (C18:0)': 10,
         'Monounsaturated Fat': 0.01,
         'Oleic Acid (C18:1)': 0.01,
         'Polyunsaturated Fat': 0.04,

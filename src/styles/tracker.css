@@ -21,7 +21,7 @@
         background: #f8fafc;
         border: 1px solid var(--border-color);
         border-radius: 6px;
-        font-size: 11px;
+        font-size: max(11px, var(--fs-min, 0px));
         font-weight: 700;
         color: var(--text-secondary);
         cursor: pointer;
@@ -58,7 +58,7 @@
         border: 1px solid var(--border-color);
         border-radius: 5px;
         padding: 3px 8px;
-        font-size: 11px;
+        font-size: max(11px, var(--fs-min, 0px));
         font-weight: 600;
         color: var(--text-muted);
         cursor: pointer;
@@ -84,7 +84,7 @@
     }
 
     .active-day-badge {
-        font-size: 10px;
+        font-size: max(10px, var(--fs-min, 0px));
         font-weight: 700;
         background: var(--primary-light);
         color: var(--primary-dark);
@@ -98,7 +98,7 @@
         border: 1px dashed var(--border-color);
         border-radius: 6px;
         padding: 3px 10px;
-        font-size: 11px;
+        font-size: max(11px, var(--fs-min, 0px));
         font-weight: 700;
         color: var(--primary-dark);
         cursor: pointer;
@@ -134,7 +134,7 @@
         height: 40px;
         padding-left: 36px;
         padding-right: 12px;
-        background: #f8fafc;
+        background: #ffffff;
         border: 1px solid var(--border-color);
         border-radius: 8px;
         font-size: 13px;
@@ -149,9 +149,14 @@
         box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
     }
 
+    /* Room for the Import URL button inside the field */
+    .search-input-wrapper #food-search-input {
+        padding-right: 104px;
+    }
+
     .input-inline-hint {
         margin-top: 8px;
-        font-size: 11px;
+        font-size: max(11px, var(--fs-min, 0px));
         color: var(--text-muted);
         display: flex;
         align-items: center;
@@ -214,7 +219,7 @@
 
     .food-dropdown-item .item-calories {
         font-family: var(--font-mono);
-        font-size: 11px;
+        font-size: max(11px, var(--fs-min, 0px));
         color: var(--text-muted);
     }
 
@@ -437,8 +442,8 @@
         background-color: #f8fafc;
     }
     .diet-item.selected {
-        background-color: var(--primary-light) !important;
-        border-color: var(--primary-border) !important;
+        background-color: var(--primary-light);
+        border-color: var(--primary-border);
     }
 
     .diet-item-info {
@@ -456,7 +461,7 @@
     }
 
     .diet-unit-breakdown {
-        font-size: 11px;
+        font-size: max(11px, var(--fs-min, 0px));
         color: var(--text-muted);
         font-family: var(--font-mono);
     }
@@ -519,7 +524,7 @@
     }
 
     .meal-cals-badge {
-        font-size: 10px;
+        font-size: max(10px, var(--fs-min, 0px));
         font-family: var(--font-mono);
         color: var(--text-muted);
     }
@@ -563,7 +568,7 @@
     }
 
     .quick-log-title {
-        font-size: 11px;
+        font-size: max(11px, var(--fs-min, 0px));
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.5px;
@@ -571,7 +576,7 @@
     }
 
     .quick-log-cals {
-        font-size: 10px;
+        font-size: max(10px, var(--fs-min, 0px));
         font-family: var(--font-mono);
         color: var(--text-muted);
     }
@@ -601,7 +606,7 @@
     }
 
     .insight-badge {
-        font-size: 9px;
+        font-size: max(9px, var(--fs-min, 0px));
         text-transform: uppercase;
         letter-spacing: 0.6px;
         font-weight: 700;
@@ -630,7 +635,7 @@
     }
 
     .insight-family {
-        font-size: 11px;
+        font-size: max(11px, var(--fs-min, 0px));
         color: var(--text-muted);
         font-style: italic;
         margin-bottom: 8px;
@@ -646,7 +651,7 @@
     .insight-tag {
         background: #fef3c7;
         color: #92400e;
-        font-size: 9px;
+        font-size: max(9px, var(--fs-min, 0px));
         font-weight: 600;
         padding: 2px 6px;
         border-radius: 4px;
@@ -666,7 +671,7 @@
     }
 
     .insight-label {
-        font-size: 10px;
+        font-size: max(10px, var(--fs-min, 0px));
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.3px;
@@ -683,7 +688,7 @@
     }
 
     .insight-block p {
-        font-size: 11px;
+        font-size: max(11px, var(--fs-min, 0px));
         color: var(--text-secondary);
         line-height: 1.45;
     }
@@ -760,6 +765,8 @@
         border: 1px solid var(--border-color);
         border-radius: 6px;
         font-size: 13px;
+        background: #ffffff;
+        color: var(--text-color);
         outline: none;
     }
 
@@ -826,7 +833,7 @@
     }
 
     .saved-plan-date {
-        font-size: 10px;
+        font-size: max(10px, var(--fs-min, 0px));
         color: var(--text-muted);
     }
 
@@ -841,7 +848,7 @@
         border: 1px solid var(--primary-border);
         border-radius: 4px;
         padding: 3px 8px;
-        font-size: 11px;
+        font-size: max(11px, var(--fs-min, 0px));
         font-weight: 700;
         cursor: pointer;
     }
@@ -885,11 +892,11 @@
     .url-import-trigger {
         position: absolute;
         right: 6px;
-        background: #f1f5f9;
+        background: #ffffff;
         border: 1px solid var(--border-color);
         border-radius: 6px;
         padding: 4px 8px;
-        font-size: 11px;
+        font-size: max(11px, var(--fs-min, 0px));
         font-weight: 600;
         color: var(--text-secondary);
         cursor: pointer;
@@ -947,7 +954,7 @@
     }
 
     .preview-sub-header {
-        font-size: 11px;
+        font-size: max(11px, var(--fs-min, 0px));
         font-weight: 700;
         text-transform: uppercase;
         color: var(--text-muted);
@@ -963,7 +970,7 @@
         background: #ecfdf5;
         color: #065f46;
         border: 1px solid rgba(16, 185, 129, 0.25);
-        font-size: 11px;
+        font-size: max(11px, var(--fs-min, 0px));
         padding: 2px 6px;
         border-radius: 4px;
         font-family: var(--font-mono);
@@ -987,7 +994,7 @@
     }
 
     .badge-matched {
-        font-size: 10px;
+        font-size: max(10px, var(--fs-min, 0px));
         font-weight: 700;
         color: #065f46;
         background: #ecfdf5;
@@ -1001,7 +1008,7 @@
         border: 1px solid #fde68a;
         border-radius: 6px;
         padding: 8px 10px;
-        font-size: 11px;
+        font-size: max(11px, var(--fs-min, 0px));
         color: #92400e;
         line-height: 1.4;
         margin-top: 6px;
