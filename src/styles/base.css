@@ -19,41 +19,21 @@
         letter-spacing: -0.015em;
     }
 
-    .ambient-glow {
+    /* Ambient backdrop: soft green light over white, with grain from ambientBackground.ts on top */
+    body::before {
+        content: '';
         position: fixed;
-        border-radius: 50%;
-        filter: blur(100px);
+        inset: 0;
+        z-index: -1;
         pointer-events: none;
-        z-index: 0;
-    }
-
-    .glow-top-left {
-        top: -8vw;
-        left: -8vw;
-        width: 35vw;
-        height: 35vw;
-        min-width: 440px;
-        min-height: 440px;
-        max-width: 620px;
-        max-height: 620px;
-        background: radial-gradient(circle, rgba(16, 185, 129, 0.17) 0%, rgba(52, 211, 153, 0.05) 55%, transparent 75%);
-    }
-
-    .glow-top-right {
-        top: 2vw;
-        right: -8vw;
-        width: 32vw;
-        height: 32vw;
-        min-width: 400px;
-        min-height: 400px;
-        max-width: 580px;
-        max-height: 580px;
-        background: radial-gradient(
-            circle,
-            rgba(16, 185, 129, 0.13) 0%,
-            rgba(110, 231, 183, 0.04) 60%,
-            transparent 80%
-        );
+        background-image:
+            var(--grain, none),
+            radial-gradient(ellipse 70% 60% at 0% 0%, rgba(16, 185, 129, 0.24), transparent 70%),
+            radial-gradient(ellipse 55% 50% at 100% 8%, rgba(52, 211, 153, 0.18), transparent 70%),
+            radial-gradient(ellipse 60% 55% at 85% 100%, rgba(6, 95, 70, 0.14), transparent 70%),
+            radial-gradient(ellipse 65% 50% at 10% 85%, rgba(110, 231, 183, 0.18), transparent 70%),
+            linear-gradient(160deg, #f4fbf8 0%, #ffffff 45%, #eef9f4 100%);
+        background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
     }
 
     .resizable-scroll-container {
