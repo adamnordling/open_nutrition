@@ -1,9 +1,9 @@
-import type { SparseFoodProfile } from '../../types/food.ts';
+import type { SparseFoodProfile } from '../../../types/food.ts';
 
 export const potato: SparseFoodProfile = {
     id: 'potato',
     displayName: 'Russet Potato (Boiled)',
-    aliases: ['potato', 'potatoes', 'russet potato'],
+    aliases: ['potato', 'potatoes', 'russet potato', 'potatis'],
     insights: {
         family: 'Solanaceae (Nightshade Family, Stem Tuber)',
         tags: ['#1 Satiety Index', 'Low FODMAP', 'Cellular Whole Carb'],
