@@ -24,7 +24,6 @@ export interface FoodPickerIds {
 
 export interface FoodPickerOptions {
     onConfirm: (foodKey: string, food: FoodProfile, grams: number) => void;
-    onSearchStart?: () => void;
 }
 
 export interface FoodPicker {
@@ -226,7 +225,6 @@ export function createFoodPicker(ids: FoodPickerIds, options: FoodPickerOptions)
     });
 
     searchInput?.addEventListener('focus', () => {
-        options.onSearchStart?.();
         openFoods();
     });
     searchInput?.addEventListener('input', openFoods);

@@ -1,7 +1,6 @@
 import { getCurrentDayData, persistActiveWeek, state } from '../../state/store.ts';
 import { renderAll } from '../../app/render.ts';
 import { createFoodPicker } from '../../ui/foodPicker.ts';
-import { byId } from '../../utils/dom.ts';
 
 export function initFoodSelector(): void {
     createFoodPicker(
@@ -22,9 +21,6 @@ export function initFoodSelector(): void {
             unitLabel: 'current-unit-label'
         },
         {
-            onSearchStart: () => {
-                byId('first-time-hint')?.classList.add('hidden');
-            },
             onConfirm: (foodKey, food, grams) => {
                 const day = getCurrentDayData();
                 // The quick log, or a meal that no longer exists, falls back to unassigned
