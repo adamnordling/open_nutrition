@@ -47,12 +47,15 @@ function renderPreview(): void {
 
     setHidden('preview-ingredients-wrapper', parsedProduct.ingredients.length === 0);
     byId('import-preview-ingredients')?.replaceChildren(
-        ...parsedProduct.ingredients.map(({ name, percent }) => {
-            const pill = document.createElement('span');
-            pill.className = 'ingredient-pill';
-            pill.textContent = percent ? `${name} (${percent}% → ${Math.round((percent / 100) * grams)}g)` : name;
-            return pill;
-        })
+        ...(parsedProduct.foodDef.components ?? parsedProduct.ingredients.map(i => ({ ...i, foodKey: null }))).map(
+            ({ name, percent, foodKey }) => {
+                const pill = document.createElement('span');
+                pill.className = 'ingredient-pill';
+                const text = percent ? `${name} (${percent}% → ${Math.round((percent / 100) * grams)}g)` : name;
+                pill.textContent = parsedProduct?.foodDef.components && !foodKey ? `${text} – no profile` : text;
+                return pill;
+            }
+        )
     );
 }
 

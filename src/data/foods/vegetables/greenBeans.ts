@@ -3,7 +3,7 @@ import type { SparseFoodProfile } from '../../../types/food.ts';
 export const greenBeans: SparseFoodProfile = {
     id: 'green_beans',
     displayName: 'Green Beans (Raw)',
-    aliases: ['green beans', 'string beans', 'snap beans', 'haricots verts', 'gröna bönor', 'haricots'],
+    aliases: ['green beans', 'string beans', 'snap beans', 'haricots verts', 'haricot verts', 'gröna bönor', 'haricots'],
     insights: {
         family: 'Phaseolus vulgaris (Fabaceae, Legume pod)',
         tags: ['Vitamin K', 'Low Calorie', 'Fiber'],

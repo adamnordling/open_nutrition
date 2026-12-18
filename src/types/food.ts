@@ -8,12 +8,20 @@ export interface BioInsights {
     prepTip?: string;
 }
 
+/** One ingredient of a composite product; `foodKey` is null when no database profile matched. */
+export interface FoodComponent {
+    name: string;
+    foodKey: string | null;
+    percent: number;
+}
+
 export interface FoodProfile {
     id: string;
     displayName: string;
     aliases: string[];
     insights: BioInsights | null;
     absorption: Record<string, number>;
+    components?: FoodComponent[];
     general: NutrientRecord;
     organic_acids: NutrientRecord;
     carbohydrates: NutrientRecord;

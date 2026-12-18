@@ -56,6 +56,30 @@
             border-color 0.12s ease;
     }
 
+    .diet-item {
+        flex-wrap: wrap;
+    }
+
+    .diet-components {
+        flex-basis: 100%;
+        margin-top: 4px;
+        font-size: 12px;
+        color: var(--text-muted, inherit);
+    }
+
+    .diet-components summary {
+        cursor: pointer;
+        font-weight: 600;
+    }
+
+    .diet-component-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 2px 0 2px 12px;
+        list-style: none;
+    }
+
     .diet-item:hover {
         background-color: var(--surface-muted);
     }

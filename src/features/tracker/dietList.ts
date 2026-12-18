@@ -1,3 +1,4 @@
+import type { FoodComponent } from '../../types/food.ts';
 import type { DayData, DietItem, Meal } from '../../types/state.ts';
 import { getCurrentDayData, persistActiveWeek, QUICK_LOG_ID, state } from '../../state/store.ts';
 import { sumCalories } from '../../services/nutrition.ts';
@@ -5,6 +6,10 @@ import { renderAll, renderNutrition } from '../../app/render.ts';
 import { byId, setText } from '../../utils/dom.ts';
 import { escapeHtml } from '../../utils/html.ts';
 import { formatMultiUnits } from '../../utils/format.ts';
+import { FOOD_DATABASE } from '../../data/foodDatabase.ts';
+
+/** Items whose ingredient dropdown is open; survives the full re-render on every click. */
+const expandedItems = new Set<string>();
 
 function toggleFoodLock(item: DietItem): void {
     if (state.selectedFoodId === item.id) {
@@ -37,6 +42,32 @@ function removeFood(items: DietItem[], item: DietItem): void {
     renderAll();
 }
 
+function createComponentList(item: DietItem, components: FoodComponent[]): HTMLDetailsElement {
+    const details = document.createElement('details');
+    details.className = 'diet-components';
+    details.open = expandedItems.has(item.id);
+    const rows = components
+        .map(c => {
+            const grams = (item.amount * c.percent) / 100;
+            const base = c.foodKey ? FOOD_DATABASE[c.foodKey] : undefined;
+            const kcal = base ? Math.round(((base.general['Calories'] ?? 0) * grams) / 100) : null;
+            return `<li class="diet-component-row">
+                <span>${escapeHtml(c.name)}</span>
+                <span>${c.percent}% &middot; ${parseFloat(grams.toFixed(1))} g${kcal === null ? '' : ` &middot; ${kcal} kcal`}</span>
+            </li>`;
+        })
+        .join('');
+    details.innerHTML = `<summary>${components.length} ingredients</summary><ul>${rows}</ul>`;
+    details.addEventListener('click', e => {
+        e.stopPropagation();
+    });
+    details.addEventListener('toggle', () => {
+        if (details.open) expandedItems.add(item.id);
+        else expandedItems.delete(item.id);
+    });
+    return details;
+}
+
 function createFoodItem(items: DietItem[], item: DietItem): HTMLLIElement {
     const li = document.createElement('li');
     li.className = `diet-item ${state.selectedFoodId === item.id ? 'selected' : ''}`;
@@ -47,6 +78,9 @@ function createFoodItem(items: DietItem[], item: DietItem): HTMLLIElement {
         </div>
         <button class="remove-btn" type="button" title="Remove">&times;</button>
     `;
+
+    const components = FOOD_DATABASE[item.foodKey]?.components;
+    if (components?.length) li.append(createComponentList(item, components));
 
     li.addEventListener('click', e => {
         e.stopPropagation();
