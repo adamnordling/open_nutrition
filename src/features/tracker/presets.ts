@@ -74,7 +74,8 @@ function buildBestDay(): void {
     const short = plan.short.map(s => `${s.name} ${s.percent}%`).join(', ');
     showToast(
         `Built ${plan.kcal} of ${plan.kcalTarget} kcal. ${plan.goalsMet} of ${plan.goalsTotal} key targets met.` +
-            (short ? ` Short: ${short}.` : ''),
+            (short ? ` Short: ${short}.` : '') +
+            (plan.suggested.length > 0 ? ` Supplements that could help (allowed in Preferences): ${plan.suggested.join(', ')}.` : ''),
         9000
     );
 }

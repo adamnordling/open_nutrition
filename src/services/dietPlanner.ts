@@ -70,6 +70,8 @@ interface Tracked {
 interface Candidate {
     key: string;
     cap: number;
+    /** Least grams; the daily multivitamin is a fixed one tablet. */
+    min: number;
     slot: MealSlot;
     /** Loss per gram, so supplements are used only when food cannot close a gap. */
     cost: number;
@@ -92,11 +94,15 @@ export interface PlanResult {
     goalsTotal: number;
     /** Targets that could not be reached, worst first. */
     short: { name: string; percent: number }[];
+    /** Supplements the preferences rule out that would close some of those gaps. */
+    suggested: string[];
 }
 
 const MAX_DAY_GRAMS = 2500;
 const SPREAD = 0.02;
 const SUPPLEMENT_COST = 0.4;
+/** Taken every day when supplements are allowed, and planned around. */
+const STANDARD_SUPPLEMENT = 'multivitamin';
 /** Goals not taken from an official recommendation count for much less. */
 const REFERENCE_WEIGHT = 0.15;
 const NOT_GOALS = new Set(['Total Carbohydrates', 'Total Fat', 'Water', 'Calories']);
@@ -226,7 +232,7 @@ function buildCandidates(prefs: Preferences, tracked: Tracked[]): Candidate[] {
                     val.push(amount);
                 }
             });
-            candidates.push({ key, cost: folder === 'supplements' ? SUPPLEMENT_COST : 0, cap: FOOD_CAP[key] ?? FOLDER_CAP[folder] ?? 100, slot, idx, val });
+            candidates.push({ key, min: key === STANDARD_SUPPLEMENT ? 1 : 0, cost: folder === 'supplements' ? SUPPLEMENT_COST : 0, cap: FOOD_CAP[key] ?? FOLDER_CAP[folder] ?? 100, slot, idx, val });
         });
     }
     return candidates;
@@ -242,6 +248,19 @@ function intakeOf(candidates: Candidate[], grams: number[], size: number): numbe
         });
     });
     return intake;
+}
+
+/** Supplements the user has not allowed that would supply the nutrients still missing. */
+function suggestSupplements(prefs: Preferences, missing: Tracked[]): string[] {
+    const names = new Set<string>();
+    for (const sparse of SUPPLEMENT_FOODS) {
+        const food = FOOD_DATABASE[sparse.id];
+        if (!food || supplementAllowed(prefs, sparse.id)) continue;
+        const stub = { id: 0, foodKey: sparse.id, amount: 100, displayName: sparse.id };
+        if (foodConflictNotes(prefs, [stub]).length > 0) continue;
+        if (missing.some(t => (food[t.category][t.name] ?? 0) > 0)) names.add(food.displayName);
+    }
+    return [...names];
 }
 
 /** Finds the amounts of each allowed food that best meet the targets. */
@@ -268,6 +287,10 @@ export function planDay(prefs: Preferences): PlanResult {
         return loss;
     };
 
+    candidates.forEach((c, i) => {
+        if (c.min > 0) change(i, c.min, true);
+    });
+
     for (const fraction of [0.25, 0.1, 0.04]) {
         for (let sweep = 0; sweep < 80; sweep++) {
             let improved = false;
@@ -276,7 +299,7 @@ export function planDay(prefs: Preferences): PlanResult {
                 if (!c) continue;
                 for (const sign of [1, -1]) {
                     const now = grams[i] ?? 0;
-                    const delta = Math.min(c.cap, Math.max(0, now + sign * c.cap * fraction)) - now;
+                    const delta = Math.min(c.cap, Math.max(c.min, now + sign * c.cap * fraction)) - now;
                     if (delta !== 0 && change(i, delta, false) < -1e-9) {
                         change(i, delta, true);
                         improved = true;
@@ -303,8 +326,8 @@ export function planDay(prefs: Preferences): PlanResult {
     const short = goals
         .filter(g => g.percent < 0.95)
         .sort((a, b) => b.t.weight - a.t.weight || a.percent - b.percent)
-        .slice(0, 6)
-        .map(g => ({ name: g.t.name, percent: Math.round(g.percent * 100) }));
+        .slice(0, 6);
+    const suggested = suggestSupplements(prefs, short.map(g => g.t));
 
     return {
         items,
@@ -312,6 +335,7 @@ export function planDay(prefs: Preferences): PlanResult {
         kcalTarget: tracked[0]?.target ?? 0,
         goalsMet: goals.filter(g => g.percent >= 0.95).length,
         goalsTotal: goals.length,
-        short
+        short: short.map(g => ({ name: g.t.name, percent: Math.round(g.percent * 100) })),
+        suggested
     };
 }

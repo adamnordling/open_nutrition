@@ -176,7 +176,7 @@ export const PREFERENCE_SECTIONS: PreferenceSection[] = [
                 default: 'food',
                 options: options([
                     ['food', 'Food only'],
-                    ['basics', 'Basics (vitamin D, B12, omega-3)'],
+                    ['basics', 'Basics (multivitamin, vitamin D, B12, omega-3)'],
                     ['any', 'Any supplement that helps']
                 ])
             },

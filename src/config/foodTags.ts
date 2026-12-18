@@ -91,4 +91,4 @@ export const SUPPLEMENTS = ids(
     'vitamin_d3 vitamin_b12 omega3_fish_oil algae_oil multivitamin magnesium zinc vitamin_c iron vitamin_k2 iodine selenium'
 );
 /** The supplements the "Basics" choice allows. */
-export const SUPPLEMENT_BASICS = ids('vitamin_d3 vitamin_b12 omega3_fish_oil algae_oil');
+export const SUPPLEMENT_BASICS = ids('multivitamin vitamin_d3 vitamin_b12 omega3_fish_oil algae_oil');
