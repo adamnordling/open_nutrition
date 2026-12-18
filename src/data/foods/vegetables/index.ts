@@ -12,6 +12,7 @@ import { eggplant } from './eggplant.ts';
 import { garlic } from './garlic.ts';
 import { greenBeans } from './greenBeans.ts';
 import { greenPeas } from './greenPeas.ts';
+import { jalapeno } from './jalapeno.ts';
 import { kale } from './kale.ts';
 import { leek } from './leek.ts';
 import { onion } from './onion.ts';
@@ -48,5 +49,6 @@ export const VEGETABLE_FOODS: SparseFoodProfile[] = [
     pumpkin,
     leek,
     radish,
+    jalapeno,
     sweetCorn
 ];
