@@ -40,16 +40,14 @@ function profileHtml(food: FoodProfile, canClose: boolean): string {
     `;
 }
 
-/** Fills the pane with the hovered or locked food's profile. Returns false, leaving the pane alone, if there is none. */
+/** Fills the pane with the selected food's profile. Returns false, leaving the pane alone, if there is none. */
 export function showFoodProfile(pane: HTMLElement): boolean {
     const locked = loggedItems().find(item => item.id === state.selectedFoodId);
-    const item = state.hoveredFood ?? locked;
-    const food = item ? FOOD_DATABASE[item.foodKey] : undefined;
+    const food = locked ? FOOD_DATABASE[locked.foodKey] : undefined;
     if (!food?.insights) return false;
 
-    pane.innerHTML = profileHtml(food, locked !== undefined);
-    // Only a locked food opens the sheet on narrow screens
-    pane.classList.toggle('has-selection', locked !== undefined);
+    pane.innerHTML = profileHtml(food, true);
+    pane.classList.add('has-selection');
     pane.querySelector('.close-insight-btn')?.addEventListener('click', () => {
         state.selectedFoodId = null;
         renderAll();
@@ -57,19 +55,11 @@ export function showFoodProfile(pane: HTMLElement): boolean {
     return true;
 }
 
-/** With no food in focus: warnings and gaps for what is logged, then every profile, logged foods first. */
+/** With no food selected: warnings and gaps for what is logged. */
 export function fillOverviewPane(pane: HTMLElement, totals: AggregatedNutrients): void {
     if (showFoodProfile(pane)) return;
 
-    const items = loggedItems();
-    const logged = new Set(items.map(item => item.foodKey));
-    const profiles = Object.entries(FOOD_DATABASE)
-        .sort(([a], [b]) => Number(logged.has(b)) - Number(logged.has(a)))
-        .map(([, food]) => profileHtml(food, false))
-        .join('');
-    const notes =
-        items.length > 0 ? dayNotesHtml(totals) : '<p class="pane-hint">Log a food to see warnings and gaps.</p>';
-
+    const hasItems = loggedItems().length > 0;
     pane.classList.remove('has-selection');
-    pane.innerHTML = `${notes}<h4>Food profiles</h4>${profiles}`;
+    pane.innerHTML = hasItems ? dayNotesHtml(totals) : '<p class="pane-hint">Log a food to see warnings and gaps.</p>';
 }

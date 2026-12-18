@@ -2,7 +2,7 @@ import type { FoodComponent } from '../../types/food.ts';
 import type { DayData, DietItem, Meal } from '../../types/state.ts';
 import { getCurrentDayData, persistActiveWeek, QUICK_LOG_ID, state } from '../../state/store.ts';
 import { sumCalories } from '../../services/nutrition.ts';
-import { renderAll, renderNutrition } from '../../app/render.ts';
+import { renderAll } from '../../app/render.ts';
 import { byId, setText } from '../../utils/dom.ts';
 import { escapeHtml } from '../../utils/html.ts';
 import { formatMultiUnits } from '../../utils/format.ts';
@@ -25,12 +25,6 @@ function toggleMealLock(mealId: string): void {
     state.selectedMealId = state.selectedMealId === mealId ? null : mealId;
     state.selectedFoodId = null;
     renderAll();
-}
-
-function previewFood(item: DietItem | null): void {
-    if (state.selectedFoodId) return;
-    state.hoveredFood = item;
-    renderNutrition();
 }
 
 function removeFood(items: DietItem[], item: DietItem): void {
@@ -85,12 +79,6 @@ function createFoodItem(items: DietItem[], item: DietItem): HTMLLIElement {
     li.addEventListener('click', e => {
         e.stopPropagation();
         toggleFoodLock(item);
-    });
-    li.addEventListener('mouseenter', () => {
-        previewFood(item);
-    });
-    li.addEventListener('mouseleave', () => {
-        previewFood(null);
     });
     li.querySelector('.remove-btn')?.addEventListener('click', e => {
         e.stopPropagation();
@@ -155,8 +143,6 @@ function createQuickLogCard(items: DietItem[]): HTMLDivElement {
 
 export function renderDietList(): void {
     setText('active-day-badge', state.currentDay);
-    // The rows are rebuilt and removed ones never fire mouseleave, so drop any hover preview
-    state.hoveredFood = null;
 
     const day = getCurrentDayData();
     byId('tracker-meals-container')?.replaceChildren(...day.meals.map(meal => createMealCard(day, meal)));

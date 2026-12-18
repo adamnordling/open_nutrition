@@ -49,7 +49,6 @@ export interface AppState {
     selectedMealId: string | null;
     selectedFoodId: number | null;
     hoveredMealId: string | null;
-    hoveredFood: DietItem | null;
     view: PanelView;
     selectedNutrient: NutrientRef | null;
     mode: 'diet' | 'compare';

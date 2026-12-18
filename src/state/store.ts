@@ -22,7 +22,6 @@ export const state: AppState = {
     selectedMealId: null,
     selectedFoodId: null,
     hoveredMealId: null,
-    hoveredFood: null,
     view: 'overview',
     selectedNutrient: null,
     mode: 'diet',
@@ -50,14 +49,10 @@ function getAllCurrentDayItems(): DietItem[] {
     return [...day.unassigned, ...day.meals.flatMap(m => m.items)];
 }
 
-/** What the nutrition panel should show: hover beats lock, lock beats the whole day. */
+/** What the nutrition panel should show: lock beats the whole day. */
 export function getActiveContext(): { items: DietItem[]; label: string } {
     const day = getCurrentDayData();
     const allItems = getAllCurrentDayItems();
-
-    if (state.hoveredFood) {
-        return { items: [state.hoveredFood], label: `Preview: ${state.hoveredFood.displayName}` };
-    }
 
     const lockedFood = allItems.find(i => i.id === state.selectedFoodId);
     if (lockedFood) return { items: [lockedFood], label: `Locked: ${lockedFood.displayName}` };
