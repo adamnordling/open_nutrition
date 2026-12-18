@@ -12,7 +12,6 @@ import { eggplant } from './eggplant.ts';
 import { garlic } from './garlic.ts';
 import { greenBeans } from './greenBeans.ts';
 import { greenPeas } from './greenPeas.ts';
-import { index } from './index.ts';
 import { kale } from './kale.ts';
 import { leek } from './leek.ts';
 import { onion } from './onion.ts';
