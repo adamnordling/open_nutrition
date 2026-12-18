@@ -17,6 +17,8 @@ import {
     PORK_FOODS,
     REFINED_CARBS,
     SHELLFISH_FOODS,
+    IMMUNE_STIMULATING,
+    NEUTRAL_DRINKS,
     SUPPLEMENTS
 } from '../config/foodTags.ts';
 import { PREFERENCE_FIELDS } from '../config/preferences.ts';
@@ -85,8 +87,12 @@ function foodConflicts(prefs: Preferences, foods: Logged[]): PreferenceNote[] {
     if (diet === 'pescatarian') flag('Not pescatarian', MEAT_AND_POULTRY, 'Meat or poultry:');
     if (diet === 'paleo') flag('Not paleo', NOT_PALEO, 'Grains, legumes, dairy or refined oil:');
     if (diet === 'carnivore') {
-        const plants = new Set(foods.filter(f => !ANIMAL.has(f.key) && !SUPPLEMENTS.has(f.key)).map(f => f.key));
+        const plants = new Set(foods.filter(f => !ANIMAL.has(f.key) && !SUPPLEMENTS.has(f.key) && !NEUTRAL_DRINKS.has(f.key)).map(f => f.key));
         flag('Not carnivore', plants, 'Plant foods:');
+    }
+
+    if (chosen(prefs, 'autoimmune').length > 0) {
+        flag('Immune-stimulating supplement', IMMUNE_STIMULATING, 'Can aggravate autoimmune conditions:');
     }
 
     const religious = chosen(prefs, 'religious');

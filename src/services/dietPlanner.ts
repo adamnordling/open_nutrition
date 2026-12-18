@@ -30,8 +30,10 @@ import { SEED_FOODS } from '../data/foods/seeds/index.ts';
 import { SUPPLEMENT_FOODS } from '../data/foods/supplements/index.ts';
 import { SPICE_FOODS } from '../data/foods/spices/index.ts';
 import { VEGETABLE_FOODS } from '../data/foods/vegetables/index.ts';
-import { SUPPLEMENT_BASICS } from '../config/foodTags.ts';
+import { ALCOHOL, PLANNER_SKIP, SUPPLEMENT_BASICS } from '../config/foodTags.ts';
 import { foodConflictNotes, preferenceFocus, preferenceLimits } from './preferenceNotes.ts';
+
+const FOLDER_SUPPLEMENTS = new Set(SUPPLEMENT_FOODS.map(food => food.id));
 
 const FOLDERS: Record<string, SparseFoodProfile[]> = {
     vegetables: VEGETABLE_FOODS,
@@ -56,7 +58,7 @@ const FOLDERS: Record<string, SparseFoodProfile[]> = {
     supplements: SUPPLEMENT_FOODS
 };
 
-type Kind = 'goal' | 'limit' | 'ul' | 'kcal' | 'mass';
+type Kind = 'goal' | 'limit' | 'ul' | 'kcal' | 'mass' | 'pills';
 
 interface Tracked {
     category: CategoryKey;
@@ -104,11 +106,12 @@ export interface PlanResult {
     costPerDay: number;
 }
 
-const MAX_DAY_GRAMS = 2500;
+const MAX_DAY_GRAMS = 5000;
 const SPREAD = 0.02;
 const SUPPLEMENT_COST = 0.4;
 /** Taken every day when supplements are allowed, and planned around. */
 const STANDARD_SUPPLEMENT = 'multivitamin';
+const REGULAR_DRINK = 'red_wine';
 /** Loss per kr, so that of two equally good days the cheaper one wins. */
 const COST_TIEBREAK = 0.003;
 const DAYS_PER_MONTH = 30;
@@ -125,14 +128,28 @@ const dayCost = (candidates: Candidate[], grams: number[]): number =>
         const g = grams[i] ?? 0;
         return g > 0 ? sum + g * c.price + c.overhead : sum;
     }, 0);
-/** Goals not taken from an official recommendation count for much less. */
-const REFERENCE_WEIGHT = 0.15;
-const NOT_GOALS = new Set(['Total Carbohydrates', 'Total Fat', 'Water', 'Calories']);
+/**
+ * Goals without an official recommendation count for much less, and by how well established the category is:
+ * cellular and antioxidant compounds more than adaptogens, and enzymes, which no one needs, hardly at all.
+ */
+const REFERENCE_WEIGHT: Partial<Record<CategoryKey, number>> = {
+    cellular_bioactives: 0.35,
+    antioxidants: 0.25,
+    organic_acids: 0.08,
+    myconutrients_and_adaptogens: 0.1,
+    bioactive_enzymes: 0.05
+};
+const DEFAULT_REFERENCE_WEIGHT = 0.2;
+const NOT_GOALS = new Set(['Total Carbohydrates', 'Total Fat', 'Calories']);
+/** Doses of supplements per day before each further one starts to count against the plan. */
+const COMFORTABLE_PILLS = 6;
+const PILL_BURDEN = 0.25;
 const CORE = new Set([...(ESSENTIAL_NUTRIENTS.vitamins ?? []), ...(ESSENTIAL_NUTRIENTS.minerals ?? [])]);
 const IMPORTANT = new Set(['EPA', 'DHA', 'Total Protein', 'Soluble Fiber', 'Insoluble Fiber']);
 
 function goalWeight(category: CategoryKey, name: string, official: boolean): number {
-    if (!official) return REFERENCE_WEIGHT;
+    if (!official) return REFERENCE_WEIGHT[category] ?? DEFAULT_REFERENCE_WEIGHT;
+    if (name === 'Water') return 1.5;
     if (CORE.has(name)) return 3;
     if (IMPORTANT.has(name)) return 2;
     return category === 'proteins_and_aminos' ? 0.4 : 1;
@@ -148,7 +165,8 @@ function buildTracked(prefs: Preferences): Tracked[] {
     const focus = preferenceFocus(prefs);
     const tracked: Tracked[] = [
         { category: 'general', name: 'Calories', kind: 'kcal', target: RDA_TARGETS.general['Calories'] ?? 2000, scale: 1, weight: 1 },
-        { category: 'general', name: 'Mass', kind: 'mass', target: MAX_DAY_GRAMS, scale: MAX_DAY_GRAMS, weight: 5 }
+        { category: 'general', name: 'Mass', kind: 'mass', target: MAX_DAY_GRAMS, scale: MAX_DAY_GRAMS, weight: 5 },
+        { category: 'general', name: 'Pills', kind: 'pills', target: COMFORTABLE_PILLS, scale: 1, weight: PILL_BURDEN }
     ];
 
     for (const category of CATEGORY_ORDER) {
@@ -202,10 +220,13 @@ function penalty(t: Tracked, intake: number): number {
             return t.weight * (over + 4 * over * over);
         }
         case 'kcal': {
-            const over = Math.max(0, (intake - 1.05 * t.target) / t.target);
-            const under = Math.max(0, (0.95 * t.target - intake) / t.target);
-            return 300 * over * over + 4 * under * under;
+            // Energy is the one target that has to be met: anything outside a 3% band outweighs every nutrient
+            const over = Math.max(0, (intake - 1.03 * t.target) / t.target);
+            const under = Math.max(0, (0.97 * t.target - intake) / t.target);
+            return 60 * (over + 2 * over * over) + 60 * (under + 2 * under * under);
         }
+        case 'pills':
+            return t.weight * Math.max(0, intake - t.target);
         case 'mass': {
             const over = Math.max(0, (intake - t.target) / t.target);
             return t.weight * over * over;
@@ -218,6 +239,7 @@ function perHundred(key: string, t: Tracked): number {
     const food = FOOD_DATABASE[key];
     if (!food) return 0;
     if (t.kind === 'mass') return 100;
+    if (t.kind === 'pills') return FOLDER_SUPPLEMENTS.has(key) ? 100 : 0;
     if (t.kind === 'kcal') return food.general['Calories'] ?? 0;
 
     const parts = SUMMED_NUTRIENTS[t.name] ?? [t.name];
@@ -233,6 +255,18 @@ function supplementAllowed(prefs: Preferences, key: string): boolean {
     return choice === 'any' || (choice === 'basics' && SUPPLEMENT_BASICS.has(key));
 }
 
+/** Regular drinkers get one glass of red wine a day, unless a condition or allergy rules alcohol out. */
+function drinkAllowed(prefs: Preferences, key: string): boolean {
+    if (prefs['alcohol'] !== 'regular' || key !== REGULAR_DRINK) return false;
+    return !preferenceLimits(prefs).some(limit => limit.nutrient === 'Alcohol');
+}
+
+/** Foods that are always part of the day: the multivitamin, and the regular drinker's glass of wine. */
+function fixedAmount(key: string): number {
+    if (key === STANDARD_SUPPLEMENT) return 1;
+    return key === REGULAR_DRINK ? (FOOD_CAP[key] ?? 0) : 0;
+}
+
 function buildCandidates(prefs: Preferences, tracked: Tracked[]): Candidate[] {
     const candidates: Candidate[] = [];
     for (const [folder, foods] of Object.entries(FOLDERS)) {
@@ -242,6 +276,7 @@ function buildCandidates(prefs: Preferences, tracked: Tracked[]): Candidate[] {
             const stub = { id: 0, foodKey: key, amount: 100, displayName: key };
             if (foodConflictNotes(prefs, [stub]).length > 0) return;
             if (folder === 'supplements' && !supplementAllowed(prefs, key)) return;
+            if (PLANNER_SKIP.has(key) || (ALCOHOL.has(key) && !drinkAllowed(prefs, key))) return;
 
             const folderSlot = FOLDER_SLOT[folder] ?? 'dinner';
             const slot = FOOD_SLOT[key] ?? (folderSlot === 'alt' ? (index % 2 === 0 ? 'lunch' : 'dinner') : folderSlot);
@@ -258,7 +293,7 @@ function buildCandidates(prefs: Preferences, tracked: Tracked[]): Candidate[] {
                 key,
                 price: (FOOD_PRICE[key] ?? FOLDER_PRICE[folder] ?? 5) / 100,
                 overhead: FOLDER_OVERHEAD[folder] ?? 0.5,
-                min: key === STANDARD_SUPPLEMENT ? 1 : 0,
+                min: fixedAmount(key),
                 cost: folder === 'supplements' ? SUPPLEMENT_COST : 0,
                 cap: FOOD_CAP[key] ?? FOLDER_CAP[folder] ?? 100,
                 slot,

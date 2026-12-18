@@ -44,12 +44,12 @@ export const ALLERGEN_FOODS: Record<string, ReadonlySet<string>> = {
     mustard: ids('mustard mustard_seed mayonnaise'),
     celery: ids('celery celery_seed'),
     lupin: ids('lupin_beans'),
-    sulphites: ids('dried_apricot raisins dried_fig')
+    sulphites: ids('dried_apricot raisins dried_fig red_wine white_wine')
 };
 
 export const GLUTEN_FOODS: ReadonlySet<string> = new Set([
     ...(ALLERGEN_FOODS['wheat'] ?? []),
-    ...ids('barley oats oat_bran')
+    ...ids('barley oats oat_bran beer')
 ]);
 
 /** High in fermentable carbohydrates (FODMAPs). */
@@ -77,6 +77,7 @@ export const AVOID_FOODS: Record<string, ReadonlySet<string>> = {
 /** Grains, legumes, dairy and refined oils: what paleo leaves out. */
 export const NOT_PALEO: ReadonlySet<string> = new Set([
     ...DAIRY,
+    ...ids('beer oat_drink'),
     ...ids(
         'barley brown_rice buckwheat bulgur couscous oats quinoa rye_bread white_bread white_pasta white_rice whole_wheat_bread whole_wheat_pasta millet oat_bran sorghum spelt wheat_bran wheat_germ peanuts peanut_butter soybean_oil corn_oil rapeseed_oil lupin_beans black_beans black_eyed_peas chickpeas edamame fava_beans kidney_beans mung_beans natto pinto_beans soybeans soy_milk split_peas tempeh white_beans lentils tofu hummus soy_sauce miso'
     )
@@ -88,7 +89,15 @@ export const HIGH_PURINE_FOODS = ids(
 export const REFINED_CARBS = ids('white_bread white_pasta white_rice couscous');
 
 export const SUPPLEMENTS = ids(
-    'vitamin_d3 vitamin_b12 omega3_fish_oil algae_oil multivitamin magnesium zinc vitamin_c iron vitamin_k2 iodine selenium'
+    'vitamin_d3 vitamin_b12 omega3_fish_oil algae_oil multivitamin magnesium zinc vitamin_c iron vitamin_k2 iodine selenium coq10 pqq nr inositol creatine l_theanine carnosine l_carnitine ergothioneine spermidine ashwagandha lions_mane_extract cordyceps rhodiola bacopa digestive_enzymes curcumin resveratrol quercetin astaxanthin green_tea_extract sulforaphane glutathione'
 );
 /** The supplements the "Basics" choice allows. */
 export const SUPPLEMENT_BASICS = ids('multivitamin vitamin_d3 vitamin_b12 omega3_fish_oil algae_oil');
+
+/** Water and the like: fine on every diet. */
+export const NEUTRAL_DRINKS = ids('tap_water mineral_water');
+export const ALCOHOL = ids('beer red_wine white_wine vodka');
+/** Drinks and supplements the planner never picks on its own. */
+export const PLANNER_SKIP = ids('energy_drink cola_drink');
+/** Supplements that stimulate the immune system, which autoimmune conditions argue against. */
+export const IMMUNE_STIMULATING = ids('ashwagandha lions_mane_extract cordyceps');

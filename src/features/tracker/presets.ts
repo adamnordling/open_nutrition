@@ -11,6 +11,9 @@ import { renderAll } from '../../app/render.ts';
 import { showToast } from '../../ui/toast.ts';
 import { byId, onClick } from '../../utils/dom.ts';
 
+/** Water is drunk through the day, not at one meal. */
+const SPREAD_ACROSS_MEALS = new Set(['tap_water', 'mineral_water']);
+
 const SLOT_NAMES: Record<MealSlot, string> = { breakfast: 'Breakfast', lunch: 'Lunch', snack: 'Snack', dinner: 'Dinner' };
 
 /** The meals of a day: how many the user eats, trimmed when they fast. */
@@ -41,6 +44,13 @@ function toMeals(items: PlannedItem[], layout: MealSlot[][]): Meal[] {
     for (const item of items) {
         const food = FOOD_DATABASE[item.foodKey];
         if (!food) continue;
+        if (SPREAD_ACROSS_MEALS.has(item.foodKey)) {
+            const share = Math.max(5, Math.round(item.grams / meals.length / 5) * 5);
+            meals.forEach(meal => {
+                meal.items.push({ id: Date.now() + Math.random(), foodKey: item.foodKey, amount: share, displayName: food.displayName });
+            });
+            continue;
+        }
         const homes = layout.flatMap((slots, i) => (slots.includes(item.slot) ? [i] : []));
         const home = item.slot === 'snack' && homes.length > 1 ? homes[snackTurn++ % homes.length] : homes[0];
         const target = meals[home ?? meals.length - 1];

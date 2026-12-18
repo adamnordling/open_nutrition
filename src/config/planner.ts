@@ -27,7 +27,7 @@ export const FOLDER_CAP: Record<string, number> = {
 /** Per-food caps where the folder default is wrong. */
 export const FOOD_CAP: Record<string, number> = Object.fromEntries(
     `
-    multivitamin:1 avocado:150 olives:40 butter:20 peanut_butter:30 cod_liver_oil:10 garlic:10 garlic_powder:3
+    multivitamin:1 tap_water:3000 mineral_water:1500 beer:330 red_wine:150 white_wine:150 vodka:40 orange_juice:250 kombucha:300 oat_drink:300 avocado:150 olives:40 butter:20 peanut_butter:30 cod_liver_oil:10 garlic:10 garlic_powder:3
     jalapeno:20 onion:150 leek:100 radish:60 celery:150 dried_apricot:40 dried_fig:40 raisins:30
     prunes:40 dates:40 coconut:50 lemon:50 lime:30 blue_cheese:60 brie:60 cheddar:60 edam:60 emmental:60
     feta:60 goat_cheese:60 gouda:60 halloumi:60 jarlsberg:60 mozzarella:60 munster:60 parmesan:30
@@ -74,7 +74,7 @@ export const FOLDER_SLOT: Record<string, MealSlot | 'alt'> = {
 export const FOOD_SLOT: Record<string, MealSlot> = Object.fromEntries(
     `
     egg:breakfast cottage_cheese:breakfast oats:breakfast butter:breakfast white_bread:breakfast
-    whole_wheat_bread:breakfast rye_bread:breakfast avocado:lunch hummus:lunch tofu:lunch
+    whole_wheat_bread:breakfast rye_bread:breakfast red_wine:dinner white_wine:dinner beer:dinner vodka:dinner avocado:lunch hummus:lunch tofu:lunch
     `
         .split(/\s+/)
         .filter(Boolean)

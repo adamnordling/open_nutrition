@@ -47,7 +47,12 @@ export const FOOD_PRICE: Record<string, number> = table(`
     mayonnaise:7 mustard:6 passata:2 pesto:18 salsa:8 soy_sauce:8 tomato_paste:7 shiitake:20 dried_shiitake:120
     chanterelle:30 maitake:40 oyster_mushroom:20 lions_mane:45 uv_mushroom:12 white_mushroom:8 coffee:1.2
     black_tea:0.5 green_tea:0.6 vitamin_d3:100 vitamin_b12:100 omega3_fish_oil:300 algae_oil:600
-    multivitamin:300 magnesium:250 zinc:150 vitamin_c:150 iron:150 vitamin_k2:300 iodine:150 selenium:150
+    multivitamin:300 tap_water:0.02 mineral_water:0.6 beer:1.5 red_wine:12 white_wine:12 vodka:30
+    energy_drink:6 cola_drink:1.5 orange_juice:2.5 kombucha:5 oat_drink:1.5 coq10:400 pqq:800 nr:1200
+    inositol:300 creatine:100 l_theanine:250 carnosine:500 l_carnitine:300 ergothioneine:1000 spermidine:800
+    ashwagandha:300 lions_mane_extract:400 cordyceps:400 rhodiola:400 bacopa:400 digestive_enzymes:400
+    curcumin:300 resveratrol:400 quercetin:300 astaxanthin:600 green_tea_extract:250 sulforaphane:600
+    glutathione:700 magnesium:250 zinc:150 vitamin_c:150 iron:150 vitamin_k2:300 iodine:150 selenium:150
 `);
 
 /**
