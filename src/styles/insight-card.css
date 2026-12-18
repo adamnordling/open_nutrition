@@ -169,4 +169,68 @@
     .ingredient-profile .insight-header {
         display: none;
     }
+
+    .insight-header {
+        gap: 10px;
+        align-items: center;
+    }
+
+    .insight-art {
+        flex: 0 0 auto;
+    }
+
+    .insight-title-group {
+        flex: 1;
+    }
+
+    .insight-price {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--primary-dark);
+        margin-bottom: 6px;
+    }
+
+    .insight-price span {
+        font-weight: 500;
+        color: var(--text-muted);
+    }
+
+    .meal-scene {
+        margin-bottom: 16px;
+    }
+
+    .meal-plate {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: center;
+        gap: 6px 10px;
+        padding: 14px 10px 10px;
+        border-radius: 50% / 18%;
+        background: radial-gradient(ellipse at 50% 85%, rgba(0, 0, 0, 0.08), transparent 70%), var(--surface-muted);
+        border: 1px solid var(--border-color);
+    }
+
+    .meal-figure {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        font-size: 11px;
+        color: var(--text-secondary);
+        max-width: 110px;
+    }
+
+    .meal-figure figcaption span {
+        display: block;
+        color: var(--text-muted);
+    }
+
+    .meal-cost {
+        margin-top: 8px;
+        text-align: center;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--primary-dark);
+    }
 }

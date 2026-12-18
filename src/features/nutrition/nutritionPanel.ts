@@ -66,7 +66,7 @@ export function renderNutritionPanel(): void {
     const data = collectData();
     const isOverview = state.view === 'overview';
 
-    if (data.mode === 'single') renderSummaryDashboard(data.totals);
+    if (data.mode === 'single') renderSummaryDashboard(data.totals, getActiveContext().items);
     setHidden('nutrition-summary-dashboard', !isOverview || data.mode !== 'single');
 
     // The overview shares the panel with the food profile

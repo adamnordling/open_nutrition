@@ -2,6 +2,8 @@ import type { CategoryKey } from '../../types/nutrient.ts';
 import { NUTRIENT_UNITS } from '../../config/nutrients.ts';
 import { RDA_TARGETS } from '../../config/targets.ts';
 import { LIMIT_NUTRIENTS } from '../../config/categories.ts';
+import type { DietItem } from '../../types/state.ts';
+import { glycemicLoad } from '../../services/glycemic.ts';
 import { countedAmount, type AggregatedNutrients } from '../../services/nutrition.ts';
 import { byId, setText } from '../../utils/dom.ts';
 import { getWaterGlasses, GLASS_ML } from './waterTracker.ts';
@@ -41,7 +43,7 @@ function updateMacro(id: string, value: number, target: number, unit: string): v
     setWidth(`macro-${id}-bar`, percent);
 }
 
-export function renderSummaryDashboard(totals: AggregatedNutrients): void {
+export function renderSummaryDashboard(totals: AggregatedNutrients, items: DietItem[]): void {
     const { general, proteins_and_aminos: protein, carbohydrates, lipids } = totals;
     const calories = Math.round(general['Calories'] ?? 0);
     const calorieTarget = RDA_TARGETS.general['Calories'] ?? 2000;
@@ -71,4 +73,14 @@ export function renderSummaryDashboard(totals: AggregatedNutrients): void {
     const ratio = methionine > 0 ? (protein['Glycine'] ?? 0) / methionine : 0;
     setText('glycine-ratio-val', `${ratio.toFixed(2)} : 1.0 (Target ≥ 1.0)`);
     setWidth('glycine-bar', Math.round((ratio / 1.5) * 100));
+
+    const sodium = totals.minerals['Sodium'] ?? 0;
+    const potassium = totals.minerals['Potassium'] ?? 0;
+    const sodiumRatio = potassium > 0 ? sodium / potassium : 0;
+    setText('sodium-ratio-val', potassium > 0 ? `${sodiumRatio.toFixed(2)} : 1.0 (Target ≤ 0.6)` : '– (Target ≤ 0.6)');
+    setWidth('sodium-bar', Math.round((sodiumRatio / 1.2) * 100));
+
+    const load = glycemicLoad(items);
+    setText('glycemic-load-val', `${Math.round(load)} (Target < 100)`);
+    setWidth('glycemic-bar', Math.round((load / 200) * 100));
 }
