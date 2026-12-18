@@ -12,6 +12,9 @@ import { DAIRY_FOODS } from './foods/dairy/index.ts';
 import { LEGUME_FOODS } from './foods/legumes/index.ts';
 import { SEAFOOD_FOODS } from './foods/seafood/index.ts';
 import { OFFAL_FOODS } from './foods/offal/index.ts';
+import { GRAIN_FOODS } from './foods/grains/index.ts';
+import { SEED_FOODS } from './foods/seeds/index.ts';
+import { FERMENT_FOODS } from './foods/ferments/index.ts';
 
 export function createFood(sparse: SparseFoodProfile): FoodProfile {
     const profile: FoodProfile = {
@@ -57,7 +60,7 @@ export function createFood(sparse: SparseFoodProfile): FoodProfile {
 
 export const FOOD_DATABASE: Record<string, FoodProfile> = {
     ...Object.fromEntries(
-        [...OFFAL_FOODS, ...SEAFOOD_FOODS, ...LEGUME_FOODS, ...PROTEIN_FOODS, ...CARB_FOODS, ...FAT_FOODS, ...FRUIT_FOODS, ...VEGETABLE_FOODS, ...MUSHROOM_FOODS, ...DAIRY_FOODS].map(food => [
+        [...FERMENT_FOODS, ...GRAIN_FOODS, ...SEED_FOODS, ...OFFAL_FOODS, ...SEAFOOD_FOODS, ...LEGUME_FOODS, ...PROTEIN_FOODS, ...CARB_FOODS, ...FAT_FOODS, ...FRUIT_FOODS, ...VEGETABLE_FOODS, ...MUSHROOM_FOODS, ...DAIRY_FOODS].map(food => [
             food.id,
             createFood(food)
         ])
