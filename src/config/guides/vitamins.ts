@@ -6,7 +6,8 @@ export const VITAMINS: GuideMap = {
         low: 'Night blindness, dry eyes, dry skin and more infections. A leading cause of childhood blindness worldwide.',
         high: 'Only retinol builds up to harmful levels: headache, liver damage, and harm to an unborn child. Carotenoids from food do not cause this.',
         tips: 'Eat with some fat. Cooking and chopping vegetables frees more carotenoids.',
-        sources: 'Beef liver 9400; Sweet potato, baked 960; Carrot 835; Kale, cooked 680; Butter 680; Spinach, cooked 520; Egg 160'
+        sources:
+            'Beef liver 9400; Sweet potato, baked 960; Carrot 835; Kale, cooked 680; Butter 680; Spinach, cooked 520; Egg 160'
     },
     Retinol: {
         about: 'The ready-made form of vitamin A, found only in animal foods. The body uses it directly, with no conversion.',
@@ -27,7 +28,8 @@ export const VITAMINS: GuideMap = {
         low: 'No deficiency of its own, but low intake can mean too little vitamin A if you eat few animal foods.',
         high: 'Very high intake turns skin orange, which is harmless. High-dose supplements raised lung cancer risk in smokers.',
         tips: 'Absorption is much better from cooked, chopped food eaten with fat.',
-        sources: 'Sweet potato, baked 11500; Carrot 8300; Kale, cooked 8100; Spinach, cooked 6300; Butternut squash 4200; Cantaloupe 2000'
+        sources:
+            'Sweet potato, baked 11500; Carrot 8300; Kale, cooked 8100; Spinach, cooked 6300; Butternut squash 4200; Cantaloupe 2000'
     },
     'Beta-Cryptoxanthin': {
         about: 'A carotenoid from orange fruit that converts to vitamin A. It is absorbed better from food than most carotenoids.',
@@ -48,14 +50,16 @@ export const VITAMINS: GuideMap = {
         low: 'No deficiency is defined.',
         high: 'No known harm from food.',
         tips: 'Cooked and concentrated tomato gives far more than raw, especially with oil.',
-        sources: 'Tomato paste 28800; Ketchup 12000; Passata 14000; Watermelon 4500; Pink grapefruit 1400; Tomato, raw 2600'
+        sources:
+            'Tomato paste 28800; Ketchup 12000; Passata 14000; Watermelon 4500; Pink grapefruit 1400; Tomato, raw 2600'
     },
     'Vitamin B1 (Thiamine)': {
         about: 'A water-soluble B vitamin that the body needs to turn carbohydrate into energy. Nerves, brain and heart depend on it. Only a few weeks of stores are held.',
         low: 'Fatigue, irritability and poor concentration. Severe lack causes beriberi or, with heavy drinking, Wernicke-Korsakoff syndrome.',
         high: 'No upper limit has been set. Surplus leaves in urine.',
         tips: 'Destroyed by long heating and lost into cooking water.',
-        sources: 'Nutritional yeast 11; Sunflower seeds 1.48; Macadamia 1.2; Pork loin 0.9; Green peas 0.27; Black beans 0.24'
+        sources:
+            'Nutritional yeast 11; Sunflower seeds 1.48; Macadamia 1.2; Pork loin 0.9; Green peas 0.27; Black beans 0.24'
     },
     'Vitamin B2 (Riboflavin)': {
         about: 'Forms the coenzymes FAD and FMN, which release energy from food and help recycle antioxidants and other B vitamins.',
@@ -83,7 +87,8 @@ export const VITAMINS: GuideMap = {
         low: 'Cracked lips, rashes, low mood, confusion, anaemia.',
         high: 'Long-term high-dose supplements cause nerve damage with numbness.',
         tips: 'Widespread in food. Some is lost in cooking water.',
-        sources: 'Pistachios 1.7; Sunflower seeds 1.35; Beef liver 1.1; Salmon 0.8; Chicken breast 0.6; Potato 0.3; Banana 0.37'
+        sources:
+            'Pistachios 1.7; Sunflower seeds 1.35; Beef liver 1.1; Salmon 0.8; Chicken breast 0.6; Potato 0.3; Banana 0.37'
     },
     'Vitamin B7 (Biotin)': {
         about: 'Attaches to enzymes that make glucose and fatty acids and break down certain amino acids. Gut bacteria make some.',
@@ -118,7 +123,8 @@ export const VITAMINS: GuideMap = {
         low: 'Bone pain, muscle weakness, tiredness. Rickets in children, soft bones in adults.',
         high: 'Almost only from supplements: high blood calcium, nausea, kidney damage.',
         tips: 'Take with fat. A supplement is often sensible from autumn to spring.',
-        sources: 'Cod liver oil 250; Herring 40; UV-exposed mushrooms 10; Salmon, farmed 11; Egg yolk 5.4; Fortified milk 1'
+        sources:
+            'Cod liver oil 250; Herring 40; UV-exposed mushrooms 10; Salmon, farmed 11; Egg yolk 5.4; Fortified milk 1'
     },
     'Vitamin D2 (Ergocalciferol)': {
         about: 'The form made by fungi and yeast under UV light. It raises blood levels less, and for a shorter time, than D3.',

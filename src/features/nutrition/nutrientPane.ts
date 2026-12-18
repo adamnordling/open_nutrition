@@ -62,7 +62,13 @@ function nutrientHtml(category: CategoryKey, name: string, data: PanelData): str
         const meta = { unit };
         const summaries = data.sides
             .map(({ label, color, totals }) => {
-                const summary = intakeSummary(totals, { category, name, meta, rda: nutrient.rda, isLimit: nutrient.isLimit });
+                const summary = intakeSummary(totals, {
+                    category,
+                    name,
+                    meta,
+                    rda: nutrient.rda,
+                    isLimit: nutrient.isLimit
+                });
                 return `<p class="intake-summary" style="color: ${color};">${escapeHtml(label)}\n${summary}</p>`;
             })
             .join('');
@@ -71,7 +77,11 @@ function nutrientHtml(category: CategoryKey, name: string, data: PanelData): str
 
     const meta = { unit };
     const summary = intakeSummary(data.totals, { category, name, meta, rda: nutrient.rda, isLimit: nutrient.isLimit });
-    return note + contributorsHtml(category, name, unit, nutrient.rda) + createAnalysisHtml(nutrient, eaten(data.totals), summary);
+    return (
+        note +
+        contributorsHtml(category, name, unit, nutrient.rda) +
+        createAnalysisHtml(nutrient, eaten(data.totals), summary)
+    );
 }
 
 function selectedName(category: CategoryKey): string | null {

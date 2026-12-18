@@ -44,7 +44,8 @@ export function writeSavedPlans(plans: Record<string, SavedPlan>): void {
 
 export function readProfile(): Profile | null {
     const stored = read(KEYS.profile) as Partial<Profile> | null;
-    const complete = stored && [stored.age, stored.weightKg, stored.heightCm].every(n => typeof n === 'number' && n > 0);
+    const complete =
+        stored && [stored.age, stored.weightKg, stored.heightCm].every(n => typeof n === 'number' && n > 0);
     return complete && stored.sex && stored.activity && stored.goal && stored.status ? (stored as Profile) : null;
 }
 

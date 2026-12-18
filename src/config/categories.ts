@@ -20,7 +20,11 @@ export const CATEGORY_ORDER: CategoryKey[] = [
 ];
 
 /** Categories where less is better. */
-export const LIMIT_CATEGORIES: ReadonlySet<CategoryKey> = new Set<CategoryKey>(['antinutrients', 'biogenic_amines', 'contaminants']);
+export const LIMIT_CATEGORIES: ReadonlySet<CategoryKey> = new Set<CategoryKey>([
+    'antinutrients',
+    'biogenic_amines',
+    'contaminants'
+]);
 
 /** Nutrients whose target is a maximum rather than a goal. */
 export const LIMIT_NUTRIENTS: ReadonlySet<string> = new Set([
@@ -156,11 +160,7 @@ export const CATEGORY_NAMES: Record<CategoryKey, string> = {
 };
 
 /** Groups whose sub-rows are always listed. Other sub-rows appear when their parent is opened. */
-export const ALWAYS_OPEN_GROUPS: ReadonlySet<string> = new Set([
-    'Total Carbohydrates',
-    'Total Fat',
-    'Total Protein'
-]);
+export const ALWAYS_OPEN_GROUPS: ReadonlySet<string> = new Set(['Total Carbohydrates', 'Total Fat', 'Total Protein']);
 
 /** Display order, most important first. A judgment call: reorder freely. Unlisted nutrients go last. */
 export const IMPORTANCE_ORDER: Partial<Record<CategoryKey, string[]>> = {

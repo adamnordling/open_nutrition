@@ -70,7 +70,9 @@ function findGaps(totals: AggregatedNutrients): Note[] {
 function section(title: string, kind: string, notes: Note[]): string {
     if (notes.length === 0) return '';
 
-    const items = notes.map(note => `<li class="day-note ${kind}"><strong>${note.title}</strong><p>${note.text}</p></li>`);
+    const items = notes.map(
+        note => `<li class="day-note ${kind}"><strong>${note.title}</strong><p>${note.text}</p></li>`
+    );
     return `<h4>${title}</h4><ul class="day-notes">${items.join('')}</ul>`;
 }
 

@@ -133,9 +133,7 @@ export function compareRowHtml(ctx: RowContext, sides: CompareSide[]): string {
                 `<span style="color: ${v.color};">${unit === 'level' ? formatIntake(name, v.eaten, unit) : formatAmount(v.eaten)}</span>`
         )
         .join('<span class="vs-divider">vs</span>');
-    const suffix = infoOnly
-        ? `<span class="nutrient-target">${unit === 'level' ? '' : unit}</span>`
-        : targetHtml(ctx);
+    const suffix = infoOnly ? `<span class="nutrient-target">${unit === 'level' ? '' : unit}</span>` : targetHtml(ctx);
 
     const info = `
         <div class="nutrient-info compare-info">

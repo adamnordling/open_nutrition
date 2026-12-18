@@ -62,9 +62,12 @@ export function getCategoryProgress(category: CategoryKey, totals: AggregatedNut
         for (const [name, meta] of Object.entries(NUTRIENT_UNITS[category])) {
             const target = targets[name] ?? 0;
             // Limit categories measure against maximums, the others only against goals
-            if (meta.isSubheader || target <= 0 || LIMIT_NUTRIENTS.has(name) !== LIMIT_CATEGORIES.has(category)) continue;
+            if (meta.isSubheader || target <= 0 || LIMIT_NUTRIENTS.has(name) !== LIMIT_CATEGORIES.has(category))
+                continue;
 
-            const value = LIMIT_NUTRIENTS.has(name) ? (totals[category][name] ?? 0) : countedAmount(totals, category, name);
+            const value = LIMIT_NUTRIENTS.has(name)
+                ? (totals[category][name] ?? 0)
+                : countedAmount(totals, category, name);
             percentageSum += Math.min(100, (value / target) * 100);
             targeted++;
         }

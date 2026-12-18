@@ -51,7 +51,12 @@ export function createFood(sparse: SparseFoodProfile): FoodProfile {
 }
 
 export const FOOD_DATABASE: Record<string, FoodProfile> = {
-    ...Object.fromEntries([...PROTEIN_FOODS, ...CARB_FOODS, ...FAT_FOODS, ...FRUIT_FOODS, ...VEGETABLE_FOODS].map(food => [food.id, createFood(food)]))
+    ...Object.fromEntries(
+        [...PROTEIN_FOODS, ...CARB_FOODS, ...FAT_FOODS, ...FRUIT_FOODS, ...VEGETABLE_FOODS].map(food => [
+            food.id,
+            createFood(food)
+        ])
+    )
 };
 
 /** Registers an imported food and stores it, so logged items still resolve after a reload. */

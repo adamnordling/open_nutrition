@@ -6,21 +6,24 @@ export const MINERALS: GuideMap = {
         low: 'Weaker bones over years, leading to osteoporosis.',
         high: 'Mostly from supplements: kidney stones, constipation, reduced iron and zinc uptake.',
         tips: 'Vitamin D improves absorption. Oxalate in spinach blocks most of its calcium.',
-        sources: 'Parmesan 1180; Sesame, unhulled 975; Sardines with bones 380; Tofu, calcium-set 350; Kale 254; Milk 120'
+        sources:
+            'Parmesan 1180; Sesame, unhulled 975; Sardines with bones 380; Tofu, calcium-set 350; Kale 254; Milk 120'
     },
     Iron: {
         about: 'The centre of haemoglobin and myoglobin, which carry oxygen, and part of many energy enzymes. Haem iron from meat is absorbed far better than iron from plants.',
         low: 'Tiredness, breathlessness, pale skin, cold hands, hair loss. The most common deficiency in the world.',
         high: 'Builds up and damages organs. Do not supplement without a blood test.',
         tips: 'Vitamin C boosts plant iron. Tea, coffee and calcium at the same meal reduce it.',
-        sources: 'Pork liver 18; Dark chocolate 85% 11.9; Pumpkin seeds 8.8; Mussels 6.7; Lentils, cooked 3.3; Beef 2.6; Spinach 2.7'
+        sources:
+            'Pork liver 18; Dark chocolate 85% 11.9; Pumpkin seeds 8.8; Mussels 6.7; Lentils, cooked 3.3; Beef 2.6; Spinach 2.7'
     },
     Magnesium: {
         about: 'Used by more than 300 enzymes: making energy and protein, controlling muscles and nerves, blood sugar and blood pressure. Part of bone.',
         low: 'Cramps, twitching, fatigue, irregular heartbeat.',
         high: 'Food is safe. Supplements above about 350 mg can cause diarrhoea.',
         tips: 'Refining grain removes most of it.',
-        sources: 'Pumpkin seeds 550; Chia 335; Almonds 270; Dark chocolate 228; Spinach, cooked 87; Black beans 70; Oats 138'
+        sources:
+            'Pumpkin seeds 550; Chia 335; Almonds 270; Dark chocolate 228; Spinach, cooked 87; Black beans 70; Oats 138'
     },
     Phosphorus: {
         about: 'Builds bone together with calcium and is part of DNA, cell membranes and ATP, the energy carrier.',
@@ -34,7 +37,8 @@ export const MINERALS: GuideMap = {
         low: 'Weakness, cramps, constipation, heart rhythm problems.',
         high: 'Rare from food. Risky with kidney disease or some blood pressure drugs.',
         tips: 'Boiling moves much into the water. Steam or bake.',
-        sources: 'Dried apricots 1160; White beans, cooked 560; Spinach, cooked 466; Potato, baked 535; Avocado 485; Banana 358'
+        sources:
+            'Dried apricots 1160; White beans, cooked 560; Spinach, cooked 466; Potato, baked 535; Avocado 485; Banana 358'
     },
     Sodium: {
         about: 'Controls fluid balance and blood volume and is needed for nerve signals. Very little is required.',

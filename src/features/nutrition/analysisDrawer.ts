@@ -22,7 +22,9 @@ export interface DrawerSlot {
 const NO_DESCRIPTION = 'No description added yet.';
 
 const UNITS = Object.fromEntries(
-    Object.values(NUTRIENT_UNITS).flatMap(compounds => Object.entries(compounds).map(([name, meta]) => [name, meta.unit]))
+    Object.values(NUTRIENT_UNITS).flatMap(compounds =>
+        Object.entries(compounds).map(([name, meta]) => [name, meta.unit])
+    )
 );
 
 function sourceList(title: string, list: string | undefined, unit: string, target: number): string {

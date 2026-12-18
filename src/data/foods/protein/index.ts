@@ -15,5 +15,18 @@ import { tofu } from './tofu.ts';
 import { tuna } from './tuna.ts';
 
 export const PROTEIN_FOODS: SparseFoodProfile[] = [
-    chicken, beefLiver, beef, pork, egg, salmon, mackerel, herring, cod, tuna, shrimp, cottageCheese, lentils, tofu
+    chicken,
+    beefLiver,
+    beef,
+    pork,
+    egg,
+    salmon,
+    mackerel,
+    herring,
+    cod,
+    tuna,
+    shrimp,
+    cottageCheese,
+    lentils,
+    tofu
 ];

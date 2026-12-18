@@ -17,6 +17,19 @@ import { wholeWheatPasta } from './wholeWheatPasta.ts';
 
 // Order matters for matching imported product names: the longer name must come before the one it contains
 export const CARB_FOODS: SparseFoodProfile[] = [
-    sweetPotato, potato, brownRice, whiteRice, wholeWheatPasta, whitePasta, wholeWheatBread, ryeBread, whiteBread,
-    oats, quinoa, bulgur, couscous, buckwheat, barley
+    sweetPotato,
+    potato,
+    brownRice,
+    whiteRice,
+    wholeWheatPasta,
+    whitePasta,
+    wholeWheatBread,
+    ryeBread,
+    whiteBread,
+    oats,
+    quinoa,
+    bulgur,
+    couscous,
+    buckwheat,
+    barley
 ];

@@ -67,7 +67,8 @@ export function fillOverviewPane(pane: HTMLElement, totals: AggregatedNutrients)
         .sort(([a], [b]) => Number(logged.has(b)) - Number(logged.has(a)))
         .map(([, food]) => profileHtml(food, false))
         .join('');
-    const notes = items.length > 0 ? dayNotesHtml(totals) : '<p class="pane-hint">Log a food to see warnings and gaps.</p>';
+    const notes =
+        items.length > 0 ? dayNotesHtml(totals) : '<p class="pane-hint">Log a food to see warnings and gaps.</p>';
 
     pane.classList.remove('has-selection');
     pane.innerHTML = `${notes}<h4>Food profiles</h4>${profiles}`;

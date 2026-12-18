@@ -26,7 +26,29 @@ import { whiteMushroom } from './whiteMushroom.ts';
 import { zucchini } from './zucchini.ts';
 
 export const VEGETABLE_FOODS: SparseFoodProfile[] = [
-    broccoli, spinach, kale, carrot, tomato, cucumber, redBellPepper, onion, garlic, cauliflower, cabbage, brusselsSprouts,
-    zucchini, eggplant, beetroot, asparagus, celery, romaineLettuce, greenPeas, greenBeans, whiteMushroom, pumpkin, leek, radish,
+    broccoli,
+    spinach,
+    kale,
+    carrot,
+    tomato,
+    cucumber,
+    redBellPepper,
+    onion,
+    garlic,
+    cauliflower,
+    cabbage,
+    brusselsSprouts,
+    zucchini,
+    eggplant,
+    beetroot,
+    asparagus,
+    celery,
+    romaineLettuce,
+    greenPeas,
+    greenBeans,
+    whiteMushroom,
+    pumpkin,
+    leek,
+    radish,
     sweetCorn
 ];
