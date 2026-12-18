@@ -9,7 +9,6 @@ import { renderNutrition } from '../../app/render.ts';
 import { escapeHtml } from '../../utils/html.ts';
 import { amountHtml, formatIntake, isEstimate } from './amount.ts';
 import { createAnalysisHtml, createComparisonHtml } from './analysisDrawer.ts';
-import { showFoodProfile } from '../tracker/insightCard.ts';
 import { intakeSummary, readNutrient, type PanelData } from './nutrientRow.ts';
 import { getNodes } from './nutrientTree.ts';
 
@@ -88,13 +87,13 @@ function selectedName(category: CategoryKey): string | null {
     return state.selectedNutrient?.category === category ? state.selectedNutrient.name : null;
 }
 
-/** Fills the pane with the selected nutrient, or the food profile or category intro when there is none. */
+/** Fills the pane with the selected nutrient, or the category intro when there is none. */
 export function fillPane(pane: HTMLElement, category: CategoryKey, data: PanelData): void {
     const name = selectedName(category);
     pane.classList.toggle('has-selection', name !== null);
 
     if (!name) {
-        if (!showFoodProfile(pane)) pane.innerHTML = introHtml(category);
+        pane.innerHTML = introHtml(category);
         return;
     }
 

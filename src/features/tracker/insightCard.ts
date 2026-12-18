@@ -1,4 +1,4 @@
-// Biological profiles of foods, shown in the nutrition panel's side pane.
+// Biological profiles of foods, shown in the overview side pane.
 import { FOOD_DATABASE } from '../../data/foodDatabase.ts';
 import type { FoodProfile } from '../../types/food.ts';
 import type { DietItem } from '../../types/state.ts';
@@ -42,38 +42,43 @@ function profileHtml(food: FoodProfile, canClose: boolean): string {
     `;
 }
 
-/** Fills the pane with the selected food's profile. Returns false, leaving the pane alone, if there is none. */
-export function showFoodProfile(pane: HTMLElement): boolean {
+const noteHtml = (n: { title: string; text: string }): string =>
+    `<div class="day-note is-warning"><strong>${n.title}</strong><p>${n.text}</p></div>`;
+
+/** Each ingredient of a composite product, collapsed so a long list stays short. */
+function ingredientsHtml(food: FoodProfile): string {
+    const rows = (food.components ?? []).flatMap(c => {
+        const part = c.foodKey ? FOOD_DATABASE[c.foodKey] : undefined;
+        if (!part?.insights) return [];
+        return [
+            `<details class="ingredient-profile"><summary><span>${escapeHtml(c.name)}</span><em>${c.percent}%</em></summary>${profileHtml(part, false)}</details>`
+        ];
+    });
+    return rows.length ? `<h4>Ingredients</h4>${rows.join('')}` : '';
+}
+
+/** The selected food's profile, its conflicts with your preferences, and its ingredients. Empty if nothing is selected. */
+function selectedFoodHtml(): string {
     const locked = loggedItems().find(item => item.id === state.selectedFoodId);
     const food = locked ? FOOD_DATABASE[locked.foodKey] : undefined;
-    if (!food?.insights) return false;
+    if (!locked || !food?.insights) return '';
 
-    // A composite product also shows the full profile of every ingredient it was built from
-    const parts = [...new Set((food.components ?? []).map(c => c.foodKey))]
-        .map(key => (key ? FOOD_DATABASE[key] : undefined))
-        .filter((part): part is FoodProfile => part !== undefined)
-        .map(part => profileHtml(part, false))
-        .join('');
     const { preferences, saved } = loadPreferences();
-    const conflicts = saved && locked ? foodConflictNotes(preferences, [locked]) : [];
-    const conflictHtml = conflicts
-        .map(n => `<div class="day-note is-warning"><strong>${n.title}</strong><p>${n.text}</p></div>`)
-        .join('');
-    pane.innerHTML = conflictHtml + profileHtml(food, true) + (parts ? `<h4>Ingredient profiles</h4>${parts}` : '');
-    pane.classList.add('has-selection');
+    const conflicts = saved ? foodConflictNotes(preferences, [locked]).map(noteHtml).join('') : '';
+    return profileHtml(food, true) + conflicts + ingredientsHtml(food);
+}
+
+/** Overview side pane: the selected food's profile first, then warnings and gaps for what is logged. */
+export function fillOverviewPane(pane: HTMLElement, totals: AggregatedNutrients): void {
+    const items = loggedItems();
+    const selected = selectedFoodHtml();
+    const notes =
+        items.length > 0 ? dayNotesHtml(totals, items) : '<p class="pane-hint">Log a food to see warnings and gaps.</p>';
+
+    pane.classList.toggle('has-selection', selected !== '');
+    pane.innerHTML = selected + notes;
     pane.querySelector('.close-insight-btn')?.addEventListener('click', () => {
         state.selectedFoodId = null;
         renderAll();
     });
-    return true;
-}
-
-/** With no food selected: warnings and gaps for what is logged. */
-export function fillOverviewPane(pane: HTMLElement, totals: AggregatedNutrients): void {
-    if (showFoodProfile(pane)) return;
-
-    const items = loggedItems();
-    const hasItems = items.length > 0;
-    pane.classList.remove('has-selection');
-    pane.innerHTML = hasItems ? dayNotesHtml(totals, items) : '<p class="pane-hint">Log a food to see warnings and gaps.</p>';
 }
