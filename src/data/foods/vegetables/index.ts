@@ -22,7 +22,6 @@ import { romaineLettuce } from './romaineLettuce.ts';
 import { spinach } from './spinach.ts';
 import { sweetCorn } from './sweetCorn.ts';
 import { tomato } from './tomato.ts';
-import { whiteMushroom } from './whiteMushroom.ts';
 import { zucchini } from './zucchini.ts';
 
 export const VEGETABLE_FOODS: SparseFoodProfile[] = [
@@ -46,7 +45,6 @@ export const VEGETABLE_FOODS: SparseFoodProfile[] = [
     romaineLettuce,
     greenPeas,
     greenBeans,
-    whiteMushroom,
     pumpkin,
     leek,
     radish,

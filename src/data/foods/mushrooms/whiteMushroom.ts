@@ -103,9 +103,8 @@ export const whiteMushroom: SparseFoodProfile = {
     },
     cellular_bioactives: {
         Inositol: 15,
-        Ergothioneine: 4.9,
-        'Nicotinamide Riboside (NR)': 0.01,
-        Spermidine: 0.9,
+        Ergothioneine: 3,
+        Spermidine: 9,
         'Dietary Nitrate': 5
     },
     antinutrients: { 'Phytic Acid': 20, 'Oxalic Acid': 10, Lectins: 1, Tannins: 2 },
