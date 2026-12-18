@@ -578,6 +578,7 @@
                 <div class="nutrition-header">
                     <div class="header-title">
                         <button type="button" id="open-profile-btn" class="profile-btn">Set up profile</button>
+                        <button type="button" id="open-preferences-btn" class="profile-btn">Preferences</button>
                         <h2>Nutritional Breakdown</h2>
                     </div>
                     <div class="header-controls">
@@ -905,6 +906,30 @@
                         <button type="button" id="reset-profile-btn" class="modal-btn-subtle">
                             Use default targets
                         </button>
+                        <button type="submit" class="modal-btn-primary">Save</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Preferences Modal -->
+            <div
+                id="preferences-modal"
+                class="app-modal-card profile-card hidden"
+                role="dialog"
+                aria-label="Your preferences"
+            >
+                <div class="modal-header">
+                    <h4>Your preferences</h4>
+                    <button type="button" class="modal-close-btn" data-close-modal aria-label="Close">&times;</button>
+                </div>
+                <p class="modal-desc">
+                    Your diet, health and situation. Meal presets will be built around these. Leave a list empty for
+                    none. Saved only in this browser; it is a guide, not medical advice.
+                </p>
+                <form id="preferences-form" class="preferences-form" novalidate>
+                    <div id="preferences-fields" class="preferences-fields"></div>
+                    <div class="modal-actions">
+                        <button type="button" id="reset-preferences-btn" class="modal-btn-subtle">Clear all</button>
                         <button type="submit" class="modal-btn-primary">Save</button>
                     </div>
                 </form>

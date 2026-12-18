@@ -172,6 +172,127 @@
         font-variant-numeric: tabular-nums;
     }
 
+    /* The card is a scrolling flex column: without this its children shrink and overlap each other */
+    #preferences-modal > * {
+        flex-shrink: 0;
+    }
+
+    .preferences-form {
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+    }
+
+    .preferences-fields {
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+    }
+
+    .pref-section h5 {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--primary-dark);
+        padding-bottom: 6px;
+        margin-bottom: 8px;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .pref-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px 12px;
+    }
+
+    .pref-field {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text-secondary);
+        border: none;
+        padding: 0;
+        min-width: 0;
+    }
+
+    .pref-multi {
+        grid-column: 1 / -1;
+    }
+
+    .pref-multi legend {
+        padding: 0;
+        margin-bottom: 6px;
+    }
+
+    .pref-multi legend em {
+        margin-left: 6px;
+        font-style: normal;
+        font-weight: 500;
+        color: var(--text-muted);
+    }
+
+    .pref-select {
+        appearance: none;
+        cursor: pointer;
+        padding-right: 34px;
+        background-image:
+            linear-gradient(45deg, transparent 50%, var(--text-muted) 50%),
+            linear-gradient(135deg, var(--text-muted) 50%, transparent 50%);
+        background-position:
+            calc(100% - 18px) 17px,
+            calc(100% - 13px) 17px;
+        background-size: 5px 5px;
+        background-repeat: no-repeat;
+    }
+
+    .pref-chips {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 6px;
+    }
+
+    .pref-chip {
+        position: relative;
+    }
+
+    .pref-chip input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .pref-chip span {
+        display: block;
+        padding: 6px 11px;
+        text-align: center;
+        border: 1px solid var(--border-color);
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--text-secondary);
+        background: var(--surface-solid);
+        cursor: pointer;
+        transition: all 0.12s ease;
+    }
+
+    .pref-chip:hover span {
+        border-color: var(--primary-border);
+    }
+
+    .pref-chip input:checked + span {
+        background: var(--primary-light);
+        border-color: var(--primary-color);
+        color: var(--primary-dark);
+        font-weight: 600;
+    }
+
+    .pref-chip input:focus-visible + span {
+        box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.35);
+    }
+
     .saved-plans-list {
         display: flex;
         flex-direction: column;
