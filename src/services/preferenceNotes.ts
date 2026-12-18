@@ -16,7 +16,8 @@ import {
     NOT_PALEO,
     PORK_FOODS,
     REFINED_CARBS,
-    SHELLFISH_FOODS
+    SHELLFISH_FOODS,
+    SUPPLEMENTS
 } from '../config/foodTags.ts';
 import { PREFERENCE_FIELDS } from '../config/preferences.ts';
 import { RDA_TARGETS } from '../config/targets.ts';
@@ -84,7 +85,7 @@ function foodConflicts(prefs: Preferences, foods: Logged[]): PreferenceNote[] {
     if (diet === 'pescatarian') flag('Not pescatarian', MEAT_AND_POULTRY, 'Meat or poultry:');
     if (diet === 'paleo') flag('Not paleo', NOT_PALEO, 'Grains, legumes, dairy or refined oil:');
     if (diet === 'carnivore') {
-        const plants = new Set(foods.filter(f => !ANIMAL.has(f.key)).map(f => f.key));
+        const plants = new Set(foods.filter(f => !ANIMAL.has(f.key) && !SUPPLEMENTS.has(f.key)).map(f => f.key));
         flag('Not carnivore', plants, 'Plant foods:');
     }
 
@@ -181,13 +182,17 @@ const RULES: NutrientRule[] = [
     { when: has('avoid', 'caffeine'), category: 'general', nutrient: 'Caffeine', kind: 'warning', over: 0, title: 'Caffeine logged', text: 'You avoid caffeine; coffee, tea and chocolate contain it.' },
     { when: has('avoid', 'addedSugar'), category: 'carbohydrates', nutrient: 'Added Sugars', kind: 'warning', over: 0, title: 'Added sugar logged', text: 'You avoid added sugar.' },
     { when: (p: Preferences) => p['alcohol'] === 'never', category: 'general', nutrient: 'Alcohol', kind: 'warning', over: 0, title: 'Alcohol logged', text: 'You said you never drink alcohol.' },
+    { when: (p: Preferences) => p['alcohol'] === 'regular', category: 'vitamins', nutrient: 'Vitamin B1 (Thiamine)', kind: 'tip', under: LOW, title: 'Thiamine is low (regular alcohol)', text: 'Alcohol blocks thiamine absorption and uses it up; pork, legumes and whole grains help.' },
+    { when: (p: Preferences) => p['alcohol'] === 'regular', category: 'vitamins', nutrient: 'Vitamin B9 (Folate DFE)', kind: 'tip', under: LOW, title: 'Folate is low (regular alcohol)', text: 'Alcohol depletes folate; leafy greens, legumes and liver replace it.' },
+    { when: (p: Preferences) => p['alcohol'] === 'regular', category: 'minerals', nutrient: 'Magnesium', kind: 'tip', under: LOW, title: 'Magnesium is low (regular alcohol)', text: 'Alcohol makes you lose magnesium in your urine.' },
+    { when: (p: Preferences) => p['alcohol'] === 'regular', category: 'minerals', nutrient: 'Zinc', kind: 'tip', under: LOW, title: 'Zinc is low (regular alcohol)', text: 'Alcohol raises zinc loss; shellfish, red meat and pumpkin seeds replace it.' },
     { when: diet('keto'), category: 'carbohydrates', nutrient: 'Total Carbohydrates', kind: 'warning', over: 50, title: 'Too many carbs for keto', text: 'Keto usually means under 50 g total (about 20–30 g net). Fat and protein should fill the gap.' },
     { when: diet('keto'), category: 'minerals', nutrient: 'Magnesium', kind: 'tip', under: LOW, title: 'Magnesium is low on keto', text: 'Leafy greens, nuts and seeds; low-carb diets also flush minerals out.' },
     { when: diet('keto'), category: 'minerals', nutrient: 'Potassium', kind: 'tip', under: LOW, title: 'Potassium is low on keto', text: 'Avocado, spinach and salmon; lack of it causes the "keto flu".' },
     { when: diet('carnivore'), category: 'vitamins', nutrient: 'Vitamin C', kind: 'tip', under: 0.3, title: 'Vitamin C is low on carnivore', text: 'Fresh liver, oysters and fish roe have some; needs are lower without carbohydrates.' },
     { when: diet('carnivore'), category: 'minerals', nutrient: 'Magnesium', kind: 'tip', under: LOW, title: 'Magnesium is low on carnivore', text: 'Fish, shellfish and bone-in meat help; mineral water adds more.' },
     { when: diet('mediterranean'), category: 'lipids', nutrient: 'Saturated Fat', kind: 'warning', over: 20, title: 'Saturated fat high', text: 'The Mediterranean pattern leans on olive oil, fish, legumes and vegetables instead of butter and red meat.' },
-    { when: diet('vegan'), category: 'vitamins', nutrient: 'Vitamin B12', kind: 'tip', under: LOW, title: 'B12 is missing (vegan)', text: 'Plants do not supply it reliably. Use fortified food (nutritional yeast, plant milk) or a supplement.' },
+    { when: diet('vegan'), category: 'vitamins', nutrient: 'Vitamin B12', kind: 'tip', under: LOW, title: 'B12 is missing (vegan)', text: 'Plants do not supply it reliably. Use fortified food (nutritional yeast, plant milk) or log the Vitamin B12 supplement.' },
     { when: diet('vegan'), category: 'minerals', nutrient: 'Iodine', kind: 'tip', under: LOW, title: 'Iodine is low (vegan)', text: 'Iodised salt or seaweed in small amounts.' },
     { when: diet('vegan'), category: 'lipids', nutrient: 'DHA', kind: 'tip', under: LOW, title: 'DHA is low (vegan)', text: 'Algae oil is the only plant source of DHA and EPA.' },
     { when: diet('vegan'), category: 'minerals', nutrient: 'Calcium', kind: 'tip', under: LOW, title: 'Calcium is low (vegan)', text: 'Fortified plant milk, tofu set with calcium, kale and sesame.' },
@@ -208,7 +213,7 @@ function nutrientNotes(prefs: Preferences, totals: AggregatedNutrients): Prefere
 
         let text = rule.text;
         if (rule.kind === 'tip' && !supplementsOk && prefs['diet'] === 'vegan' && rule.nutrient === 'Vitamin B12') {
-            text = 'You chose food only, but vegan food will not reach the B12 target without fortified products or a supplement.';
+            text = 'You chose food only, but vegan food will not reach the B12 target without fortified products. Allow supplements in your preferences to include one.';
         }
         return [{ kind: rule.kind, title: rule.title, text }];
     });

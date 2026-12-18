@@ -2,6 +2,7 @@ import type { ParsedIngredient, ParsedNutrition, ExtractedProduct } from '../typ
 import type { FoodComponent, FoodProfile } from '../types/food.ts';
 import type { CategoryKey } from '../types/nutrient.ts';
 import { NUTRIENT_UNITS } from '../config/nutrients.ts';
+import { SUPPLEMENTS } from '../config/foodTags.ts';
 import { createFood, FOOD_DATABASE } from '../data/foodDatabase.ts';
 
 function parseSwedishFloat(val: string | undefined): number {
@@ -107,7 +108,7 @@ function matchFoodKey(name: string): string | null {
     let bestKey: string | null = null;
     let bestLen = 0;
     for (const [key, food] of Object.entries(FOOD_DATABASE)) {
-        if (food.id.startsWith('prod_')) continue;
+        if (food.id.startsWith('prod_') || SUPPLEMENTS.has(food.id)) continue;
         for (const alias of [key.toLowerCase(), food.displayName.toLowerCase(), ...food.aliases]) {
             if (alias.length >= 3 && alias.length > bestLen && token.includes(alias)) {
                 bestKey = key;

@@ -13,7 +13,7 @@ const SLOT_NAMES: Record<MealSlot, string> = { breakfast: 'Breakfast', lunch: 'L
 
 /** The meals of a day: how many the user eats, trimmed when they fast. */
 function mealSlots(prefs: Preferences): MealSlot[][] {
-    const count = Number(prefs['meals']) || 3;
+    const count = 4;
     const fasting = prefs['fasting'];
     const meals = fasting === 'omad' ? 1 : fasting === '18_6' ? Math.min(count, 2) : fasting === '16_8' ? Math.min(count, 3) : count;
     const layouts: MealSlot[][][] = [

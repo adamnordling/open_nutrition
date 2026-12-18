@@ -7,7 +7,7 @@ const PORK = ids('pork_loin pork_liver salami lard');
 const POULTRY = ids('chicken chicken_heart chicken_liver turkey goose_liver_pate');
 const OFFAL = ids('beef_liver beef_heart beef_kidney beef_tongue beef_brain chicken_heart chicken_liver goose_liver_pate lamb_liver pork_liver thymus');
 const FINFISH = ids(
-    'cod herring mackerel salmon tuna_canned anchovies pike sardines sockeye_salmon swordfish trout yellowfin_tuna salmon_roe cod_liver_oil fish_sauce'
+    'cod herring mackerel salmon omega3_fish_oil tuna_canned anchovies pike sardines sockeye_salmon swordfish trout yellowfin_tuna salmon_roe cod_liver_oil fish_sauce'
 );
 const CRUSTACEANS = ids('shrimp crab');
 const MOLLUSCS = ids('clams mussels oysters scallops squid');
@@ -86,3 +86,9 @@ export const HIGH_PURINE_FOODS = ids(
     'anchovies sardines herring mackerel beef_liver chicken_liver lamb_liver pork_liver beef_kidney thymus goose_liver_pate brewers_yeast'
 );
 export const REFINED_CARBS = ids('white_bread white_pasta white_rice couscous');
+
+export const SUPPLEMENTS = ids(
+    'vitamin_d3 vitamin_b12 omega3_fish_oil algae_oil multivitamin magnesium zinc vitamin_c iron vitamin_k2 iodine selenium'
+);
+/** The supplements the "Basics" choice allows. */
+export const SUPPLEMENT_BASICS = ids('vitamin_d3 vitamin_b12 omega3_fish_oil algae_oil');

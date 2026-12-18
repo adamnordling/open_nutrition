@@ -20,13 +20,14 @@ export const FOLDER_CAP: Record<string, number> = {
     herbs: 15,
     spices: 4,
     sauces: 40,
-    drinks: 400
+    drinks: 400,
+    supplements: 2
 };
 
 /** Per-food caps where the folder default is wrong. */
 export const FOOD_CAP: Record<string, number> = Object.fromEntries(
     `
-    avocado:150 olives:40 butter:20 peanut_butter:30 cod_liver_oil:10 garlic:10 garlic_powder:3
+    multivitamin:1 avocado:150 olives:40 butter:20 peanut_butter:30 cod_liver_oil:10 garlic:10 garlic_powder:3
     jalapeno:20 onion:150 leek:100 radish:60 celery:150 dried_apricot:40 dried_fig:40 raisins:30
     prunes:40 dates:40 coconut:50 lemon:50 lime:30 blue_cheese:60 brie:60 cheddar:60 edam:60 emmental:60
     feta:60 goat_cheese:60 gouda:60 halloumi:60 jarlsberg:60 mozzarella:60 munster:60 parmesan:30
@@ -66,7 +67,8 @@ export const FOLDER_SLOT: Record<string, MealSlot | 'alt'> = {
     herbs: 'alt',
     spices: 'dinner',
     sauces: 'dinner',
-    drinks: 'breakfast'
+    drinks: 'breakfast',
+    supplements: 'breakfast'
 };
 
 export const FOOD_SLOT: Record<string, MealSlot> = Object.fromEntries(

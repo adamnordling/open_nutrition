@@ -26,8 +26,10 @@ import { PROTEIN_FOODS } from '../data/foods/protein/index.ts';
 import { SAUCE_FOODS } from '../data/foods/sauces/index.ts';
 import { SEAFOOD_FOODS } from '../data/foods/seafood/index.ts';
 import { SEED_FOODS } from '../data/foods/seeds/index.ts';
+import { SUPPLEMENT_FOODS } from '../data/foods/supplements/index.ts';
 import { SPICE_FOODS } from '../data/foods/spices/index.ts';
 import { VEGETABLE_FOODS } from '../data/foods/vegetables/index.ts';
+import { SUPPLEMENT_BASICS } from '../config/foodTags.ts';
 import { foodConflictNotes, preferenceFocus, preferenceLimits } from './preferenceNotes.ts';
 
 const FOLDERS: Record<string, SparseFoodProfile[]> = {
@@ -49,7 +51,8 @@ const FOLDERS: Record<string, SparseFoodProfile[]> = {
     herbs: HERB_FOODS,
     spices: SPICE_FOODS,
     sauces: SAUCE_FOODS,
-    drinks: DRINK_FOODS
+    drinks: DRINK_FOODS,
+    supplements: SUPPLEMENT_FOODS
 };
 
 type Kind = 'goal' | 'limit' | 'ul' | 'kcal' | 'mass';
@@ -68,6 +71,8 @@ interface Candidate {
     key: string;
     cap: number;
     slot: MealSlot;
+    /** Loss per gram, so supplements are used only when food cannot close a gap. */
+    cost: number;
     /** Indexes into the tracked list, and the amount of each per 100 g. */
     idx: number[];
     val: number[];
@@ -91,6 +96,7 @@ export interface PlanResult {
 
 const MAX_DAY_GRAMS = 2500;
 const SPREAD = 0.02;
+const SUPPLEMENT_COST = 0.4;
 /** Goals not taken from an official recommendation count for much less. */
 const REFERENCE_WEIGHT = 0.15;
 const NOT_GOALS = new Set(['Total Carbohydrates', 'Total Fat', 'Water', 'Calories']);
@@ -194,6 +200,11 @@ function perHundred(key: string, t: Tracked): number {
     return typical > 0 ? (raw * (food.absorption[t.name] ?? 1)) / typical : raw;
 }
 
+function supplementAllowed(prefs: Preferences, key: string): boolean {
+    const choice = prefs['supplements'];
+    return choice === 'any' || (choice === 'basics' && SUPPLEMENT_BASICS.has(key));
+}
+
 function buildCandidates(prefs: Preferences, tracked: Tracked[]): Candidate[] {
     const candidates: Candidate[] = [];
     for (const [folder, foods] of Object.entries(FOLDERS)) {
@@ -202,6 +213,7 @@ function buildCandidates(prefs: Preferences, tracked: Tracked[]): Candidate[] {
             if (!FOOD_DATABASE[key]) return;
             const stub = { id: 0, foodKey: key, amount: 100, displayName: key };
             if (foodConflictNotes(prefs, [stub]).length > 0) return;
+            if (folder === 'supplements' && !supplementAllowed(prefs, key)) return;
 
             const folderSlot = FOLDER_SLOT[folder] ?? 'dinner';
             const slot = FOOD_SLOT[key] ?? (folderSlot === 'alt' ? (index % 2 === 0 ? 'lunch' : 'dinner') : folderSlot);
@@ -214,7 +226,7 @@ function buildCandidates(prefs: Preferences, tracked: Tracked[]): Candidate[] {
                     val.push(amount);
                 }
             });
-            candidates.push({ key, cap: FOOD_CAP[key] ?? FOLDER_CAP[folder] ?? 100, slot, idx, val });
+            candidates.push({ key, cost: folder === 'supplements' ? SUPPLEMENT_COST : 0, cap: FOOD_CAP[key] ?? FOLDER_CAP[folder] ?? 100, slot, idx, val });
         });
     }
     return candidates;
@@ -243,7 +255,7 @@ export function planDay(prefs: Preferences): PlanResult {
         const c = candidates[i];
         if (!c) return 0;
         const now = grams[i] ?? 0;
-        let loss = SPREAD * (((now + delta) / c.cap) ** 2 - (now / c.cap) ** 2);
+        let loss = SPREAD * (((now + delta) / c.cap) ** 2 - (now / c.cap) ** 2) + c.cost * delta;
         c.idx.forEach((j, k) => {
             const t = tracked[j];
             if (!t) return;

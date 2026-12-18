@@ -158,19 +158,6 @@ export const PREFERENCE_SECTIONS: PreferenceSection[] = [
                 ])
             },
             {
-                id: 'meals',
-                label: 'Meals per day',
-                kind: 'single',
-                default: '3',
-                options: options([
-                    ['1', '1'],
-                    ['2', '2'],
-                    ['3', '3'],
-                    ['4', '4'],
-                    ['5', '5 or more']
-                ])
-            },
-            {
                 id: 'cooking',
                 label: 'Cooking time per meal',
                 kind: 'single',
@@ -190,7 +177,7 @@ export const PREFERENCE_SECTIONS: PreferenceSection[] = [
                 options: options([
                     ['food', 'Food only'],
                     ['basics', 'Basics (vitamin D, B12, omega-3)'],
-                    ['any', 'Whatever is needed']
+                    ['any', 'Any supplement that helps']
                 ])
             },
             {
