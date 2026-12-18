@@ -7,6 +7,7 @@ import { byId, setText } from '../../utils/dom.ts';
 import { escapeHtml } from '../../utils/html.ts';
 import { formatMultiUnits } from '../../utils/format.ts';
 import { FOOD_DATABASE } from '../../data/foodDatabase.ts';
+import { costOf, formatKrExact, pricePer100g } from '../../services/pricing.ts';
 
 /** Items whose ingredient dropdown is open; survives the full re-render on every click. */
 const expandedItems = new Set<string>();
@@ -69,6 +70,7 @@ function createFoodItem(items: DietItem[], item: DietItem): HTMLLIElement {
         <div class="diet-item-info">
             <span class="diet-food-title">${escapeHtml(item.displayName)}</span>
             <span class="diet-unit-breakdown">(${formatMultiUnits(item.amount)})</span>
+            ${pricePer100g(item.foodKey) === null ? '' : `<span class="diet-cost">(${formatKrExact(costOf([item]))} kr)</span>`}
         </div>
         <button class="remove-btn" type="button" title="Remove">&times;</button>
     `;
@@ -96,6 +98,7 @@ function createMealCard(day: DayData, meal: Meal): HTMLDivElement {
             <span class="meal-header-left">
                 <span>${escapeHtml(meal.name)}</span>
                 <span class="meal-cals-badge">${sumCalories(meal.items)} kcal</span>
+                <span class="meal-cost-badge">${formatKrExact(costOf(meal.items))} kr</span>
             </span>
             <span class="meal-header-right">
                 <button type="button" class="meal-delete-btn" title="Delete meal">&times;</button>
@@ -127,7 +130,7 @@ function createQuickLogCard(items: DietItem[]): HTMLDivElement {
     card.innerHTML = `
         <div class="quick-log-header">
             <span class="quick-log-title">Quick Log</span>
-            <span class="quick-log-cals">${sumCalories(items)} kcal</span>
+            <span class="quick-log-cals">${sumCalories(items)} kcal · ${formatKrExact(costOf(items))} kr</span>
         </div>
         <ul class="diet-list quick-items-list" style="padding: 4px;"></ul>
     `;
@@ -145,6 +148,12 @@ export function renderDietList(): void {
     setText('active-day-badge', state.currentDay);
 
     const day = getCurrentDayData();
+    const dayCost = costOf([...day.unassigned, ...day.meals.flatMap(meal => meal.items)]);
+    const badge = byId('day-cost-badge');
+    if (badge) {
+        badge.textContent = `${formatKrExact(dayCost)} kr today`;
+        badge.classList.toggle('hidden', dayCost === 0);
+    }
     byId('tracker-meals-container')?.replaceChildren(...day.meals.map(meal => createMealCard(day, meal)));
     byId('diet-list')?.replaceChildren(...(day.unassigned.length > 0 ? [createQuickLogCard(day.unassigned)] : []));
 }

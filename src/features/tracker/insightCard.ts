@@ -9,7 +9,7 @@ import { dayNotesHtml } from '../nutrition/dayNotes.ts';
 import { getCurrentDayData, QUICK_LOG_ID, state } from '../../state/store.ts';
 import { renderAll } from '../../app/render.ts';
 import { escapeHtml } from '../../utils/html.ts';
-import { costOf, formatKr, isPriceVerified, pricePer100g } from '../../services/pricing.ts';
+import { costOf, formatKr, formatKrExact, isPriceVerified, pricePer100g } from '../../services/pricing.ts';
 import { foodSvg } from '../../ui/foodArt.ts';
 
 function loggedItems(): DietItem[] {
@@ -78,33 +78,59 @@ function selectedFoodHtml(): string {
     return profileHtml(food, true) + conflicts + ingredientsHtml(food);
 }
 
-/** Every food in the selected meal as an illustration, sized by how much of it there is. */
+/** Illustrations of foods, largest first and sized by how much of each there is. */
+function plateHtml(items: DietItem[], smallest: number, largest: number): string {
+    const figures = [...items]
+        .sort((a, b) => b.amount - a.amount)
+        .map(item => {
+            const size = Math.round(Math.min(largest, Math.max(smallest, smallest - 12 + Math.sqrt(item.amount) * 4.5)));
+            return `<figure class="meal-figure">${foodSvg(item.foodKey, size)}<figcaption>${escapeHtml(item.displayName)}<span>${Math.round(item.amount)} g</span></figcaption></figure>`;
+        })
+        .join('');
+    return `<div class="meal-plate">${figures}</div>`;
+}
+
+const costLine = (items: DietItem[]): string => `<p class="meal-cost">${formatKrExact(costOf(items))} kr</p>`;
+
+/** Every food in the selected meal as an illustration. */
 function selectedMealHtml(): string {
     const day = getCurrentDayData();
     const meal = day.meals.find(m => m.id === state.selectedMealId);
     const items = state.selectedMealId === QUICK_LOG_ID ? day.unassigned : meal?.items;
     if (!items || items.length === 0) return '';
 
-    const figures = [...items]
-        .sort((a, b) => b.amount - a.amount)
-        .map(item => {
-            const size = Math.round(Math.min(120, Math.max(52, 40 + Math.sqrt(item.amount) * 4.5)));
-            return `<figure class="meal-figure">${foodSvg(item.foodKey, size)}<figcaption>${escapeHtml(item.displayName)}<span>${Math.round(item.amount)} g</span></figcaption></figure>`;
-        })
-        .join('');
     const name = state.selectedMealId === QUICK_LOG_ID ? 'Quick Log' : (meal?.name ?? 'meal');
-    return `<div class="meal-scene"><h4>Your ${escapeHtml(name)}</h4><div class="meal-plate">${figures}</div><p class="meal-cost">≈ ${formatKr(costOf(items))} kr in total</p></div>`;
+    return `<div class="meal-scene"><h4>Your ${escapeHtml(name)}</h4>${plateHtml(items, 52, 120)}${costLine(items)}</div>`;
+}
+
+/** The whole day, one small plate per meal. */
+function dayHtml(): string {
+    const day = getCurrentDayData();
+    const groups = [
+        ...day.meals.map(meal => ({ name: meal.name, items: meal.items })),
+        { name: 'Quick Log', items: day.unassigned }
+    ].filter(group => group.items.length > 0);
+    if (groups.length === 0) return '';
+
+    const plates = groups
+        .map(
+            g =>
+                `<h5 class="meal-label">${escapeHtml(g.name)} <span>${formatKrExact(costOf(g.items))} kr</span></h5>${plateHtml(g.items, 40, 72)}`
+        )
+        .join('');
+    return `<div class="meal-scene"><h4>Your day</h4>${plates}<p class="meal-cost">${formatKrExact(costOf(groups.flatMap(g => g.items)))} kr in total</p></div>`;
 }
 
 /** Overview side pane: the selected food's profile first, then warnings and gaps for what is logged. */
 export function fillOverviewPane(pane: HTMLElement, totals: AggregatedNutrients): void {
     const items = loggedItems();
     const selected = selectedFoodHtml() || selectedMealHtml();
+    const overview = selected === '' ? dayHtml() : '';
     const notes =
         items.length > 0 ? dayNotesHtml(totals, items) : '<p class="pane-hint">Log a food to see warnings and gaps.</p>';
 
     pane.classList.toggle('has-selection', selected !== '' && state.selectedFoodId !== null);
-    pane.innerHTML = selected + notes;
+    pane.innerHTML = selected + overview + notes;
     pane.querySelector('.close-insight-btn')?.addEventListener('click', () => {
         state.selectedFoodId = null;
         renderAll();

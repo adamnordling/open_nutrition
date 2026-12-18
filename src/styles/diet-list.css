@@ -31,6 +31,22 @@
         background: var(--primary-dark);
     }
 
+    .day-cost-badge {
+        font-size: 12px;
+        font-weight: 700;
+        background: var(--surface-muted);
+        color: var(--text-secondary);
+        padding: 3px 10px;
+        border-radius: 999px;
+    }
+
+    .diet-cost,
+    .meal-cost-badge {
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--text-muted);
+    }
+
     .preset-card {
         display: flex;
         align-items: center;

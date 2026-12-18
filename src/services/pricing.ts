@@ -18,3 +18,8 @@ export function formatKr(value: number): string {
 export function costOf(items: DietItem[]): number {
     return items.reduce((sum, item) => sum + ((pricePer100g(item.foodKey) ?? 0) * item.amount) / 100, 0);
 }
+
+/** Exact amount in kr, to the öre. */
+export function formatKrExact(value: number): string {
+    return value.toFixed(2).replace('.', ',');
+}

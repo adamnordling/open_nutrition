@@ -233,4 +233,18 @@
         font-weight: 600;
         color: var(--primary-dark);
     }
+
+    .meal-label {
+        display: flex;
+        justify-content: space-between;
+        margin: 10px 2px 4px;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--text-secondary);
+    }
+
+    .meal-label span {
+        font-weight: 600;
+        color: var(--text-muted);
+    }
 }
