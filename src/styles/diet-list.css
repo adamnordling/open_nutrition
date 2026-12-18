@@ -45,6 +45,45 @@
         color: var(--text-secondary);
     }
 
+    .preset-budget {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-left: auto;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text-secondary);
+    }
+
+    .preset-select {
+        width: auto;
+        height: 30px;
+        font-size: 12px;
+    }
+
+    .tracker-actions {
+        display: flex;
+        gap: 6px;
+    }
+
+    .clear-day-btn {
+        height: 32px;
+        padding: 0 14px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        background: var(--surface-solid);
+        border: 1px solid var(--border-color);
+        color: var(--text-secondary);
+        transition: all 0.15s ease;
+    }
+
+    .clear-day-btn:hover {
+        color: var(--danger-color);
+        border-color: var(--danger-border);
+    }
+
     .preset-btn {
         height: 30px;
         padding: 0 14px;

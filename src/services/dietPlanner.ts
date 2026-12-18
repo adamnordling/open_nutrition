@@ -6,6 +6,7 @@ import type { Preferences } from '../types/preferences.ts';
 import type { SparseFoodProfile } from '../types/food.ts';
 import { CATEGORY_ORDER, ESSENTIAL_NUTRIENTS, LIMIT_CATEGORIES, LIMIT_NUTRIENTS, SUMMED_NUTRIENTS } from '../config/categories.ts';
 import { NUTRIENT_UNITS } from '../config/nutrients.ts';
+import { FOLDER_OVERHEAD, FOLDER_PRICE, FOOD_PRICE } from '../config/prices.ts';
 import { FOLDER_CAP, FOLDER_SLOT, FOOD_CAP, FOOD_SLOT, type MealSlot } from '../config/planner.ts';
 import { RDA_TARGETS, REFERENCE_TARGETS, UL_TARGETS } from '../config/targets.ts';
 import { FOOD_DATABASE } from '../data/foodDatabase.ts';
@@ -73,6 +74,9 @@ interface Candidate {
     /** Least grams; the daily multivitamin is a fixed one tablet. */
     min: number;
     slot: MealSlot;
+    /** Kr per gram, and kr a day for using the food at all. */
+    price: number;
+    overhead: number;
     /** Loss per gram, so supplements are used only when food cannot close a gap. */
     cost: number;
     /** Indexes into the tracked list, and the amount of each per 100 g. */
@@ -96,6 +100,8 @@ export interface PlanResult {
     short: { name: string; percent: number }[];
     /** Supplements the preferences rule out that would close some of those gaps. */
     suggested: string[];
+    /** What the planned day costs, in kr. */
+    costPerDay: number;
 }
 
 const MAX_DAY_GRAMS = 2500;
@@ -103,6 +109,22 @@ const SPREAD = 0.02;
 const SUPPLEMENT_COST = 0.4;
 /** Taken every day when supplements are allowed, and planned around. */
 const STANDARD_SUPPLEMENT = 'multivitamin';
+/** Loss per kr, so that of two equally good days the cheaper one wins. */
+const COST_TIEBREAK = 0.003;
+const DAYS_PER_MONTH = 30;
+
+/** Going over the budget costs more than any single missing nutrient, so the budget is kept almost strictly. */
+function budgetPenalty(spent: number, daily: number | null): number {
+    if (daily === null) return 0;
+    const over = Math.max(0, (spent - daily) / daily);
+    return 150 * (over + 3 * over * over);
+}
+
+const dayCost = (candidates: Candidate[], grams: number[]): number =>
+    candidates.reduce((sum, c, i) => {
+        const g = grams[i] ?? 0;
+        return g > 0 ? sum + g * c.price + c.overhead : sum;
+    }, 0);
 /** Goals not taken from an official recommendation count for much less. */
 const REFERENCE_WEIGHT = 0.15;
 const NOT_GOALS = new Set(['Total Carbohydrates', 'Total Fat', 'Water', 'Calories']);
@@ -232,7 +254,17 @@ function buildCandidates(prefs: Preferences, tracked: Tracked[]): Candidate[] {
                     val.push(amount);
                 }
             });
-            candidates.push({ key, min: key === STANDARD_SUPPLEMENT ? 1 : 0, cost: folder === 'supplements' ? SUPPLEMENT_COST : 0, cap: FOOD_CAP[key] ?? FOLDER_CAP[folder] ?? 100, slot, idx, val });
+            candidates.push({
+                key,
+                price: (FOOD_PRICE[key] ?? FOLDER_PRICE[folder] ?? 5) / 100,
+                overhead: FOLDER_OVERHEAD[folder] ?? 0.5,
+                min: key === STANDARD_SUPPLEMENT ? 1 : 0,
+                cost: folder === 'supplements' ? SUPPLEMENT_COST : 0,
+                cap: FOOD_CAP[key] ?? FOLDER_CAP[folder] ?? 100,
+                slot,
+                idx,
+                val
+            });
         });
     }
     return candidates;
@@ -264,7 +296,9 @@ function suggestSupplements(prefs: Preferences, missing: Tracked[]): string[] {
 }
 
 /** Finds the amounts of each allowed food that best meet the targets. */
-export function planDay(prefs: Preferences): PlanResult {
+export function planDay(prefs: Preferences, monthlyBudget: number | null): PlanResult {
+    const dailyBudget = monthlyBudget === null ? null : monthlyBudget / DAYS_PER_MONTH;
+    let spent = 0;
     const tracked = buildTracked(prefs);
     const candidates = buildCandidates(prefs, tracked);
     const grams = new Array<number>(candidates.length).fill(0);
@@ -274,7 +308,13 @@ export function planDay(prefs: Preferences): PlanResult {
         const c = candidates[i];
         if (!c) return 0;
         const now = grams[i] ?? 0;
-        let loss = SPREAD * (((now + delta) / c.cap) ** 2 - (now / c.cap) ** 2) + c.cost * delta;
+        const priceChange = delta * c.price + (now === 0 && delta > 0 ? c.overhead : 0) - (now > 0 && now + delta <= 0 ? c.overhead : 0);
+        let loss =
+            SPREAD * (((now + delta) / c.cap) ** 2 - (now / c.cap) ** 2) +
+            c.cost * delta +
+            COST_TIEBREAK * priceChange +
+            budgetPenalty(spent + priceChange, dailyBudget) -
+            budgetPenalty(spent, dailyBudget);
         c.idx.forEach((j, k) => {
             const t = tracked[j];
             if (!t) return;
@@ -283,7 +323,10 @@ export function planDay(prefs: Preferences): PlanResult {
             loss += penalty(t, after) - penalty(t, before);
             if (apply) intake[j] = after;
         });
-        if (apply) grams[i] = now + delta;
+        if (apply) {
+            grams[i] = now + delta;
+            spent += priceChange;
+        }
         return loss;
     };
 
@@ -336,6 +379,7 @@ export function planDay(prefs: Preferences): PlanResult {
         goalsMet: goals.filter(g => g.percent >= 0.95).length,
         goalsTotal: goals.length,
         short: short.map(g => ({ name: g.t.name, percent: Math.round(g.percent * 100) })),
-        suggested
+        suggested,
+        costPerDay: dayCost(candidates, finalGrams)
     };
 }

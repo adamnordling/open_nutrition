@@ -4,10 +4,12 @@ import type { MealSlot } from '../../config/planner.ts';
 import { FOOD_DATABASE } from '../../data/foodDatabase.ts';
 import { planDay, type PlannedItem } from '../../services/dietPlanner.ts';
 import { loadPreferences } from '../../services/preferences.ts';
+import { readPresetBudget, writePresetBudget } from '../../services/storage.ts';
+import { BUDGET_OPTIONS } from '../../config/prices.ts';
 import { clearSelection, getCurrentDayData, persistActiveWeek } from '../../state/store.ts';
 import { renderAll } from '../../app/render.ts';
 import { showToast } from '../../ui/toast.ts';
-import { onClick } from '../../utils/dom.ts';
+import { byId, onClick } from '../../utils/dom.ts';
 
 const SLOT_NAMES: Record<MealSlot, string> = { breakfast: 'Breakfast', lunch: 'Lunch', snack: 'Snack', dinner: 'Dinner' };
 
@@ -59,7 +61,7 @@ function buildBestDay(): void {
     if (filled && !confirm('Replace what is logged for this day with the preset?')) return;
 
     const { preferences } = loadPreferences();
-    const plan = planDay(preferences);
+    const plan = planDay(preferences, readPresetBudget());
     if (plan.items.length === 0) {
         showToast('No foods fit your preferences.');
         return;
@@ -72,8 +74,10 @@ function buildBestDay(): void {
     renderAll();
 
     const short = plan.short.map(s => `${s.name} ${s.percent}%`).join(', ');
+    const cost = Math.round(plan.costPerDay);
     showToast(
-        `Built ${plan.kcal} of ${plan.kcalTarget} kcal. ${plan.goalsMet} of ${plan.goalsTotal} key targets met.` +
+        `Built ${plan.kcal} of ${plan.kcalTarget} kcal for about ${cost} kr a day (${Math.round(cost * 30).toLocaleString('sv-SE')} kr a month). ` +
+            `${plan.goalsMet} of ${plan.goalsTotal} key targets met.` +
             (short ? ` Short: ${short}.` : '') +
             (plan.suggested.length > 0 ? ` Supplements that could help (allowed in Preferences): ${plan.suggested.join(', ')}.` : ''),
         9000
@@ -81,5 +85,13 @@ function buildBestDay(): void {
 }
 
 export function initPresets(): void {
+    const select = byId('preset-budget-select');
+    if (select instanceof HTMLSelectElement) {
+        select.innerHTML = BUDGET_OPTIONS.map(([value, label]) => `<option value="${value}">${label}</option>`).join('');
+        select.value = String(readPresetBudget() ?? 'none');
+        select.addEventListener('change', () => {
+            writePresetBudget(Number(select.value) || null);
+        });
+    }
     onClick('preset-best-day-btn', buildBestDay);
 }

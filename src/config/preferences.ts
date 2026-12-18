@@ -145,19 +145,6 @@ export const PREFERENCE_SECTIONS: PreferenceSection[] = [
         title: 'Practical',
         fields: [
             {
-                id: 'budget',
-                label: 'Food budget',
-                kind: 'single',
-                default: 'none',
-                options: options([
-                    ['none', 'No budget'],
-                    ['6000', 'Up to 6 000 kr per month'],
-                    ['4000', 'Up to 4 000 kr per month'],
-                    ['3000', 'Up to 3 000 kr per month'],
-                    ['2000', 'Up to 2 000 kr per month']
-                ])
-            },
-            {
                 id: 'cooking',
                 label: 'Cooking time per meal',
                 kind: 'single',

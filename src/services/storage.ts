@@ -9,7 +9,8 @@ const KEYS = {
     savedWeeks: 'open_nutrition_saved_weeks',
     customFoods: 'open_nutrition_custom_foods',
     profile: 'open_nutrition_profile',
-    preferences: 'open_nutrition_preferences'
+    preferences: 'open_nutrition_preferences',
+    presetBudget: 'open_nutrition_preset_budget'
 } as const;
 
 function read(key: string): unknown {
@@ -62,6 +63,16 @@ export function readPreferences(): unknown {
 
 export function writePreferences(preferences: Preferences | null): void {
     write(KEYS.preferences, preferences);
+}
+
+/** Monthly food budget in kr for presets, or null for no limit. */
+export function readPresetBudget(): number | null {
+    const value = Number(read(KEYS.presetBudget));
+    return Number.isFinite(value) && value > 0 ? value : null;
+}
+
+export function writePresetBudget(monthlyKr: number | null): void {
+    write(KEYS.presetBudget, monthlyKr);
 }
 
 export function readCustomFoods(): Record<string, FoodProfile> {

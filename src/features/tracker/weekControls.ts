@@ -26,6 +26,19 @@ function addMeal(): void {
     renderAll();
 }
 
+function clearDay(): void {
+    const day = getCurrentDayData();
+    if (day.unassigned.length === 0 && day.meals.length === 0) return;
+    if (!confirm(`Remove all foods and meals from ${state.currentDay}?`)) return;
+
+    day.unassigned = [];
+    day.meals = [];
+    clearSelection();
+    persistActiveWeek();
+    renderAll();
+    showToast(`Cleared ${state.currentDay}`);
+}
+
 function copyPreviousDay(): void {
     const previousName = DAYS[DAYS.indexOf(state.currentDay) - 1];
     if (!previousName) {
@@ -55,6 +68,7 @@ function clearWeek(): void {
 export function initWeekControls(): void {
     initDayTabs();
     onClick('add-meal-btn', addMeal);
+    onClick('clear-day-btn', clearDay);
     onClick('copy-prev-day-btn', copyPreviousDay);
     onClick('clear-week-btn', clearWeek);
 }

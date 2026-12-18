@@ -2,7 +2,7 @@ import type { Preferences } from '../types/preferences.ts';
 import { PREFERENCE_FIELDS } from '../config/preferences.ts';
 import { readPreferences, writePreferences } from './storage.ts';
 
-/** Every field at its default: "Normal" diet, no allergies, no budget. */
+/** Every field at its default: "Normal" diet and no allergies. */
 export function defaultPreferences(): Preferences {
     return Object.fromEntries(PREFERENCE_FIELDS.map(field => [field.id, field.kind === 'single' ? field.default : []]));
 }

@@ -353,6 +353,10 @@
                         >
                             Best-fit day
                         </button>
+                        <label class="preset-budget">
+                            Budget
+                            <select id="preset-budget-select" class="modal-input preset-select"></select>
+                        </label>
                     </div>
 
                     <!-- Diet List Card -->
@@ -362,7 +366,10 @@
                                 <h3>Food Tracker</h3>
                                 <span class="active-day-badge" id="active-day-badge">Monday</span>
                             </div>
-                            <button type="button" id="add-meal-btn" class="add-meal-btn">+ Add Meal</button>
+                            <div class="tracker-actions">
+                                <button type="button" id="clear-day-btn" class="clear-day-btn">Clear Day</button>
+                                <button type="button" id="add-meal-btn" class="add-meal-btn">+ Add Meal</button>
+                            </div>
                         </div>
                         <p class="subtitle">Hover items or meals to preview, click to lock</p>
                         <div class="diet-list-wrapper">
