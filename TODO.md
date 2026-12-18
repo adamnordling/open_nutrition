@@ -16,3 +16,7 @@ tips and tricks > cook this rather than raw to get more of this etc
 för varje food, gör en good looking svg 3d > när du klickar på ett meal visa det i real life som pc builder drag till vänster
 
 mina items är fel? var fan är ergoitonhine?
+
+fixa allt outside; head; sitemap; etc, descirption, i slutet.
+
+preferences top right corner, show which one is pressed

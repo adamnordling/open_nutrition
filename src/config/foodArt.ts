@@ -34,79 +34,88 @@ export const PALETTES: Record<string, Palette> = {
     wine: { l: '#e0407f', m: '#9c1450', d: '#3b0620', a: '#2a0414' }
 };
 
-export type Shape =
-    | 'sph' | 'ber' | 'leaf' | 'stalk' | 'root' | 'flor' | 'bread' | 'fil' | 'egg' | 'wedge' | 'bowl' | 'bot' | 'glass'
-    | 'jar' | 'mush' | 'pill' | 'mound' | 'bar' | 'cup' | 'fish' | 'shrimp' | 'shell' | 'pot' | 'ban' | 'pear' | 'lem'
-    | 'cyl' | 'corn' | 'pump' | 'bulb' | 'pep';
-
 /** id:shape:palette */
 const ENTRIES = `
-barley:bowl:tan brown_rice:bowl:brown buckwheat:bowl:brown bulgur:bowl:tan couscous:bowl:cream oats:bowl:cream
-potato:pot:tan quinoa:bowl:gold rye_bread:bread:brown sweet_potato:pot:orange white_bread:bread:cream
-white_pasta:bowl:cream white_rice:bowl:white whole_wheat_bread:bread:tan whole_wheat_pasta:bowl:tan
-blue_cheese:wedge:cream brie:wedge:cream cheddar:wedge:orange cream_cheese:jar:white edam:wedge:gold
-emmental:wedge:gold feta:wedge:white goat_cheese:wedge:white goat_milk:glass:white gouda:wedge:gold
-greek_yoghurt:jar:white halloumi:wedge:cream heavy_cream:glass:cream jarlsberg:wedge:gold kefir:glass:white
-mozzarella:sph:white munster:wedge:orange parmesan:wedge:gold quark:jar:white ricotta:jar:white
-skim_milk:glass:white skyr:jar:white whole_milk:glass:white yoghurt:jar:white black_tea:cup:brown
-coffee:cup:brown green_tea:cup:green tap_water:glass:water mineral_water:bot:water beer:glass:amber
-red_wine:glass:wine white_wine:glass:gold vodka:bot:water energy_drink:bot:teal cola_drink:bot:black
-orange_juice:glass:orange kombucha:bot:amber oat_drink:glass:cream almonds:bowl:tan avocado:pear:darkgreen
-brazil_nuts:bowl:brown butter:bar:yellow cashews:bowl:cream chia_seeds:bowl:black coconut_oil:jar:white
-flax_seeds:bowl:brown hazelnuts:bowl:brown hemp_seeds:bowl:green macadamias:bowl:cream olive_oil:bot:lime
-olives:ber:green peanut_butter:jar:tan peanuts:bowl:tan pecans:bowl:brown pistachios:bowl:lime
-pumpkin_seeds:bowl:green rapeseed_oil:bot:yellow sesame_seeds:bowl:cream sunflower_seeds:bowl:tan
-walnuts:bowl:brown brewers_yeast:mound:tan kimchi:jar:red miso:jar:tan nutritional_yeast:mound:yellow
-sauerkraut:jar:lime apple:sph:red apricot:sph:orange banana:ban:yellow bilberry:ber:purple blackberry:ber:black
-blackcurrant:ber:black blueberry:ber:blue cantaloupe:sph:orange cherry:ber:red clementine:sph:orange
-cloudberry:ber:orange coconut:sph:brown cranberry:ber:red dates:ber:brown dried_apricot:ber:orange
-dried_fig:ber:purple fig:pear:purple gold_kiwi:sph:yellow gooseberry:ber:lime grapefruit:sph:pink
-grapes:ber:purple guava:sph:lime honeydew:sph:lime kiwi:sph:green lemon:lem:yellow lime:lem:lime
-lingonberry:ber:red lychee:sph:pink mango:pear:orange nectarine:sph:orange orange:sph:orange papaya:pear:orange
-passion_fruit:sph:purple peach:sph:pink pear:pear:lime persimmon:sph:orange pineapple:pump:gold plum:sph:purple
-pomegranate:sph:red prunes:ber:purple raisins:ber:brown raspberry:ber:red redcurrant:ber:red
-sea_buckthorn:ber:orange strawberry:sph:red watermelon:sph:green millet:bowl:yellow oat_bran:bowl:tan
-sorghum:bowl:brown spelt:bowl:tan wheat_bran:bowl:brown wheat_germ:bowl:tan basil:leaf:green chives:stalk:green
-cilantro:leaf:green dill:leaf:lime mint:leaf:green oregano_dried:mound:green parsley:leaf:darkgreen
-parsley_dried:mound:green rosemary:stalk:darkgreen sage_dried:mound:green thyme:leaf:darkgreen
-black_beans:bowl:black black_eyed_peas:bowl:cream chickpeas:bowl:gold edamame:bowl:green fava_beans:bowl:lime
-kidney_beans:bowl:red lupin_beans:bowl:yellow mung_beans:bowl:green natto:jar:brown pinto_beans:bowl:tan
-soybeans:bowl:cream soy_milk:glass:cream split_peas:bowl:yellow tempeh:bar:tan white_beans:bowl:white
-lamb:fil:meatred salami:cyl:meatred turkey:fil:tan chanterelle:mush:orange dried_shiitake:mush:brown
-lions_mane:sph:white maitake:mush:tan oyster_mushroom:mush:cream shiitake:mush:brown uv_mushroom:mush:cream
-white_mushroom:mush:white beef_brain:sph:pink beef_heart:fil:meatred beef_kidney:fil:brown beef_tongue:fil:pink
-chicken_heart:fil:meatred chicken_liver:fil:brown goose_liver_pate:bar:tan lamb_liver:fil:brown
-pork_liver:fil:brown thymus:fil:pink avocado_oil:bot:lime beef_tallow:jar:white cocoa_butter:bar:cream
-cod_liver_oil:bot:amber corn_oil:bot:yellow flaxseed_oil:bot:amber ghee:jar:gold grapeseed_oil:bot:lime
-high_oleic_sunflower_oil:bot:yellow lard:jar:white palm_kernel_oil:bot:orange palm_oil:bot:orange
-peanut_oil:bot:amber rice_bran_oil:bot:yellow safflower_oil:bot:yellow sesame_oil:bot:amber soybean_oil:bot:yellow
-sunflower_oil:bot:yellow wheat_germ_oil:bot:amber beef:fil:meatred beef_liver:fil:brown chicken:fil:cream
-cod:fil:white cottage_cheese:jar:white egg:egg:white herring:fish:fish lentils:bowl:orange mackerel:fish:fish
-pork_loin:fil:pink salmon:fil:salmon shrimp:shrimp:orange tofu:bar:cream tuna_canned:jar:fish bbq_sauce:bot:brown
-fish_sauce:bot:amber hot_sauce:bot:red hummus:jar:tan ketchup:bot:red mayonnaise:jar:cream mustard:bot:yellow
-passata:bot:red pesto:jar:green salsa:jar:red soy_sauce:bot:black tomato_paste:jar:red anchovies:fish:fish
-clams:shell:tan crab:shrimp:red mussels:shell:black oysters:shell:tan pike:fish:green salmon_roe:ber:orange
-sardines:fish:fish sockeye_salmon:fil:salmon squid:shrimp:cream swordfish:fil:cream trout:fish:salmon
-yellowfin_tuna:fil:meatred scallops:shell:cream cocoa_powder:mound:brown dark_chocolate:bar:brown
-poppy_seeds:mound:black black_pepper:mound:black capers:ber:green cardamom:mound:lime cayenne:mound:red
-celery_seed:mound:tan cinnamon:mound:brown cloves:mound:brown coriander_seed:mound:tan cumin:mound:tan
-curry_powder:mound:gold fennel_seed:mound:lime garlic_powder:mound:cream ginger_ground:mound:tan
-ginger_fresh:pot:tan mustard_seed:mound:gold nutmeg:mound:brown paprika:mound:red saffron:mound:orange
-turmeric:mound:orange asparagus:stalk:green beetroot:root:purple broccoli:flor:darkgreen
-brussels_sprouts:sph:green cabbage:sph:lime carrot:root:orange cauliflower:flor:cream celery:stalk:lime
-cucumber:cyl:green eggplant:pear:purple garlic:bulb:cream green_beans:stalk:green green_peas:ber:green
-jalapeno:cyl:green kale:leaf:darkgreen leek:stalk:white onion:bulb:gold pumpkin:pump:orange radish:root:pink
-red_bell_pepper:pep:red romaine_lettuce:leaf:lime spinach:leaf:darkgreen sweet_corn:corn:yellow tomato:sph:red
-water_chestnut:bulb:brown zucchini:cyl:green vitamin_d3:pill:gold vitamin_b12:pill:red omega3_fish_oil:pill:amber
-algae_oil:pill:green multivitamin:pill:orange magnesium:pill:white zinc:pill:blue vitamin_c:pill:orange
-iron:pill:brown vitamin_k2:pill:green iodine:pill:purple selenium:pill:tan
+barley:grain:tan brown_rice:rice:brown buckwheat:buckwheat:brown bulgur:grain:tan couscous:round:cream
+oats:flakes:cream potato:potato:tan quinoa:quinoa:gold rye_bread:ryeloaf:brown sweet_potato:sweetpotato:orange
+white_bread:whiteloaf:cream white_pasta:pasta:cream white_rice:rice:white whole_wheat_bread:wheatloaf:tan
+whole_wheat_pasta:pasta:tan blue_cheese:blue:cream brie:brie:cream cheddar:cheddar:orange cream_cheese:tub:white
+edam:edamball:gold emmental:swiss:gold feta:fetacubes:white goat_cheese:cheeselog:white goat_milk:carton:white
+gouda:cheddar:gold greek_yoghurt:yoghurtcup:white halloumi:halloumi:cream heavy_cream:cream:cream
+jarlsberg:swiss:gold kefir:kefirbottle:white mozzarella:mozzarella:white munster:cheddar:orange
+parmesan:parmesan:gold quark:tub:white ricotta:tub:white skim_milk:glass:white skyr:yoghurtcup:white
+whole_milk:carton:white yoghurt:yoghurtcup:white black_tea:teacup:brown coffee:mug:brown green_tea:teacup:green
+tap_water:glass:water mineral_water:waterbottle:water beer:beerglass:amber red_wine:wineglass:wine
+white_wine:wineglass:gold vodka:glass:water energy_drink:can:teal cola_drink:can:black orange_juice:glass:orange
+kombucha:beerbottle:amber oat_drink:carton:cream almonds:almond:tan avocado:avocado:darkgreen
+brazil_nuts:brazil:brown butter:buttern:yellow cashews:cashew:cream chia_seeds:seedtiny:black
+coconut_oil:jar:white flax_seeds:seedtiny:brown hazelnuts:hazelnut:brown hemp_seeds:round:green
+macadamias:macadamia:cream olive_oil:oilbottle:lime olives:olive:green peanut_butter:jar:tan peanuts:peanut:tan
+pecans:pecan:brown pistachios:pistachio:lime pumpkin_seeds:pumpkinseed:green rapeseed_oil:oilbottle:yellow
+sesame_seeds:seedtiny:cream sunflower_seeds:sunflowerseed:tan walnuts:walnut:brown brewers_yeast:powder:tan
+kimchi:jar:red miso:jar:tan nutritional_yeast:flakes:yellow sauerkraut:jar:lime apple:apple:red
+apricot:peach:orange banana:banana:yellow bilberry:blueberry:purple blackberry:bramble:black
+blackcurrant:currant:black blueberry:blueberry:blue cantaloupe:melon:orange cherry:cherry:red
+clementine:citrus:orange cloudberry:bramble:orange coconut:coconut:brown cranberry:cranberry:red
+dates:dates:brown dried_apricot:driedapricot:orange dried_fig:driedfig:purple fig:fig:purple
+gold_kiwi:kiwi:yellow gooseberry:gooseberry:lime grapefruit:citrus:pink grapes:grapes:purple guava:guava:lime
+honeydew:honeydew:lime kiwi:kiwi:green lemon:lemon:yellow lime:lemon:lime lingonberry:cranberry:red
+lychee:lychee:pink mango:mango:orange nectarine:peach:orange orange:orange:orange papaya:papaya:orange
+passion_fruit:passion:purple peach:peach:pink pear:pear:lime persimmon:persimmon:orange pineapple:pineapple:gold
+plum:plum:purple pomegranate:pomegranate:red prunes:prune:purple raisins:raisin:brown raspberry:bramble:red
+redcurrant:currant:red sea_buckthorn:buckthorn:orange strawberry:strawberry:red watermelon:watermelon:green
+millet:round:yellow oat_bran:flakes:tan sorghum:grain:brown spelt:grain:tan wheat_bran:flakes:brown
+wheat_germ:flakes:tan basil:basil:green chives:chives:green cilantro:cilantro:green dill:dill:lime
+mint:mint:green oregano_dried:spicejar:green parsley:parsley:darkgreen parsley_dried:spicejar:green
+rosemary:rosemary:darkgreen sage_dried:spicejar:green thyme:thyme:darkgreen black_beans:beanbowl:black
+black_eyed_peas:beanbowl:cream chickpeas:chickpea:gold edamame:edamame:green fava_beans:beanbowl:lime
+kidney_beans:beanbowl:red lupin_beans:pea:yellow mung_beans:pea:green natto:natto:brown pinto_beans:beanbowl:tan
+soybeans:pea:cream soy_milk:carton:cream split_peas:lentil:yellow tempeh:tempeh:tan white_beans:beanbowl:white
+lamb:lambrib:meatred salami:salami:meatred turkey:drumstick:tan chanterelle:chanterelle:orange
+dried_shiitake:shiitake:brown lions_mane:lionsmane:white maitake:maitake:tan oyster_mushroom:oystermush:cream
+shiitake:shiitake:brown uv_mushroom:button:cream white_mushroom:button:white beef_brain:brain:pink
+beef_heart:heart:meatred beef_kidney:kidney:brown beef_tongue:tongue:pink chicken_heart:heart:meatred
+chicken_liver:liver:brown goose_liver_pate:pate:tan lamb_liver:liver:brown pork_liver:liver:brown
+thymus:thymus:pink avocado_oil:oilbottle:lime beef_tallow:jar:white cocoa_butter:bar:cream
+cod_liver_oil:oilbottle:amber corn_oil:oilbottle:yellow flaxseed_oil:oilbottle:amber ghee:jar:gold
+grapeseed_oil:oilbottle:lime high_oleic_sunflower_oil:oilbottle:yellow lard:jar:white
+palm_kernel_oil:oilbottle:orange palm_oil:oilbottle:orange peanut_oil:oilbottle:amber
+rice_bran_oil:oilbottle:yellow safflower_oil:oilbottle:yellow sesame_oil:cruet:amber soybean_oil:oilbottle:yellow
+sunflower_oil:oilbottle:yellow wheat_germ_oil:cruet:amber beef:steak:meatred beef_liver:liver:brown
+chicken:drumstick:cream cod:codfillet:white cottage_cheese:tub:white egg:egg:white herring:fish:fish
+lentils:lentil:orange mackerel:mackerel:fish pork_loin:chop:pink salmon:salmon:salmon shrimp:shrimp:orange
+tofu:tofu:cream tuna_canned:tin:fish bbq_sauce:squeeze:brown fish_sauce:soybottle:amber hot_sauce:hotbottle:red
+hummus:jar:tan ketchup:ketchupbottle:red mayonnaise:jar:cream mustard:squeeze:yellow passata:oilbottle:red
+pesto:jar:green salsa:jar:red soy_sauce:soybottle:black tomato_paste:tube:red anchovies:anchovy:fish
+clams:clam:tan crab:crab:red mussels:mussel:black oysters:oystershell:tan pike:pike:green salmon_roe:roe:orange
+sardines:sardines:fish sockeye_salmon:salmon:salmon squid:squid:cream swordfish:swordsteak:cream
+trout:trout:salmon yellowfin_tuna:tunasteak:meatred scallops:scallop:cream cocoa_powder:powder:brown
+dark_chocolate:chocbar:brown poppy_seeds:seedtiny:black black_pepper:peppercorn:black capers:caper:green
+cardamom:cardamom:lime cayenne:powder:red celery_seed:seedgrain:tan cinnamon:cinnamon:brown cloves:cloves:brown
+coriander_seed:seedgrain:tan cumin:seedgrain:tan curry_powder:powder:gold fennel_seed:seedgrain:lime
+garlic_powder:powder:cream ginger_ground:powder:tan ginger_fresh:ginger:tan mustard_seed:peppercorn:gold
+nutmeg:nutmeg:brown paprika:powder:red saffron:saffron:orange turmeric:turmeric:orange asparagus:asparagus:green
+beetroot:beet:purple broccoli:broccoli:darkgreen brussels_sprouts:sprouts:green cabbage:cabbage:lime
+carrot:carrot:orange cauliflower:cauliflower:cream celery:celery:lime cucumber:cucumber:green
+eggplant:eggplant:purple garlic:garlic:cream green_beans:beans:green green_peas:peapod:green jalapeno:chili:green
+kale:kale:darkgreen leek:leek:white onion:onion:gold pumpkin:pumpkin:orange radish:radish:pink
+red_bell_pepper:pepper:red romaine_lettuce:romaine:lime spinach:spinach:darkgreen sweet_corn:corn:yellow
+tomato:tomato:red water_chestnut:chestnut:brown zucchini:zucchini:green vitamin_d3:softgel:gold
+vitamin_b12:tablet:red omega3_fish_oil:softgel:amber algae_oil:softgel:green multivitamin:pillbottle:orange
+magnesium:tablet:white zinc:tablet:blue vitamin_c:tablet:orange iron:tablet:brown vitamin_k2:softgel:green
+iodine:tablet:purple selenium:tablet:tan ashwagandha:capsule:tan astaxanthin:softgel:red bacopa:capsule:green
+carnosine:capsule:white coq10:softgel:orange cordyceps:capsule:brown creatine:powderjar:white
+curcumin:capsule:orange digestive_enzymes:capsule:cream ergothioneine:capsule:purple glutathione:capsule:white
+green_tea_extract:capsule:green inositol:powderjar:white l_carnitine:capsule:white l_theanine:capsule:teal
+lions_mane_extract:capsule:cream nr:capsule:cream pqq:capsule:purple quercetin:capsule:yellow
+resveratrol:capsule:wine rhodiola:capsule:pink spermidine:capsule:tan sulforaphane:capsule:darkgreen
 `;
 
-export const FOOD_ART: Record<string, { shape: Shape; palette: string }> = Object.fromEntries(
+export const FOOD_ART: Record<string, { shape: string; palette: string }> = Object.fromEntries(
     ENTRIES.split(/\s+/)
         .filter(Boolean)
         .map(entry => {
             const [id = '', shape = 'bowl', palette = 'tan'] = entry.split(':');
-            return [id, { shape: shape as Shape, palette }];
+            return [id, { shape, palette }];
         })
 );
