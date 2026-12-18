@@ -1,7 +1,7 @@
 import type { SparseFoodProfile } from '../../../types/food.ts';
 
 export const waterChestnut: SparseFoodProfile = {
-    id: 'waterChestnut',
+    id: 'water_chestnut',
     displayName: 'Water Chestnut (Raw)',
     aliases: ['water chestnut', 'water chestnuts', 'vattenkastanj', 'vattenkastanjer'],
     insights: {

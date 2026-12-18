@@ -1,6 +1,7 @@
 import type { PreferenceField, Preferences } from '../../types/preferences.ts';
 import { PREFERENCE_SECTIONS } from '../../config/preferences.ts';
 import { defaultPreferences, loadPreferences, savePreferences } from '../../services/preferences.ts';
+import { renderAll } from '../../app/render.ts';
 import { closeModal, openModal } from '../../ui/modal.ts';
 import { byId, onClick, setText } from '../../utils/dom.ts';
 import { escapeHtml } from '../../utils/html.ts';
@@ -77,6 +78,7 @@ export function initPreferences(): void {
         refreshNoneTags(form);
         savePreferences(readForm(form));
         setButtonLabel(true);
+        renderAll();
     });
     form.addEventListener('submit', e => {
         e.preventDefault();
@@ -88,5 +90,6 @@ export function initPreferences(): void {
         savePreferences(null);
         renderFields(container, defaultPreferences());
         setButtonLabel(false);
+        renderAll();
     });
 }

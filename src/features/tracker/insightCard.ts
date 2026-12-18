@@ -3,6 +3,8 @@ import { FOOD_DATABASE } from '../../data/foodDatabase.ts';
 import type { FoodProfile } from '../../types/food.ts';
 import type { DietItem } from '../../types/state.ts';
 import type { AggregatedNutrients } from '../../services/nutrition.ts';
+import { loadPreferences } from '../../services/preferences.ts';
+import { foodConflictNotes } from '../../services/preferenceNotes.ts';
 import { dayNotesHtml } from '../nutrition/dayNotes.ts';
 import { getCurrentDayData, state } from '../../state/store.ts';
 import { renderAll } from '../../app/render.ts';
@@ -52,7 +54,12 @@ export function showFoodProfile(pane: HTMLElement): boolean {
         .filter((part): part is FoodProfile => part !== undefined)
         .map(part => profileHtml(part, false))
         .join('');
-    pane.innerHTML = profileHtml(food, true) + (parts ? `<h4>Ingredient profiles</h4>${parts}` : '');
+    const { preferences, saved } = loadPreferences();
+    const conflicts = saved && locked ? foodConflictNotes(preferences, [locked]) : [];
+    const conflictHtml = conflicts
+        .map(n => `<div class="day-note is-warning"><strong>${n.title}</strong><p>${n.text}</p></div>`)
+        .join('');
+    pane.innerHTML = conflictHtml + profileHtml(food, true) + (parts ? `<h4>Ingredient profiles</h4>${parts}` : '');
     pane.classList.add('has-selection');
     pane.querySelector('.close-insight-btn')?.addEventListener('click', () => {
         state.selectedFoodId = null;
@@ -65,7 +72,8 @@ export function showFoodProfile(pane: HTMLElement): boolean {
 export function fillOverviewPane(pane: HTMLElement, totals: AggregatedNutrients): void {
     if (showFoodProfile(pane)) return;
 
-    const hasItems = loggedItems().length > 0;
+    const items = loggedItems();
+    const hasItems = items.length > 0;
     pane.classList.remove('has-selection');
-    pane.innerHTML = hasItems ? dayNotesHtml(totals) : '<p class="pane-hint">Log a food to see warnings and gaps.</p>';
+    pane.innerHTML = hasItems ? dayNotesHtml(totals, items) : '<p class="pane-hint">Log a food to see warnings and gaps.</p>';
 }

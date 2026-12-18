@@ -6,6 +6,9 @@ import { HARD_TO_GET } from '../../config/nutrientGuides.ts';
 import { NUTRIENT_UNITS } from '../../config/nutrients.ts';
 import { RDA_TARGETS, REFERENCE_TARGETS, UL_TARGETS } from '../../config/targets.ts';
 import { countedAmount, type AggregatedNutrients } from '../../services/nutrition.ts';
+import type { DietItem } from '../../types/state.ts';
+import { loadPreferences } from '../../services/preferences.ts';
+import { preferenceNotes } from '../../services/preferenceNotes.ts';
 import { formatIntake } from './amount.ts';
 
 /** Share of the target under which a nutrient counts as missing. */
@@ -76,7 +79,19 @@ function section(title: string, kind: string, notes: Note[]): string {
     return `<h4>${title}</h4><ul class="day-notes">${items.join('')}</ul>`;
 }
 
-/** All text comes from the app's own config, so none of it needs escaping. */
-export function dayNotesHtml(totals: AggregatedNutrients): string {
-    return section('Warnings', 'is-warning', findExcesses(totals)) + section('Gaps', 'is-gap', findGaps(totals));
+/** Config text needs no escaping, and preference notes escape the food names they quote. */
+export function dayNotesHtml(totals: AggregatedNutrients, items: DietItem[]): string {
+    const { preferences, saved } = loadPreferences();
+    const mine = saved ? preferenceNotes(preferences, items, totals) : [];
+    const pick = (kind: string): Note[] => mine.filter(n => n.kind === kind);
+    const hint = saved ? '' : '<p class="pane-hint">Set your preferences to get warnings and tips for your situation.</p>';
+
+    return (
+        section('Conflicts with your preferences', 'is-warning', pick('conflict')) +
+        section('Warnings for you', 'is-warning', pick('warning')) +
+        section('Warnings', 'is-warning', findExcesses(totals)) +
+        section('Tips for you', 'is-gap', pick('tip')) +
+        section('Gaps', 'is-gap', findGaps(totals)) +
+        hint
+    );
 }
