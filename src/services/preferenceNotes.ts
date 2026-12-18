@@ -223,3 +223,17 @@ export function preferenceNotes(prefs: Preferences, items: DietItem[], totals: A
 export function foodConflictNotes(prefs: Preferences, items: DietItem[]): PreferenceNote[] {
     return foodConflicts(prefs, loggedFoods(items));
 }
+
+/** Daily maximums the preferences impose, for the meal planner. */
+export function preferenceLimits(prefs: Preferences): { category: CategoryKey; nutrient: string; max: number }[] {
+    return RULES.filter(r => r.over !== undefined && r.when(prefs)).map(r => ({
+        category: r.category,
+        nutrient: r.nutrient,
+        max: r.over ?? 0
+    }));
+}
+
+/** Nutrients the preferences say matter extra, for the meal planner. */
+export function preferenceFocus(prefs: Preferences): Set<string> {
+    return new Set(RULES.filter(r => r.under !== undefined && r.when(prefs)).map(r => r.nutrient));
+}

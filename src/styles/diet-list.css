@@ -31,6 +31,38 @@
         background: var(--primary-dark);
     }
 
+    .preset-card {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 10px 14px;
+    }
+
+    .preset-label {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--text-secondary);
+    }
+
+    .preset-btn {
+        height: 30px;
+        padding: 0 14px;
+        border: 1px solid var(--primary-border);
+        border-radius: 999px;
+        background: var(--primary-light);
+        color: var(--primary-dark);
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.15s ease;
+    }
+
+    .preset-btn:hover {
+        background: var(--primary-hover);
+        color: #ffffff;
+    }
+
     /* Meal & Diet Items */
     .diet-list-wrapper {
         min-height: 50px;
