@@ -46,7 +46,13 @@ export function showFoodProfile(pane: HTMLElement): boolean {
     const food = locked ? FOOD_DATABASE[locked.foodKey] : undefined;
     if (!food?.insights) return false;
 
-    pane.innerHTML = profileHtml(food, true);
+    // A composite product also shows the full profile of every ingredient it was built from
+    const parts = [...new Set((food.components ?? []).map(c => c.foodKey))]
+        .map(key => (key ? FOOD_DATABASE[key] : undefined))
+        .filter((part): part is FoodProfile => part !== undefined)
+        .map(part => profileHtml(part, false))
+        .join('');
+    pane.innerHTML = profileHtml(food, true) + (parts ? `<h4>Ingredient profiles</h4>${parts}` : '');
     pane.classList.add('has-selection');
     pane.querySelector('.close-insight-btn')?.addEventListener('click', () => {
         state.selectedFoodId = null;

@@ -17,7 +17,7 @@ export const emptyWeek = (): WeekData => ({
 });
 
 export const state: AppState = {
-    currentDay: 'Mon',
+    currentDay: DAYS[(new Date().getDay() + 6) % 7] ?? 'Mon',
     weekData: readActiveWeek() ?? emptyWeek(),
     selectedMealId: null,
     selectedFoodId: null,
