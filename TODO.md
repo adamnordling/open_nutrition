@@ -20,3 +20,8 @@ mina items är fel? var fan är ergoitonhine?
 fixa allt outside; head; sitemap; etc, descirption, i slutet.
 
 preferences top right corner, show which one is pressed
+
+RDA vs Thrive (kan de ta bort dumma grejer?)
+
+Vafan händer med maten? rapeseed oil snack? Maybe also make a Lazy way instead of only budget to best fit
+Profile/preferences improvmenet
