@@ -7,7 +7,8 @@ export const rosemary: SparseFoodProfile = {
     insights: {
         family: 'Salvia rosmarinus (Lamiaceae, Herb)',
         tags: ['Carnosic Acid', 'Ursolic Acid', 'Vitamin A', 'Calcium'],
-        superpower: 'A rich source of carnosic acid, rosmarinic acid and ursolic acid, with vitamin A, calcium and iron.',
+        superpower:
+            'A rich source of carnosic acid, rosmarinic acid and ursolic acid, with vitamin A, calcium and iron.',
         nuance: 'Used in small amounts; the essential oil is not for internal use.',
         prepTip: 'Add early to roasts; its antioxidants also slow fat oxidation in meat.'
     },

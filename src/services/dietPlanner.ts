@@ -4,7 +4,13 @@
 import type { CategoryKey } from '../types/nutrient.ts';
 import type { Preferences } from '../types/preferences.ts';
 import type { SparseFoodProfile } from '../types/food.ts';
-import { CATEGORY_ORDER, ESSENTIAL_NUTRIENTS, LIMIT_CATEGORIES, LIMIT_NUTRIENTS, SUMMED_NUTRIENTS } from '../config/categories.ts';
+import {
+    CATEGORY_ORDER,
+    ESSENTIAL_NUTRIENTS,
+    LIMIT_CATEGORIES,
+    LIMIT_NUTRIENTS,
+    SUMMED_NUTRIENTS
+} from '../config/categories.ts';
 import { NUTRIENT_UNITS } from '../config/nutrients.ts';
 import { FOLDER_OVERHEAD, FOLDER_PRICE, FOOD_PRICE } from '../config/prices.ts';
 import { FOLDER_CAP, FOLDER_SLOT, FOOD_CAP, FOOD_SLOT, type MealSlot } from '../config/planner.ts';
@@ -164,7 +170,14 @@ function limitWeight(category: CategoryKey, official: boolean): number {
 function buildTracked(prefs: Preferences): Tracked[] {
     const focus = preferenceFocus(prefs);
     const tracked: Tracked[] = [
-        { category: 'general', name: 'Calories', kind: 'kcal', target: RDA_TARGETS.general['Calories'] ?? 2000, scale: 1, weight: 1 },
+        {
+            category: 'general',
+            name: 'Calories',
+            kind: 'kcal',
+            target: RDA_TARGETS.general['Calories'] ?? 2000,
+            scale: 1,
+            weight: 1
+        },
         { category: 'general', name: 'Mass', kind: 'mass', target: MAX_DAY_GRAMS, scale: MAX_DAY_GRAMS, weight: 5 },
         { category: 'general', name: 'Pills', kind: 'pills', target: COMFORTABLE_PILLS, scale: 1, weight: PILL_BURDEN }
     ];
@@ -177,7 +190,14 @@ function buildTracked(prefs: Preferences): Tracked[] {
 
             if (LIMIT_NUTRIENTS.has(name) || LIMIT_CATEGORIES.has(category)) {
                 if (target !== undefined && target > 0) {
-                    tracked.push({ category, name, kind: 'limit', target, scale: target, weight: limitWeight(category, official !== undefined) });
+                    tracked.push({
+                        category,
+                        name,
+                        kind: 'limit',
+                        target,
+                        scale: target,
+                        weight: limitWeight(category, official !== undefined)
+                    });
                 }
                 continue;
             }
@@ -186,7 +206,8 @@ function buildTracked(prefs: Preferences): Tracked[] {
                 tracked.push({ category, name, kind: 'goal', target, scale: target, weight });
             }
             const ul = UL_TARGETS[category][name];
-            if (ul !== undefined && ul > 0) tracked.push({ category, name, kind: 'ul', target: ul, scale: ul, weight: 8 });
+            if (ul !== undefined && ul > 0)
+                tracked.push({ category, name, kind: 'ul', target: ul, scale: ul, weight: 8 });
         }
     }
 
@@ -343,7 +364,10 @@ export function planDay(prefs: Preferences, monthlyBudget: number | null): PlanR
         const c = candidates[i];
         if (!c) return 0;
         const now = grams[i] ?? 0;
-        const priceChange = delta * c.price + (now === 0 && delta > 0 ? c.overhead : 0) - (now > 0 && now + delta <= 0 ? c.overhead : 0);
+        const priceChange =
+            delta * c.price +
+            (now === 0 && delta > 0 ? c.overhead : 0) -
+            (now > 0 && now + delta <= 0 ? c.overhead : 0);
         let loss =
             SPREAD * (((now + delta) / c.cap) ** 2 - (now / c.cap) ** 2) +
             c.cost * delta +
@@ -405,7 +429,10 @@ export function planDay(prefs: Preferences, monthlyBudget: number | null): PlanR
         .filter(g => g.percent < 0.95)
         .sort((a, b) => b.t.weight - a.t.weight || a.percent - b.percent)
         .slice(0, 6);
-    const suggested = suggestSupplements(prefs, short.map(g => g.t));
+    const suggested = suggestSupplements(
+        prefs,
+        short.map(g => g.t)
+    );
 
     return {
         items,

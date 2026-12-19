@@ -7,7 +7,8 @@ export const sesameOil: SparseFoodProfile = {
     insights: {
         family: 'Sesamum indicum (seed oil)',
         tags: ['Lignans', 'Gamma-Tocopherol', 'Phytosterols'],
-        superpower: 'Rich in sesame lignans (sesamin) and phytosterols, with stable antioxidants that keep the oil from going rancid.',
+        superpower:
+            'Rich in sesame lignans (sesamin) and phytosterols, with stable antioxidants that keep the oil from going rancid.',
         nuance: 'High in omega-6; allergen. Toasted oil is for flavoring, not high-heat cooking.',
         prepTip: 'Add toasted sesame oil at the end of cooking for flavor.'
     },

@@ -7,7 +7,8 @@ export const mayonnaise: SparseFoodProfile = {
     insights: {
         family: 'Egg-and-oil emulsion',
         tags: ['High Fat', 'Vitamin K', 'Omega-6'],
-        superpower: 'Mostly vegetable oil (about 75% fat), so it supplies vitamin K1 and vitamin E from the oil, with some choline from egg yolk.',
+        superpower:
+            'Mostly vegetable oil (about 75% fat), so it supplies vitamin K1 and vitamin E from the oil, with some choline from egg yolk.',
         nuance: 'Very calorie-dense (680 kcal per 100 g) and high in omega-6 linoleic acid.',
         prepTip: 'A tablespoon is about 100 kcal; use as a flavoring.'
     },

@@ -7,7 +7,8 @@ export const riceBranOil: SparseFoodProfile = {
     insights: {
         family: 'Oryza sativa (bran oil)',
         tags: ['Phytosterols', 'Tocotrienols', 'Heat Stable'],
-        superpower: 'Highest plant-sterol content of common oils (about 1050 mg per 100 g) and rich in tocotrienols and gamma-oryzanol.',
+        superpower:
+            'Highest plant-sterol content of common oils (about 1050 mg per 100 g) and rich in tocotrienols and gamma-oryzanol.',
         nuance: 'Balanced fat profile but moderate omega-6.',
         prepTip: 'A stable, neutral oil suited to frying.'
     },

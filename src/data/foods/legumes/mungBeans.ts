@@ -7,7 +7,8 @@ export const mungBeans: SparseFoodProfile = {
     insights: {
         family: 'Vigna radiata (Fabaceae, Legume)',
         tags: ['Folate', 'Fiber', 'Plant Protein', 'Easy Digestion'],
-        superpower: 'A small, quick-cooking bean generally easier to digest than larger beans, with good folate and fiber.',
+        superpower:
+            'A small, quick-cooking bean generally easier to digest than larger beans, with good folate and fiber.',
         nuance: 'Contains GOS and phytate; sprouted mung beans are a different (raw) food.',
         prepTip: 'Cook without soaking; use in dal, soups and curries.'
     },

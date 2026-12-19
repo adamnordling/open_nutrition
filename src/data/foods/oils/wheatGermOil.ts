@@ -7,7 +7,8 @@ export const wheatGermOil: SparseFoodProfile = {
     insights: {
         family: 'Triticum aestivum (germ oil)',
         tags: ['Vitamin E', 'Omega-6 (LA)', 'Cold Use Only'],
-        superpower: 'The most vitamin E-rich oil (about 149 mg alpha-tocopherol per 100 g), with beta-tocopherol and omega-3 ALA.',
+        superpower:
+            'The most vitamin E-rich oil (about 149 mg alpha-tocopherol per 100 g), with beta-tocopherol and omega-3 ALA.',
         nuance: 'Oxidizes quickly; contains gluten traces.',
         prepTip: 'Use cold by the teaspoon; refrigerate after opening.'
     },

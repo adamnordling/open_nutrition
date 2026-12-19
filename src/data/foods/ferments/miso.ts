@@ -7,7 +7,8 @@ export const miso: SparseFoodProfile = {
     insights: {
         family: 'Aspergillus-fermented soybeans (Glycine max)',
         tags: ['Fermented', 'Isoflavones', 'Vitamin K', 'High Sodium'],
-        superpower: 'Fermented soybean paste with protein, fiber, isoflavones and vitamin K1; very concentrated flavor, so a little goes a long way.',
+        superpower:
+            'Fermented soybean paste with protein, fiber, isoflavones and vitamin K1; very concentrated flavor, so a little goes a long way.',
         nuance: 'Very high in sodium (about 3700 mg per 100 g), though normal servings are only 10–20 g.',
         prepTip: 'Add at the end of cooking, off the boil, to keep the live cultures.'
     },

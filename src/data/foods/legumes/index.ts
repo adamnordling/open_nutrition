@@ -17,5 +17,19 @@ import { whiteBeans } from './whiteBeans.ts';
 
 // Order matters for matching imported product names: the longer name must come before the one it contains
 export const LEGUME_FOODS: SparseFoodProfile[] = [
-    soybeans, edamame, natto, tempeh, blackBeans, whiteBeans, kidneyBeans, pintoBeans, chickpeas, splitPeas, favaBeans, blackEyedPeas, mungBeans, lupinBeans, soyMilk
+    soybeans,
+    edamame,
+    natto,
+    tempeh,
+    blackBeans,
+    whiteBeans,
+    kidneyBeans,
+    pintoBeans,
+    chickpeas,
+    splitPeas,
+    favaBeans,
+    blackEyedPeas,
+    mungBeans,
+    lupinBeans,
+    soyMilk
 ];

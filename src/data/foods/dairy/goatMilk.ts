@@ -7,7 +7,8 @@ export const goatMilk: SparseFoodProfile = {
     insights: {
         family: 'Goat milk (Capra hircus)',
         tags: ['Calcium', 'Medium-Chain Fats', 'Low B12'],
-        superpower: 'Richer than cow milk in calcium, potassium and medium-chain fats; smaller fat globules and a softer curd.',
+        superpower:
+            'Richer than cow milk in calcium, potassium and medium-chain fats; smaller fat globules and a softer curd.',
         nuance: 'Still contains lactose and similar caseins; very low in folate and B12 unless supplemented.',
         prepTip: 'Often easier to digest than cow milk for some, but not safe for cow-milk protein allergy.'
     },

@@ -7,7 +7,8 @@ export const parmesan: SparseFoodProfile = {
     insights: {
         family: 'Aged hard cow-milk cheese',
         tags: ['Calcium', 'Protein', 'Aged', 'Low Lactose'],
-        superpower: 'The most calcium-dense common food (about 1180 mg) and one of the most protein-dense, at roughly 36 g per 100 g.',
+        superpower:
+            'The most calcium-dense common food (about 1180 mg) and one of the most protein-dense, at roughly 36 g per 100 g.',
         nuance: 'Very high in sodium; aged cheeses contain tyramine and histamine, which can trigger migraines or interact with MAO inhibitors.',
         prepTip: 'Grate over meals; the rind can simmer in soups to release flavor and minerals.'
     },

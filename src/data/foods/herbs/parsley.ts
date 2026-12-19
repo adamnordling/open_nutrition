@@ -7,7 +7,8 @@ export const parsley: SparseFoodProfile = {
     insights: {
         family: 'Petroselinum crispum (Apiaceae, Herb)',
         tags: ['Vitamin K', 'Apigenin', 'Vitamin C', 'Lutein'],
-        superpower: 'Extraordinary vitamin K1 (about 1640 mcg), vitamin C, folate and lutein, plus apigenin (about 215 mg).',
+        superpower:
+            'Extraordinary vitamin K1 (about 1640 mcg), vitamin C, folate and lutein, plus apigenin (about 215 mg).',
         nuance: 'Very high in oxalate and vitamin K (interacts with warfarin); eaten in small amounts normally.',
         prepTip: 'Use stems and leaves raw or stirred in at the end to preserve vitamin C.'
     },

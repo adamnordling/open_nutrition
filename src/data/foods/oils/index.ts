@@ -21,5 +21,23 @@ import { wheatGermOil } from './wheatGermOil.ts';
 
 // Order matters for matching imported product names: the longer name must come before the one it contains
 export const OIL_FOODS: SparseFoodProfile[] = [
-    highOleicSunflowerOil, palmKernelOil, wheatGermOil, cocoaButter, codLiverOil, sunflowerOil, safflowerOil, cornOil, soybeanOil, palmOil, avocadoOil, sesameOil, peanutOil, flaxseedOil, grapeseedOil, riceBranOil, lard, beefTallow, ghee
+    highOleicSunflowerOil,
+    palmKernelOil,
+    wheatGermOil,
+    cocoaButter,
+    codLiverOil,
+    sunflowerOil,
+    safflowerOil,
+    cornOil,
+    soybeanOil,
+    palmOil,
+    avocadoOil,
+    sesameOil,
+    peanutOil,
+    flaxseedOil,
+    grapeseedOil,
+    riceBranOil,
+    lard,
+    beefTallow,
+    ghee
 ];

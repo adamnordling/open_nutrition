@@ -16,5 +16,18 @@ import { yellowfinTuna } from './yellowfinTuna.ts';
 
 // Order matters for matching imported product names: the longer name must come before the one it contains
 export const SEAFOOD_FOODS: SparseFoodProfile[] = [
-    sockeyeSalmon, salmonRoe, yellowfinTuna, sardines, anchovies, mussels, oysters, clams, scallops, crab, squid, trout, swordfish, pike
+    sockeyeSalmon,
+    salmonRoe,
+    yellowfinTuna,
+    sardines,
+    anchovies,
+    mussels,
+    oysters,
+    clams,
+    scallops,
+    crab,
+    squid,
+    trout,
+    swordfish,
+    pike
 ];

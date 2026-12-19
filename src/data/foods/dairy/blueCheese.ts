@@ -7,7 +7,8 @@ export const blueCheese: SparseFoodProfile = {
     insights: {
         family: 'Mold-ripened cow-milk cheese',
         tags: ['Calcium', 'Pantothenic Acid', 'High Sodium'],
-        superpower: 'Penicillium roqueforti ripening yields strong flavor plus good calcium, pantothenic acid and potassium.',
+        superpower:
+            'Penicillium roqueforti ripening yields strong flavor plus good calcium, pantothenic acid and potassium.',
         nuance: 'Very high in sodium and among the higher-tyramine cheeses; avoid with MAO inhibitors.',
         prepTip: 'A small crumble goes a long way in salads and sauces.'
     },

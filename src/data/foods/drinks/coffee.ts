@@ -7,7 +7,8 @@ export const coffee: SparseFoodProfile = {
     insights: {
         family: 'Coffea arabica / canephora (roasted seed, brewed)',
         tags: ['Caffeine', 'Chlorogenic Acid', 'Polyphenols', 'Potassium'],
-        superpower: 'The largest source of polyphenols (chlorogenic acids) in many diets, with about 40 mg caffeine per 100 g plus riboflavin and potassium.',
+        superpower:
+            'The largest source of polyphenols (chlorogenic acids) in many diets, with about 40 mg caffeine per 100 g plus riboflavin and potassium.',
         nuance: 'Caffeine can disturb sleep for up to 8 hours and raise blood pressure transiently; unfiltered coffee (French press, boiled) raises LDL through diterpenes.',
         prepTip: 'Filtered coffee avoids the cholesterol-raising diterpenes; stop caffeine at least 8 hours before bed.'
     },

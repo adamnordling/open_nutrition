@@ -16,5 +16,18 @@ import { oatDrink } from './oatDrink.ts';
 
 // Order matters for matching imported product names: the longer name must come before the one it contains
 export const DRINK_FOODS: SparseFoodProfile[] = [
-    greenTea, coffee, blackTea, tapWater, mineralWater, beer, redWine, whiteWine, vodka, energyDrink, colaDrink, orangeJuice, kombucha, oatDrink
+    greenTea,
+    coffee,
+    blackTea,
+    tapWater,
+    mineralWater,
+    beer,
+    redWine,
+    whiteWine,
+    vodka,
+    energyDrink,
+    colaDrink,
+    orangeJuice,
+    kombucha,
+    oatDrink
 ];

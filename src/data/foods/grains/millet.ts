@@ -7,7 +7,8 @@ export const millet: SparseFoodProfile = {
     insights: {
         family: 'Panicum miliaceum (Poaceae, Cereal)',
         tags: ['Gluten-Free', 'Magnesium', 'Alkaline', 'Goitrogens'],
-        superpower: 'A gluten-free grain with magnesium, phosphorus and B vitamins, cooking to a fluffy, mild-tasting side.',
+        superpower:
+            'A gluten-free grain with magnesium, phosphorus and B vitamins, cooking to a fluffy, mild-tasting side.',
         nuance: 'Contains goitrogenic flavonoids that may matter with iodine deficiency or thyroid disease; phytate lowers mineral uptake.',
         prepTip: 'Toast dry before simmering for a nuttier flavor; soaking lowers phytate.'
     },

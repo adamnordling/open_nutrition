@@ -95,7 +95,6 @@ export const PRICE_VERIFIED: ReadonlySet<string> = new Set(
         .filter(Boolean)
 );
 
-
 /**
  * Kr a day for using a food at all: packaging that cannot be bought by the gram, and what spoils or is
  * trimmed away. This is what makes a long ingredient list cost more than the grams alone.

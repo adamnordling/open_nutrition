@@ -7,7 +7,8 @@ export const cocoaPowder: SparseFoodProfile = {
     insights: {
         family: 'Theobroma cacao (Malvaceae, Seed)',
         tags: ['Flavanols', 'Magnesium', 'Iron', 'Theobromine'],
-        superpower: 'One of the richest foods in polyphenols (flavanols), plus magnesium (about 500 mg), iron, copper and fiber.',
+        superpower:
+            'One of the richest foods in polyphenols (flavanols), plus magnesium (about 500 mg), iron, copper and fiber.',
         nuance: 'Contains theobromine (about 2000 mg) and some caffeine, plus cadmium and lead from soil; high in oxalate.',
         prepTip: 'Use raw or Dutch-process unsweetened powder; Dutch processing reduces flavanols.'
     },

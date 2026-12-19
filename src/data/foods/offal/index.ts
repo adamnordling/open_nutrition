@@ -12,5 +12,14 @@ import { thymus } from './thymus.ts';
 
 // Order matters for matching imported product names: the longer name must come before the one it contains
 export const OFFAL_FOODS: SparseFoodProfile[] = [
-    gooseLiverPate, chickenLiver, chickenHeart, porkLiver, lambLiver, beefHeart, beefKidney, beefTongue, beefBrain, thymus
+    gooseLiverPate,
+    chickenLiver,
+    chickenHeart,
+    porkLiver,
+    lambLiver,
+    beefHeart,
+    beefKidney,
+    beefTongue,
+    beefBrain,
+    thymus
 ];

@@ -7,7 +7,8 @@ export const munster: SparseFoodProfile = {
     insights: {
         family: 'Washed-rind cow-milk cheese',
         tags: ['Vitamin K2', 'Calcium', 'Aged'],
-        superpower: 'A washed-rind cheese with the highest bacterial vitamin K2 among common cheeses (MK-9, about 50 mcg per 100 g).',
+        superpower:
+            'A washed-rind cheese with the highest bacterial vitamin K2 among common cheeses (MK-9, about 50 mcg per 100 g).',
         nuance: 'Strong, aged and high in sodium; contains tyramine and histamine.',
         prepTip: 'Serve at room temperature; the rind is edible but intense.'
     },

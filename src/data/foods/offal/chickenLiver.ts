@@ -7,7 +7,8 @@ export const chickenLiver: SparseFoodProfile = {
     insights: {
         family: 'Gallus gallus (organ meat)',
         tags: ['Vitamin A', 'B12', 'Folate', 'Iron'],
-        superpower: 'Very rich in retinol, B12, folate, riboflavin and heme iron, and cheaper and milder than beef liver.',
+        superpower:
+            'Very rich in retinol, B12, folate, riboflavin and heme iron, and cheaper and milder than beef liver.',
         nuance: 'So rich in retinol that a portion or two a week is enough; avoid regular large portions in pregnancy; high in purines.',
         prepTip: 'Fry quickly until just pink in the middle; or blend into pâté with butter.'
     },

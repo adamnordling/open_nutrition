@@ -84,7 +84,9 @@ export function dayNotesHtml(totals: AggregatedNutrients, items: DietItem[]): st
     const { preferences, saved } = loadPreferences();
     const mine = saved ? preferenceNotes(preferences, items, totals) : [];
     const pick = (kind: string): Note[] => mine.filter(n => n.kind === kind);
-    const hint = saved ? '' : '<p class="pane-hint">Set your preferences to get warnings and tips for your situation.</p>';
+    const hint = saved
+        ? ''
+        : '<p class="pane-hint">Set your preferences to get warnings and tips for your situation.</p>';
 
     return (
         section('Conflicts with your preferences', 'is-warning', pick('conflict')) +

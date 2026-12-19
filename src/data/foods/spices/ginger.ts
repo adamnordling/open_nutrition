@@ -7,7 +7,8 @@ export const ginger: SparseFoodProfile = {
     insights: {
         family: 'Zingiber officinale (Zingiberaceae, Spice)',
         tags: ['Manganese', 'Selenium', 'Gingerols', 'Magnesium'],
-        superpower: 'Concentrated manganese (about 33 mg), selenium (about 56 mcg), magnesium and iron, with gingerols.',
+        superpower:
+            'Concentrated manganese (about 33 mg), selenium (about 56 mcg), magnesium and iron, with gingerols.',
         nuance: 'Serving size is typically 1–2 g; high doses can thin blood slightly.',
         prepTip: 'Use in baking and curries; fresh ginger gives a brighter flavor.'
     },

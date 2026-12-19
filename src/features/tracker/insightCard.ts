@@ -83,7 +83,9 @@ function plateHtml(items: DietItem[], smallest: number, largest: number): string
     const figures = [...items]
         .sort((a, b) => b.amount - a.amount)
         .map(item => {
-            const size = Math.round(Math.min(largest, Math.max(smallest, smallest - 12 + Math.sqrt(item.amount) * 4.5)));
+            const size = Math.round(
+                Math.min(largest, Math.max(smallest, smallest - 12 + Math.sqrt(item.amount) * 4.5))
+            );
             return `<figure class="meal-figure">${foodSvg(item.foodKey, size)}<figcaption>${escapeHtml(item.displayName)}<span>${Math.round(item.amount)} g</span></figcaption></figure>`;
         })
         .join('');
@@ -127,7 +129,9 @@ export function fillOverviewPane(pane: HTMLElement, totals: AggregatedNutrients)
     const selected = selectedFoodHtml() || selectedMealHtml();
     const overview = selected === '' ? dayHtml() : '';
     const notes =
-        items.length > 0 ? dayNotesHtml(totals, items) : '<p class="pane-hint">Log a food to see warnings and gaps.</p>';
+        items.length > 0
+            ? dayNotesHtml(totals, items)
+            : '<p class="pane-hint">Log a food to see warnings and gaps.</p>';
 
     pane.classList.toggle('has-selection', selected !== '' && state.selectedFoodId !== null);
     pane.innerHTML = selected + overview + notes;

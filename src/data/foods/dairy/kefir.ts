@@ -7,7 +7,8 @@ export const kefir: SparseFoodProfile = {
     insights: {
         family: 'Fermented cow milk',
         tags: ['Probiotic', 'Calcium', 'B12'],
-        superpower: 'Fermented with a diverse mix of bacteria and yeasts, delivering far more probiotic strains than most yoghurts.',
+        superpower:
+            'Fermented with a diverse mix of bacteria and yeasts, delivering far more probiotic strains than most yoghurts.',
         nuance: 'Contains some lactose and small amounts of alcohol and carbon dioxide from the yeast.',
         prepTip: 'Shake before pouring; add fruit for a lower-sugar drinkable yoghurt.'
     },

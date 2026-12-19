@@ -7,7 +7,8 @@ export const parsleyDried: SparseFoodProfile = {
     insights: {
         family: 'Petroselinum crispum (dried herb)',
         tags: ['Apigenin', 'Vitamin K', 'Iron', 'Concentrated'],
-        superpower: 'Dehydration concentrates apigenin to about 4500 mg per 100 g, plus vitamin K1, iron, calcium and potassium.',
+        superpower:
+            'Dehydration concentrates apigenin to about 4500 mg per 100 g, plus vitamin K1, iron, calcium and potassium.',
         nuance: 'Typical serving is under 1 g, so absolute intake is small; high in oxalate.',
         prepTip: 'Add to cooked dishes; keep sealed away from light.'
     },

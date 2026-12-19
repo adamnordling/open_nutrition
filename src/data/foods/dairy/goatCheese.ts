@@ -7,7 +7,8 @@ export const goatCheese: SparseFoodProfile = {
     insights: {
         family: 'Goat-milk cheese',
         tags: ['Medium-Chain Fats', 'Calcium', 'Copper'],
-        superpower: 'Rich in medium-chain fatty acids (caproic, caprylic, capric) that are absorbed quickly, plus copper and riboflavin.',
+        superpower:
+            'Rich in medium-chain fatty acids (caproic, caprylic, capric) that are absorbed quickly, plus copper and riboflavin.',
         nuance: 'Lower in calcium and B12 than cow-milk cheeses; still contains lactose in fresh styles.',
         prepTip: 'Crumble over salads or bake; it is tangier when younger.'
     },

@@ -7,7 +7,8 @@ export const skyr: SparseFoodProfile = {
     insights: {
         family: 'Strained fermented skim milk',
         tags: ['High Protein', 'Low Fat', 'Probiotic'],
-        superpower: 'Very high in slowly digested protein (about 11 g per 100 g) with almost no fat and lots of calcium.',
+        superpower:
+            'Very high in slowly digested protein (about 11 g per 100 g) with almost no fat and lots of calcium.',
         nuance: 'Flavored skyr often has substantial added sugar.',
         prepTip: 'Mix with berries and nuts for a high-protein breakfast.'
     },

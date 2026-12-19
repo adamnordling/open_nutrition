@@ -7,7 +7,8 @@ export const splitPeas: SparseFoodProfile = {
     insights: {
         family: 'Pisum sativum (Fabaceae, Dried pea)',
         tags: ['Fiber', 'Plant Protein', 'Molybdenum', 'Thiamine'],
-        superpower: 'A budget legume with about 8 g fiber and plant protein per cooked 100 g, and a creamy texture when cooked down.',
+        superpower:
+            'A budget legume with about 8 g fiber and plant protein per cooked 100 g, and a creamy texture when cooked down.',
         nuance: 'GOS and phytate; large portions can cause gas.',
         prepTip: 'No soaking needed; simmer 45 minutes for soups and dals.'
     },

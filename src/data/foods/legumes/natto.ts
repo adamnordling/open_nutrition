@@ -7,7 +7,8 @@ export const natto: SparseFoodProfile = {
     insights: {
         family: 'Bacillus subtilis-fermented soybeans',
         tags: ['Vitamin K2 (MK-7)', 'Fermented', 'Isoflavones', 'Iron'],
-        superpower: 'By far the richest food source of vitamin K2 as MK-7 (about 1000 mcg per 100 g), plus fiber, iron and protein.',
+        superpower:
+            'By far the richest food source of vitamin K2 as MK-7 (about 1000 mcg per 100 g), plus fiber, iron and protein.',
         nuance: 'Strong flavor and sticky texture; contains vitamin K that interferes with warfarin; soy allergen.',
         prepTip: 'Stir vigorously before eating and serve cold or at room temperature; heating does not remove MK-7.'
     },

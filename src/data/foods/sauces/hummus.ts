@@ -7,7 +7,8 @@ export const hummus: SparseFoodProfile = {
     insights: {
         family: 'Chickpea and tahini dip',
         tags: ['Plant Protein', 'Fiber', 'Folate', 'Calcium'],
-        superpower: 'Chickpeas and tahini together supply fiber, folate, iron, zinc and plant protein with healthy fats.',
+        superpower:
+            'Chickpeas and tahini together supply fiber, folate, iron, zinc and plant protein with healthy fats.',
         nuance: 'Calorie-dense and moderately high in sodium in store-bought versions.',
         prepTip: 'Use as a spread or dip with raw vegetables.'
     },

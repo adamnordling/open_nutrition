@@ -7,7 +7,7 @@ export const glutathioneSupplement: SparseFoodProfile = {
     insights: {
         family: 'Supplement (Antioxidant)',
         tags: ['Glutathione', 'Detox'],
-        superpower: 'The body\'s master antioxidant; liposomal forms absorb best.',
+        superpower: "The body's master antioxidant; liposomal forms absorb best.",
         nuance: 'Mostly broken down in digestion; N-acetylcysteine raises it more reliably.',
         prepTip: 'One dose is 250 mg, logged as 1 g.'
     },

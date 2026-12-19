@@ -7,7 +7,8 @@ export const mustard: SparseFoodProfile = {
     insights: {
         family: 'Condiment from mustard seed and vinegar',
         tags: ['Low Calorie', 'Glucosinolates', 'Selenium'],
-        superpower: 'A low-calorie flavoring made from mustard seed, with selenium and glucosinolate-derived compounds.',
+        superpower:
+            'A low-calorie flavoring made from mustard seed, with selenium and glucosinolate-derived compounds.',
         nuance: 'High in sodium (about 1100 mg per 100 g); some versions have added sugar.',
         prepTip: 'Adding mustard to cooked broccoli restores sulforaphane formation.'
     },

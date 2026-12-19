@@ -26,5 +26,28 @@ import { yoghurt } from './yoghurt.ts';
 
 // Order matters for matching imported product names: the longer name must come before the one it contains
 export const DAIRY_FOODS: SparseFoodProfile[] = [
-    creamCheese, goatCheese, blueCheese, goatMilk, skimMilk, greekYoghurt, skyr, quark, kefir, yoghurt, heavyCream, wholeMilk, parmesan, cheddar, gouda, edam, jarlsberg, emmental, munster, feta, mozzarella, brie, ricotta, halloumi
+    creamCheese,
+    goatCheese,
+    blueCheese,
+    goatMilk,
+    skimMilk,
+    greekYoghurt,
+    skyr,
+    quark,
+    kefir,
+    yoghurt,
+    heavyCream,
+    wholeMilk,
+    parmesan,
+    cheddar,
+    gouda,
+    edam,
+    jarlsberg,
+    emmental,
+    munster,
+    feta,
+    mozzarella,
+    brie,
+    ricotta,
+    halloumi
 ];

@@ -7,7 +7,8 @@ export const sauerkraut: SparseFoodProfile = {
     insights: {
         family: 'Lacto-fermented Brassica oleracea (cabbage)',
         tags: ['Fermented', 'Vitamin K', 'Vitamin C', 'Lactic Acid'],
-        superpower: 'Lacto-fermented cabbage that retains vitamin C and K1 and adds lactic acid and bacterial vitamin K2 (MK-7).',
+        superpower:
+            'Lacto-fermented cabbage that retains vitamin C and K1 and adds lactic acid and bacterial vitamin K2 (MK-7).',
         nuance: 'High in sodium (about 660 mg); canned or pasteurized versions have no live bacteria; contains histamine.',
         prepTip: 'Buy refrigerated, unpasteurized sauerkraut for live cultures; add it after cooking.'
     },

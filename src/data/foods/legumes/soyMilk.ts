@@ -7,7 +7,8 @@ export const soyMilk: SparseFoodProfile = {
     insights: {
         family: 'Soybean beverage',
         tags: ['Isoflavones', 'Complete Protein', 'Low Saturated Fat'],
-        superpower: 'The plant milk closest to cow milk in protein (about 3 g per 100 g), with isoflavones and low saturated fat.',
+        superpower:
+            'The plant milk closest to cow milk in protein (about 3 g per 100 g), with isoflavones and low saturated fat.',
         nuance: 'Unfortified soy milk has little calcium, B12 or iodine; most store versions are fortified with calcium and B12.',
         prepTip: 'Choose unsweetened fortified versions and shake before use.'
     },

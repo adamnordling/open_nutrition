@@ -155,7 +155,9 @@ function applyLabel(food: FoodProfile, n: ParsedNutrition): void {
     if (fiber > 0 && n.Fiber > 0) {
         const k = n.Fiber / fiber;
         food.carbohydrates['Soluble Fiber'] = parseFloat(((food.carbohydrates['Soluble Fiber'] ?? 0) * k).toFixed(3));
-        food.carbohydrates['Insoluble Fiber'] = parseFloat(((food.carbohydrates['Insoluble Fiber'] ?? 0) * k).toFixed(3));
+        food.carbohydrates['Insoluble Fiber'] = parseFloat(
+            ((food.carbohydrates['Insoluble Fiber'] ?? 0) * k).toFixed(3)
+        );
     } else {
         food.carbohydrates['Insoluble Fiber'] = n.Fiber;
     }

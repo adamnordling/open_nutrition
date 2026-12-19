@@ -7,7 +7,8 @@ export const sageDried: SparseFoodProfile = {
     insights: {
         family: 'Salvia officinalis (Lamiaceae, Dried herb)',
         tags: ['Vitamin K', 'Calcium', 'Rosmarinic Acid', 'Aromatic'],
-        superpower: 'An extremely concentrated source of vitamin K1 (about 1715 mcg) with calcium, iron and rosmarinic acid.',
+        superpower:
+            'An extremely concentrated source of vitamin K1 (about 1715 mcg) with calcium, iron and rosmarinic acid.',
         nuance: 'Contains thujone, which is neurotoxic at high doses; avoid large amounts of sage tea or oil.',
         prepTip: 'Fry briefly in butter to crisp and release flavor.'
     },

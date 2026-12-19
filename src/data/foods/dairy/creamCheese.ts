@@ -7,7 +7,8 @@ export const creamCheese: SparseFoodProfile = {
     insights: {
         family: 'Fresh cow-milk cheese',
         tags: ['Vitamin A', 'Low Protein', 'Spread'],
-        superpower: 'A fat-rich spread supplying vitamin A and riboflavin, but much less protein and calcium than cheese.',
+        superpower:
+            'A fat-rich spread supplying vitamin A and riboflavin, but much less protein and calcium than cheese.',
         nuance: 'High in saturated fat; mostly spread, not a protein or calcium source.',
         prepTip: 'Whipped or reduced-fat versions cut calories substantially.'
     },

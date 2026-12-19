@@ -7,7 +7,8 @@ export const soybeanOil: SparseFoodProfile = {
     insights: {
         family: 'Glycine max (seed oil)',
         tags: ['Vitamin K1', 'Gamma-Tocopherol', 'Omega-3 (ALA)'],
-        superpower: 'The most-consumed oil globally; supplies vitamin K1 (about 184 mcg), gamma- and delta-tocopherol and some ALA.',
+        superpower:
+            'The most-consumed oil globally; supplies vitamin K1 (about 184 mcg), gamma- and delta-tocopherol and some ALA.',
         nuance: 'High in omega-6 linoleic acid; often hydrogenated in processed foods.',
         prepTip: 'Use for general cooking and dressings; a neutral flavor.'
     },

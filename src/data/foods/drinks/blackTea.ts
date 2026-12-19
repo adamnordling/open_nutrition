@@ -7,7 +7,8 @@ export const blackTea: SparseFoodProfile = {
     insights: {
         family: 'Camellia sinensis (fermented leaf, brewed)',
         tags: ['Theaflavins', 'Caffeine', 'L-Theanine', 'Fluoride'],
-        superpower: 'Provides about 20 mg caffeine per 100 g with L-theanine, theaflavins and a modest polyphenol load.',
+        superpower:
+            'Provides about 20 mg caffeine per 100 g with L-theanine, theaflavins and a modest polyphenol load.',
         nuance: 'Tannins reduce non-heme iron absorption when taken with meals; tea is a notable fluoride source.',
         prepTip: 'Drink between meals if you have low iron; steep 3–5 minutes.'
     },

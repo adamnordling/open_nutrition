@@ -2,12 +2,13 @@ import type { SparseFoodProfile } from '../../../types/food.ts';
 
 export const brewersYeast: SparseFoodProfile = {
     id: 'brewers_yeast',
-    displayName: 'Brewer\'s Yeast (Dried)',
-    aliases: ['brewer\'s yeast', 'brewers yeast', 'brewer yeast', 'ölgäst', 'bryggerijäst'],
+    displayName: "Brewer's Yeast (Dried)",
+    aliases: ["brewer's yeast", 'brewers yeast', 'brewer yeast', 'ölgäst', 'bryggerijäst'],
     insights: {
         family: 'Saccharomyces cerevisiae (dried by-product of brewing)',
         tags: ['Chromium', 'Selenium', 'B-Vitamins', 'Folate'],
-        superpower: 'A concentrated source of B vitamins (especially thiamine and folate), protein and trace minerals such as chromium and selenium.',
+        superpower:
+            'A concentrated source of B vitamins (especially thiamine and folate), protein and trace minerals such as chromium and selenium.',
         nuance: 'Very high in purines (about 1800 mg per 100 g): avoid with gout. Contains no B12 unless fortified; may cause gas.',
         prepTip: 'Start with a teaspoon in smoothies or soups; bitter flavor.'
     },

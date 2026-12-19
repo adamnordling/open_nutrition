@@ -7,9 +7,11 @@ export const mustardSeed: SparseFoodProfile = {
     insights: {
         family: 'Brassica / Sinapis spp. (Cruciferae, Spice)',
         tags: ['Selenium', 'Glucosinolates', 'Magnesium', 'Phosphorus'],
-        superpower: 'Remarkably high in selenium (about 208 mcg), magnesium and phosphorus, plus glucosinolates that form pungent isothiocyanates when crushed.',
+        superpower:
+            'Remarkably high in selenium (about 208 mcg), magnesium and phosphorus, plus glucosinolates that form pungent isothiocyanates when crushed.',
         nuance: 'Goitrogenic in large amounts; typical serving is a teaspoon.',
-        prepTip: 'Crush and wait a few minutes before heating so the pungent compounds can form; mustard powder rescues sulforaphane formation in cooked broccoli.'
+        prepTip:
+            'Crush and wait a few minutes before heating so the pungent compounds can form; mustard powder rescues sulforaphane formation in cooked broccoli.'
     },
     general: {
         Calories: 508,

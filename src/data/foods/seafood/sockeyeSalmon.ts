@@ -7,7 +7,8 @@ export const sockeyeSalmon: SparseFoodProfile = {
     insights: {
         family: 'Oncorhynchus nerka (wild oily fish)',
         tags: ['Astaxanthin', 'EPA and DHA', 'Vitamin D', 'B12'],
-        superpower: 'Wild sockeye is among the richest sources of astaxanthin (the red pigment) plus marine omega-3 and vitamin D.',
+        superpower:
+            'Wild sockeye is among the richest sources of astaxanthin (the red pigment) plus marine omega-3 and vitamin D.',
         nuance: 'Leaner than farmed Atlantic salmon, so slightly less omega-3 per serving; contaminant levels are low.',
         prepTip: 'Cook gently to medium; it dries out faster than farmed salmon.'
     },

@@ -7,7 +7,8 @@ export const tempeh: SparseFoodProfile = {
     insights: {
         family: 'Rhizopus-fermented soybeans',
         tags: ['Complete Protein', 'Fermented', 'Isoflavones', 'Magnesium'],
-        superpower: 'Whole fermented soybeans with about 20 g protein per 100 g; the fermentation lowers phytate and releases minerals.',
+        superpower:
+            'Whole fermented soybeans with about 20 g protein per 100 g; the fermentation lowers phytate and releases minerals.',
         nuance: 'Soy allergen; store-bought tempeh is usually pasteurized, so it has no live cultures.',
         prepTip: 'Steam for 10 minutes before marinating and frying to remove bitterness.'
     },

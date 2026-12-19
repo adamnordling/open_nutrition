@@ -7,7 +7,8 @@ export const beefHeart: SparseFoodProfile = {
     insights: {
         family: 'Bos taurus (organ meat)',
         tags: ['CoQ10', 'B12', 'Iron', 'Plasmalogens'],
-        superpower: 'A lean muscle organ with the highest coenzyme Q10 of common foods, plus B12, heme iron, riboflavin and plasmalogens.',
+        superpower:
+            'A lean muscle organ with the highest coenzyme Q10 of common foods, plus B12, heme iron, riboflavin and plasmalogens.',
         nuance: 'High in cholesterol and purines; tougher than most meat if overcooked.',
         prepTip: 'Slice thin and sear, or slow-cook; trim the hard fat and valves.'
     },

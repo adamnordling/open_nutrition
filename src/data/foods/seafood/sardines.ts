@@ -7,7 +7,8 @@ export const sardines: SparseFoodProfile = {
     insights: {
         family: 'Sardina pilchardus (small oily fish)',
         tags: ['EPA and DHA', 'Calcium', 'B12', 'Vitamin D'],
-        superpower: 'Eaten whole with soft bones, they supply calcium (about 380 mg), B12, selenium, vitamin D and marine omega-3 for little mercury.',
+        superpower:
+            'Eaten whole with soft bones, they supply calcium (about 380 mg), B12, selenium, vitamin D and marine omega-3 for little mercury.',
         nuance: 'High in purines and sodium when canned; histamine builds up if the fish is not kept cold.',
         prepTip: 'Choose sardines packed in olive oil or water and eat the bones for the calcium.'
     },

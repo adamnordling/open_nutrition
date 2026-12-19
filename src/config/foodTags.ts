@@ -5,7 +5,9 @@ const ids = (text: string): ReadonlySet<string> => new Set(text.split(/\s+/).fil
 const BEEF = ids('beef beef_liver beef_heart beef_kidney beef_tongue beef_brain beef_tallow');
 const PORK = ids('pork_loin pork_liver salami lard');
 const POULTRY = ids('chicken chicken_heart chicken_liver turkey goose_liver_pate');
-const OFFAL = ids('beef_liver beef_heart beef_kidney beef_tongue beef_brain chicken_heart chicken_liver goose_liver_pate lamb_liver pork_liver thymus');
+const OFFAL = ids(
+    'beef_liver beef_heart beef_kidney beef_tongue beef_brain chicken_heart chicken_liver goose_liver_pate lamb_liver pork_liver thymus'
+);
 const FINFISH = ids(
     'cod herring mackerel salmon omega3_fish_oil tuna_canned anchovies pike sardines sockeye_salmon swordfish trout yellowfin_tuna salmon_roe cod_liver_oil fish_sauce'
 );

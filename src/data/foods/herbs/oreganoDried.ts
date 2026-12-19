@@ -7,7 +7,8 @@ export const oreganoDried: SparseFoodProfile = {
     insights: {
         family: 'Origanum vulgare (Lamiaceae, Dried herb)',
         tags: ['Polyphenols', 'Calcium', 'Iron', 'Vitamin K'],
-        superpower: 'Among the highest antioxidant herbs, with carvacrol and rosmarinic acid, plus iron, calcium and vitamin K1.',
+        superpower:
+            'Among the highest antioxidant herbs, with carvacrol and rosmarinic acid, plus iron, calcium and vitamin K1.',
         nuance: 'Serving is under 1 g; high concentration comes from dehydration.',
         prepTip: 'Rub between fingers to release oils; add toward the end of cooking.'
     },

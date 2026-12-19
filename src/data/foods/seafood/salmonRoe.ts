@@ -7,7 +7,8 @@ export const salmonRoe: SparseFoodProfile = {
     insights: {
         family: 'Oncorhynchus spp. eggs',
         tags: ['DHA', 'Choline', 'Vitamin B12', 'Vitamin D'],
-        superpower: 'Dense in phospholipid-bound EPA and DHA, with choline, B12, vitamin D and vitamin A in an easily absorbed form.',
+        superpower:
+            'Dense in phospholipid-bound EPA and DHA, with choline, B12, vitamin D and vitamin A in an easily absorbed form.',
         nuance: 'High in sodium (cured) and cholesterol; keep servings small.',
         prepTip: 'Eat cold on rice, toast or eggs; use within days of opening.'
     },

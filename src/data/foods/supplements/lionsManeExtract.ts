@@ -2,8 +2,8 @@ import type { SparseFoodProfile } from '../../../types/food.ts';
 
 export const lionsManeExtract: SparseFoodProfile = {
     id: 'lions_mane_extract',
-    displayName: 'Lion\'s Mane Extract (15 mg dose)',
-    aliases: ['lion\'s mane extract', 'lions mane extract', 'hericium extract'],
+    displayName: "Lion's Mane Extract (15 mg dose)",
+    aliases: ["lion's mane extract", 'lions mane extract', 'hericium extract'],
     insights: {
         family: 'Supplement (Medicinal mushroom)',
         tags: ['Hericenones', 'Erinacines', 'Nerve Growth'],

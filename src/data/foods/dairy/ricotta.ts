@@ -7,7 +7,8 @@ export const ricotta: SparseFoodProfile = {
     insights: {
         family: 'Whey-based fresh cheese',
         tags: ['Whey Protein', 'Calcium', 'Low Sodium'],
-        superpower: 'Made from whey, so it is rich in whey proteins (leucine-rich) and low in sodium compared with most cheeses.',
+        superpower:
+            'Made from whey, so it is rich in whey proteins (leucine-rich) and low in sodium compared with most cheeses.',
         nuance: 'Contains some lactose and is perishable.',
         prepTip: 'Use in place of cream cheese in dishes, or spread on toast with fruit.'
     },

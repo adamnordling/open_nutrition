@@ -7,7 +7,8 @@ export const highOleicSunflowerOil: SparseFoodProfile = {
     insights: {
         family: 'Helianthus annuus (high-oleic seed oil)',
         tags: ['Monounsaturated', 'Heat Stable', 'Vitamin E'],
-        superpower: 'Bred for oleic acid (about 83%), giving an oil that is far more heat-stable than regular sunflower oil.',
+        superpower:
+            'Bred for oleic acid (about 83%), giving an oil that is far more heat-stable than regular sunflower oil.',
         nuance: 'Refined; little polyphenol content compared with extra virgin olive oil.',
         prepTip: 'A good neutral high-heat frying oil.'
     },

@@ -14,5 +14,16 @@ import { tomatoPaste } from './tomatoPaste.ts';
 
 // Order matters for matching imported product names: the longer name must come before the one it contains
 export const SAUCE_FOODS: SparseFoodProfile[] = [
-    tomatoPaste, passata, hotSauce, fishSauce, soySauce, ketchup, mayonnaise, mustard, bbqSauce, pesto, salsa, hummus
+    tomatoPaste,
+    passata,
+    hotSauce,
+    fishSauce,
+    soySauce,
+    ketchup,
+    mayonnaise,
+    mustard,
+    bbqSauce,
+    pesto,
+    salsa,
+    hummus
 ];

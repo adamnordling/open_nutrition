@@ -7,7 +7,8 @@ export const spelt: SparseFoodProfile = {
     insights: {
         family: 'Triticum spelta (ancient wheat)',
         tags: ['Fiber', 'Magnesium', 'Protein', 'Contains Gluten'],
-        superpower: 'An ancient wheat with more protein and fiber than refined wheat, and good magnesium and phosphorus.',
+        superpower:
+            'An ancient wheat with more protein and fiber than refined wheat, and good magnesium and phosphorus.',
         nuance: 'Contains gluten; not suitable for coeliac disease.',
         prepTip: 'Soak overnight and boil 45–60 minutes, or use the flour in sourdough.'
     },

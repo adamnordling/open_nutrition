@@ -14,16 +14,31 @@ import { byId, onClick } from '../../utils/dom.ts';
 /** Water is drunk through the day, not at one meal. */
 const SPREAD_ACROSS_MEALS = new Set(['tap_water', 'mineral_water']);
 
-const SLOT_NAMES: Record<MealSlot, string> = { breakfast: 'Breakfast', lunch: 'Lunch', snack: 'Snack', dinner: 'Dinner' };
+const SLOT_NAMES: Record<MealSlot, string> = {
+    breakfast: 'Breakfast',
+    lunch: 'Lunch',
+    snack: 'Snack',
+    dinner: 'Dinner'
+};
 
 /** The meals of a day: how many the user eats, trimmed when they fast. */
 function mealSlots(prefs: Preferences): MealSlot[][] {
     const count = 4;
     const fasting = prefs['fasting'];
-    const meals = fasting === 'omad' ? 1 : fasting === '18_6' ? Math.min(count, 2) : fasting === '16_8' ? Math.min(count, 3) : count;
+    const meals =
+        fasting === 'omad'
+            ? 1
+            : fasting === '18_6'
+              ? Math.min(count, 2)
+              : fasting === '16_8'
+                ? Math.min(count, 3)
+                : count;
     const layouts: MealSlot[][][] = [
         [['breakfast', 'lunch', 'snack', 'dinner']],
-        [['breakfast', 'lunch'], ['snack', 'dinner']],
+        [
+            ['breakfast', 'lunch'],
+            ['snack', 'dinner']
+        ],
         [['breakfast'], ['lunch'], ['snack', 'dinner']],
         [['breakfast'], ['lunch'], ['snack'], ['dinner']],
         [['breakfast'], ['snack'], ['lunch'], ['snack'], ['dinner']]
@@ -47,7 +62,12 @@ function toMeals(items: PlannedItem[], layout: MealSlot[][]): Meal[] {
         if (SPREAD_ACROSS_MEALS.has(item.foodKey)) {
             const share = Math.max(5, Math.round(item.grams / meals.length / 5) * 5);
             meals.forEach(meal => {
-                meal.items.push({ id: Date.now() + Math.random(), foodKey: item.foodKey, amount: share, displayName: food.displayName });
+                meal.items.push({
+                    id: Date.now() + Math.random(),
+                    foodKey: item.foodKey,
+                    amount: share,
+                    displayName: food.displayName
+                });
             });
             continue;
         }
@@ -89,7 +109,9 @@ function buildBestDay(): void {
         `Built ${plan.kcal} of ${plan.kcalTarget} kcal for about ${cost} kr a day (${Math.round(cost * 30).toLocaleString('sv-SE')} kr a month). ` +
             `${plan.goalsMet} of ${plan.goalsTotal} key targets met.` +
             (short ? ` Short: ${short}.` : '') +
-            (plan.suggested.length > 0 ? ` Supplements that could help (allowed in Preferences): ${plan.suggested.join(', ')}.` : ''),
+            (plan.suggested.length > 0
+                ? ` Supplements that could help (allowed in Preferences): ${plan.suggested.join(', ')}.`
+                : ''),
         9000
     );
 }
@@ -97,7 +119,9 @@ function buildBestDay(): void {
 export function initPresets(): void {
     const select = byId('preset-budget-select');
     if (select instanceof HTMLSelectElement) {
-        select.innerHTML = BUDGET_OPTIONS.map(([value, label]) => `<option value="${value}">${label}</option>`).join('');
+        select.innerHTML = BUDGET_OPTIONS.map(([value, label]) => `<option value="${value}">${label}</option>`).join(
+            ''
+        );
         select.value = String(readPresetBudget() ?? 'none');
         select.addEventListener('change', () => {
             writePresetBudget(Number(select.value) || null);

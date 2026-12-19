@@ -46,9 +46,12 @@ function readForm(form: HTMLFormElement): Preferences {
     const preferences = defaultPreferences();
     for (const section of PREFERENCE_SECTIONS) {
         for (const field of section.fields) {
+            const value = data.get(field.id);
             preferences[field.id] =
                 field.kind === 'single'
-                    ? String(data.get(field.id) ?? field.default)
+                    ? typeof value === 'string'
+                        ? value
+                        : field.default
                     : data.getAll(field.id).filter((v): v is string => typeof v === 'string');
         }
     }

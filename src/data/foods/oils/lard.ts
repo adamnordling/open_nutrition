@@ -8,7 +8,7 @@ export const lard: SparseFoodProfile = {
         family: 'Sus scrofa domesticus (rendered fat)',
         tags: ['Oleic Acid', 'Cholesterol', 'Vitamin D'],
         superpower: 'A mostly monounsaturated animal fat that makes flaky pastry and fries at high heat.',
-        nuance: 'About 39% saturated fat with 95 mg cholesterol per 100 g; vitamin D varies with the pig\'s sun exposure.',
+        nuance: "About 39% saturated fat with 95 mg cholesterol per 100 g; vitamin D varies with the pig's sun exposure.",
         prepTip: 'Render slowly at low heat for a clean flavor.'
     },
     general: {

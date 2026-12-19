@@ -7,7 +7,8 @@ export const soybeans: SparseFoodProfile = {
     insights: {
         family: 'Glycine max (Fabaceae, Legume)',
         tags: ['Complete Protein', 'Isoflavones', 'Molybdenum', 'Iron'],
-        superpower: 'The most protein-dense legume (about 17 g cooked) with a complete amino-acid profile, isoflavones, folate, iron and magnesium.',
+        superpower:
+            'The most protein-dense legume (about 17 g cooked) with a complete amino-acid profile, isoflavones, folate, iron and magnesium.',
         nuance: 'Goitrogenic when iodine is low; raw soybeans contain trypsin inhibitors and lectins, so boil thoroughly.',
         prepTip: 'Soak and boil until fully soft; fermenting (tempeh, natto) lowers phytate and improves digestibility.'
     },

@@ -7,7 +7,8 @@ export const wholeMilk: SparseFoodProfile = {
     insights: {
         family: 'Cow milk (Bos taurus)',
         tags: ['Calcium', 'B12', 'Riboflavin', 'Complete Protein'],
-        superpower: 'A balanced source of calcium, phosphorus, iodine, riboflavin and vitamin B12 with complete casein and whey protein.',
+        superpower:
+            'A balanced source of calcium, phosphorus, iodine, riboflavin and vitamin B12 with complete casein and whey protein.',
         nuance: 'Contains lactose; lactase persistence varies. Naturally low in vitamin D unless fortified.',
         prepTip: 'Keep in opaque packaging: light destroys riboflavin.'
     },

@@ -7,9 +7,11 @@ export const wheatBran: SparseFoodProfile = {
     insights: {
         family: 'Triticum aestivum (outer layers of the wheat kernel)',
         tags: ['Insoluble Fiber', 'Magnesium', 'Manganese', 'Betaine'],
-        superpower: 'The highest-fiber common food (about 43 g per 100 g), plus very high magnesium, manganese, selenium and betaine.',
+        superpower:
+            'The highest-fiber common food (about 43 g per 100 g), plus very high magnesium, manganese, selenium and betaine.',
         nuance: 'Very high in phytate (about 4000 mg), which reduces zinc, iron and calcium absorption; contains gluten.',
-        prepTip: 'Start with a tablespoon in porridge or yoghurt and drink more fluids; soaking or fermenting lowers phytate.'
+        prepTip:
+            'Start with a tablespoon in porridge or yoghurt and drink more fluids; soaking or fermenting lowers phytate.'
     },
     general: {
         Calories: 216,

@@ -7,7 +7,8 @@ export const ghee: SparseFoodProfile = {
     insights: {
         family: 'Clarified cow-milk fat',
         tags: ['Butyrate', 'Vitamin A', 'Heat Stable'],
-        superpower: 'Butter with water and milk solids removed: lactose- and casein-free with butyric acid and vitamin A.',
+        superpower:
+            'Butter with water and milk solids removed: lactose- and casein-free with butyric acid and vitamin A.',
         nuance: 'About 62% saturated fat; calorie-dense.',
         prepTip: 'Excellent for high-heat cooking; keeps for months.'
     },

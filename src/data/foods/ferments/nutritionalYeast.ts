@@ -7,7 +7,8 @@ export const nutritionalYeast: SparseFoodProfile = {
     insights: {
         family: 'Deactivated Saccharomyces cerevisiae',
         tags: ['Vitamin B12', 'B-Vitamins', 'Plant Protein', 'Beta-Glucan'],
-        superpower: 'Deactivated yeast flakes rich in B vitamins and protein; fortified versions supply B12, making them a common vegan B12 source.',
+        superpower:
+            'Deactivated yeast flakes rich in B vitamins and protein; fortified versions supply B12, making them a common vegan B12 source.',
         nuance: 'B vitamin and B12 content depends entirely on fortification and brand (check the label); unfortified yeast contains no B12. High in purines.',
         prepTip: 'Sprinkle on food at the end for a cheesy flavor; store dry and dark.'
     },

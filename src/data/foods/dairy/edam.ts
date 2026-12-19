@@ -7,7 +7,8 @@ export const edam: SparseFoodProfile = {
     insights: {
         family: 'Semi-hard cow-milk cheese',
         tags: ['Vitamin K2', 'Calcium', 'Protein'],
-        superpower: 'A lower-fat cousin of Gouda with solid calcium, B12 and vitamin K2 (MK-9, about 30 mcg per 100 g).',
+        superpower:
+            'A lower-fat cousin of Gouda with solid calcium, B12 and vitamin K2 (MK-9, about 30 mcg per 100 g).',
         nuance: 'High in sodium; Edam is stored wax-coated, so check the rind is not eaten.',
         prepTip: 'Good for sandwiches and snacks; keep wrapped to avoid drying.'
     },

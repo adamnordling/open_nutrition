@@ -10,7 +10,7 @@ import { FOOD_DATABASE } from '../../data/foodDatabase.ts';
 import { costOf, formatKrExact, pricePer100g } from '../../services/pricing.ts';
 
 /** Items whose ingredient dropdown is open; survives the full re-render on every click. */
-const expandedItems = new Set<string>();
+const expandedItems = new Set<number>();
 
 function toggleFoodLock(item: DietItem): void {
     if (state.selectedFoodId === item.id) {

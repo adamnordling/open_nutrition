@@ -14,7 +14,12 @@ export const beer: SparseFoodProfile = {
     general: { Calories: 43, Water: 92.5, Alcohol: 3.5 },
     carbohydrates: { 'Total Carbohydrates': 3.6, 'Total Sugars': 0.1 },
     proteins_and_aminos: { 'Total Protein': 0.5 },
-    vitamins: { 'Vitamin B2 (Riboflavin)': 0.03, 'Vitamin B3 (Niacin)': 0.5, 'Vitamin B6': 0.05, 'Vitamin B9 (Folate DFE)': 6 },
+    vitamins: {
+        'Vitamin B2 (Riboflavin)': 0.03,
+        'Vitamin B3 (Niacin)': 0.5,
+        'Vitamin B6': 0.05,
+        'Vitamin B9 (Folate DFE)': 6
+    },
     minerals: { Magnesium: 6, Phosphorus: 14, Potassium: 27, Sodium: 4, Calcium: 4, Selenium: 0.6, Silicon: 3 },
     nucleic_acids_and_purines: { 'Total Purines': 8 },
     biogenic_amines: { Histamine: 0.03, Tyramine: 0.05 },

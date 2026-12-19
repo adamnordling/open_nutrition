@@ -7,7 +7,8 @@ export const passata: SparseFoodProfile = {
     insights: {
         family: 'Cooked, strained tomato',
         tags: ['Lycopene', 'Potassium', 'Vitamin C'],
-        superpower: 'Cooked tomato base with lycopene (about 15 mg per 100 g) and potassium, easily absorbed because of heat processing.',
+        superpower:
+            'Cooked tomato base with lycopene (about 15 mg per 100 g) and potassium, easily absorbed because of heat processing.',
         nuance: 'Check labels for added salt and sugar.',
         prepTip: 'Simmer with olive oil and garlic as a pasta base.'
     },

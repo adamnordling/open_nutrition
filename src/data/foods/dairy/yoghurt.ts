@@ -7,7 +7,8 @@ export const yoghurt: SparseFoodProfile = {
     insights: {
         family: 'Fermented cow milk',
         tags: ['Probiotic', 'Calcium', 'B12'],
-        superpower: 'Live cultures partly pre-digest lactose, giving a calcium- and iodine-rich food that many lactose-sensitive people tolerate.',
+        superpower:
+            'Live cultures partly pre-digest lactose, giving a calcium- and iodine-rich food that many lactose-sensitive people tolerate.',
         nuance: 'Flavored versions often carry large amounts of added sugar; heat-treated yoghurt has no live cultures.',
         prepTip: 'Choose "live cultures" on the label and plain varieties.'
     },

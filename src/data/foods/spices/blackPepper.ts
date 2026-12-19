@@ -7,7 +7,8 @@ export const blackPepper: SparseFoodProfile = {
     insights: {
         family: 'Piper nigrum (Piperaceae, Spice)',
         tags: ['Piperine', 'Manganese', 'Bioavailability Enhancer'],
-        superpower: 'Piperine boosts absorption of curcumin (by about 2000%) and some other nutrients; also rich in manganese.',
+        superpower:
+            'Piperine boosts absorption of curcumin (by about 2000%) and some other nutrients; also rich in manganese.',
         nuance: 'Typical serving is about 1 g; piperine can interact with some medications by slowing drug metabolism.',
         prepTip: 'Grind fresh and pair with turmeric and fat.'
     },

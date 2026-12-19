@@ -7,7 +7,8 @@ export const brie: SparseFoodProfile = {
     insights: {
         family: 'Bloomy-rind cow-milk cheese',
         tags: ['Riboflavin', 'Folate', 'Pantothenic Acid'],
-        superpower: 'A soft cheese with notable riboflavin, pantothenic acid and folate from its mold-ripening cultures.',
+        superpower:
+            'A soft cheese with notable riboflavin, pantothenic acid and folate from its mold-ripening cultures.',
         nuance: 'Pregnant people are advised to avoid unpasteurized soft cheeses because of Listeria risk.',
         prepTip: 'Serve at room temperature; the rind is edible.'
     },

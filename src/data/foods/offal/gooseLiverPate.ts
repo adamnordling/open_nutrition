@@ -3,11 +3,21 @@ import type { SparseFoodProfile } from '../../../types/food.ts';
 export const gooseLiverPate: SparseFoodProfile = {
     id: 'goose_liver_pate',
     displayName: 'Goose Liver Pâté (Canned)',
-    aliases: ['goose liver pate', 'goose liver pâté', 'foie gras', 'liver pate', 'pate', 'pâté', 'leverpastej', 'gåslever'],
+    aliases: [
+        'goose liver pate',
+        'goose liver pâté',
+        'foie gras',
+        'liver pate',
+        'pate',
+        'pâté',
+        'leverpastej',
+        'gåslever'
+    ],
     insights: {
         family: 'Anser anser domesticus (processed organ meat)',
         tags: ['Vitamin K2 (MK-4)', 'Vitamin A', 'B12', 'Fat'],
-        superpower: 'The richest known food source of vitamin K2 as MK-4 (about 370 mcg per 100 g), plus retinol and B12.',
+        superpower:
+            'The richest known food source of vitamin K2 as MK-4 (about 370 mcg per 100 g), plus retinol and B12.',
         nuance: 'Very high in fat, sodium and calories; processed and usually salted; keep servings small.',
         prepTip: 'Spread thinly on rye or sourdough with pickles.'
     },

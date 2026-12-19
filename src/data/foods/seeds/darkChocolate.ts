@@ -7,7 +7,8 @@ export const darkChocolate: SparseFoodProfile = {
     insights: {
         family: 'Theobroma cacao (processed seed)',
         tags: ['Magnesium', 'Iron', 'Flavanols', 'Copper'],
-        superpower: 'Rich in magnesium (about 230 mg), iron (about 12 mg), copper, manganese and cocoa flavanols; higher cacao means more of each and less sugar.',
+        superpower:
+            'Rich in magnesium (about 230 mg), iron (about 12 mg), copper, manganese and cocoa flavanols; higher cacao means more of each and less sugar.',
         nuance: 'Calorie-dense and still sugary (about 24 g per 100 g); contains caffeine (about 80 mg), theobromine, cadmium and lead.',
         prepTip: 'Choose 85% or more to cut sugar; keep portions to 20–30 g.'
     },

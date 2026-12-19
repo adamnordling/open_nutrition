@@ -3,11 +3,20 @@ import type { SparseFoodProfile } from '../../../types/food.ts';
 export const cayenne: SparseFoodProfile = {
     id: 'cayenne',
     displayName: 'Cayenne Pepper (Ground)',
-    aliases: ['cayenne', 'cayenne pepper', 'chili powder', 'chilli powder', 'ground red pepper', 'chilipulver', 'cayennepeppar'],
+    aliases: [
+        'cayenne',
+        'cayenne pepper',
+        'chili powder',
+        'chilli powder',
+        'ground red pepper',
+        'chilipulver',
+        'cayennepeppar'
+    ],
     insights: {
         family: 'Capsicum annuum (Solanaceae, Spice)',
         tags: ['Capsaicin', 'Vitamin A', 'Vitamin E', 'Vitamin C'],
-        superpower: 'A concentrated source of capsaicin (about 300 mg per 100 g), plus vitamin A, vitamin E and vitamin C.',
+        superpower:
+            'A concentrated source of capsaicin (about 300 mg per 100 g), plus vitamin A, vitamin E and vitamin C.',
         nuance: 'A nightshade; can irritate the stomach and bowel at high doses.',
         prepTip: 'A little goes a long way; handle with gloves and avoid contact with the eyes.'
     },

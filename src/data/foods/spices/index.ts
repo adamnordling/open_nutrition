@@ -21,5 +21,23 @@ import { turmeric } from './turmeric.ts';
 
 // Order matters for matching imported product names: the longer name must come before the one it contains
 export const SPICE_FOODS: SparseFoodProfile[] = [
-    garlicPowder, gingerFresh, curryPowder, celerySeed, coriander, mustardSeed, fennelSeed, blackPepper, turmeric, cinnamon, cumin, paprika, cayenne, ginger, cloves, saffron, cardamom, nutmeg, capers
+    garlicPowder,
+    gingerFresh,
+    curryPowder,
+    celerySeed,
+    coriander,
+    mustardSeed,
+    fennelSeed,
+    blackPepper,
+    turmeric,
+    cinnamon,
+    cumin,
+    paprika,
+    cayenne,
+    ginger,
+    cloves,
+    saffron,
+    cardamom,
+    nutmeg,
+    capers
 ];

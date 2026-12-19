@@ -7,7 +7,8 @@ export const cloves: SparseFoodProfile = {
     insights: {
         family: 'Syzygium aromaticum (Myrtaceae, Spice)',
         tags: ['Manganese', 'Polyphenols', 'Eugenol', 'Calcium'],
-        superpower: 'The most antioxidant-dense food measured (about 15,000 mg polyphenols per 100 g) and extremely high in manganese (about 60 mg).',
+        superpower:
+            'The most antioxidant-dense food measured (about 15,000 mg polyphenols per 100 g) and extremely high in manganese (about 60 mg).',
         nuance: 'Eugenol is toxic to the liver at high doses and may interact with blood thinners; serving is only a pinch.',
         prepTip: 'Use whole in stews or ground sparingly in baking.'
     },

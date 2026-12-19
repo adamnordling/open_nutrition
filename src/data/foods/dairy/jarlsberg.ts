@@ -7,7 +7,8 @@ export const jarlsberg: SparseFoodProfile = {
     insights: {
         family: 'Swiss-style cow-milk cheese',
         tags: ['Vitamin K2', 'Calcium', 'Mild'],
-        superpower: 'A mild Norwegian Swiss-type cheese with calcium, B12 and bacterial vitamin K2 (about 20 mcg MK-9).',
+        superpower:
+            'A mild Norwegian Swiss-type cheese with calcium, B12 and bacterial vitamin K2 (about 20 mcg MK-9).',
         nuance: 'Moderately high in sodium and saturated fat.',
         prepTip: 'Melts smoothly; good in sandwiches and gratins.'
     },

@@ -21,7 +21,9 @@ function defs(id: string, p: Palette): string {
 
 /** An inline SVG of the food. Illustrations are decorative, so they are hidden from screen readers. */
 export function foodSvg(foodKey: string, size = 96): string {
-    const art = FOOD_ART[foodKey] ?? (SUPPLEMENTS.has(foodKey) ? { shape: 'capsule', palette: 'teal' } : { shape: 'rice', palette: 'tan' });
+    const art =
+        FOOD_ART[foodKey] ??
+        (SUPPLEMENTS.has(foodKey) ? { shape: 'capsule', palette: 'teal' } : { shape: 'rice', palette: 'tan' });
     const p = PALETTES[art.palette] ?? PALETTES['tan'] ?? { l: '#e8cfa5', m: '#c9a063', d: '#8a6532', a: '#5a3f1a' };
     const id = String(counter++);
     const ctx: Ctx = { p, body: `url(#b${id})`, tube: `url(#t${id})` };

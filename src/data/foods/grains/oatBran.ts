@@ -7,9 +7,11 @@ export const oatBran: SparseFoodProfile = {
     insights: {
         family: 'Avena sativa (outer layers of oat groats)',
         tags: ['Beta-Glucan', 'Manganese', 'Phosphorus', 'LDL Lowering'],
-        superpower: 'Concentrated beta-glucan (about 7 g per 100 g), the soluble fiber that lowers LDL cholesterol, plus manganese, magnesium and thiamine.',
+        superpower:
+            'Concentrated beta-glucan (about 7 g per 100 g), the soluble fiber that lowers LDL cholesterol, plus manganese, magnesium and thiamine.',
         nuance: 'Oats are often cross-contaminated with gluten unless labelled gluten-free; high in phytate.',
-        prepTip: 'Cook as a hot cereal or stir into smoothies; 3 g beta-glucan a day (about 40 g oat bran) is the effective dose.'
+        prepTip:
+            'Cook as a hot cereal or stir into smoothies; 3 g beta-glucan a day (about 40 g oat bran) is the effective dose.'
     },
     general: {
         Calories: 246,

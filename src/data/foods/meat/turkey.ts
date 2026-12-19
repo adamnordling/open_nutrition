@@ -7,7 +7,8 @@ export const turkey: SparseFoodProfile = {
     insights: {
         family: 'Meleagris gallopavo (poultry)',
         tags: ['Lean Protein', 'Niacin', 'Selenium', 'Tryptophan'],
-        superpower: 'Very lean, high-protein meat (about 30 g per 100 g) with niacin, selenium, vitamin B6 and tryptophan.',
+        superpower:
+            'Very lean, high-protein meat (about 30 g per 100 g) with niacin, selenium, vitamin B6 and tryptophan.',
         nuance: 'Processed deli turkey is far higher in sodium than home-roasted breast.',
         prepTip: 'Brine or cook to 74 °C and rest; slice across the grain.'
     },

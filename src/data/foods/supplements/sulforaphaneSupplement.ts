@@ -7,7 +7,7 @@ export const sulforaphaneSupplement: SparseFoodProfile = {
     insights: {
         family: 'Supplement (Isothiocyanate)',
         tags: ['Sulforaphane', 'Detox'],
-        superpower: 'Switches on the body\'s own antioxidant and detox enzymes.',
+        superpower: "Switches on the body's own antioxidant and detox enzymes.",
         nuance: 'Works best with active myrosinase; eating broccoli sprouts does the same.',
         prepTip: 'One dose is 15 mg, logged as 1 g.'
     },

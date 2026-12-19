@@ -7,7 +7,8 @@ export const mussels: SparseFoodProfile = {
     insights: {
         family: 'Mytilus edulis (bivalve mollusk)',
         tags: ['B12', 'Manganese', 'Iron', 'Selenium'],
-        superpower: 'Among the richest foods in B12 (about 24 mcg), manganese, selenium and iodine, with some marine omega-3.',
+        superpower:
+            'Among the richest foods in B12 (about 24 mcg), manganese, selenium and iodine, with some marine omega-3.',
         nuance: 'Filter feeders: accumulate cadmium and toxins in contaminated waters; discard mussels that stay open after cooking.',
         prepTip: 'Steam just until the shells open; overcooking makes them tough.'
     },

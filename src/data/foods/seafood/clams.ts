@@ -7,7 +7,8 @@ export const clams: SparseFoodProfile = {
     insights: {
         family: 'Bivalve mollusks (various species)',
         tags: ['B12', 'Iron', 'Selenium', 'Lean Protein'],
-        superpower: 'The highest B12 of any common food (about 99 mcg per 100 g) with exceptional iron and lean protein.',
+        superpower:
+            'The highest B12 of any common food (about 99 mcg per 100 g) with exceptional iron and lean protein.',
         nuance: 'Filter feeders: can concentrate toxins and metals; raw shellfish carries infection risk.',
         prepTip: 'Steam open and discard any that do not open; a small portion covers weeks of B12.'
     },

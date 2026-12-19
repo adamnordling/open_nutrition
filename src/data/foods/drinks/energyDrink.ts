@@ -13,6 +13,11 @@ export const energyDrink: SparseFoodProfile = {
     },
     general: { Calories: 46, Water: 88, Caffeine: 32 },
     carbohydrates: { 'Total Carbohydrates': 11.3, 'Total Sugars': 11, 'Added Sugars': 11 },
-    vitamins: { 'Vitamin B3 (Niacin)': 3.2, 'Vitamin B5 (Pantothenic Acid)': 0.8, 'Vitamin B6': 0.8, 'Vitamin B12': 0.8 },
+    vitamins: {
+        'Vitamin B3 (Niacin)': 3.2,
+        'Vitamin B5 (Pantothenic Acid)': 0.8,
+        'Vitamin B6': 0.8,
+        'Vitamin B12': 0.8
+    },
     minerals: { Sodium: 8 }
 };

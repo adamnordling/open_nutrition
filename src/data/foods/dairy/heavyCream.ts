@@ -7,7 +7,8 @@ export const heavyCream: SparseFoodProfile = {
     insights: {
         family: 'Cow milk fat concentrate',
         tags: ['Fat-Soluble Vitamins', 'Butyrate', 'Low Lactose'],
-        superpower: 'Mostly milk fat, delivering vitamin A, vitamin K2 and short-chain fats with very little lactose or protein.',
+        superpower:
+            'Mostly milk fat, delivering vitamin A, vitamin K2 and short-chain fats with very little lactose or protein.',
         nuance: 'Very energy dense; high in saturated fat.',
         prepTip: 'Whip or add to sauces; fat helps absorb carotenoids from vegetables.'
     },

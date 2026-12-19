@@ -7,9 +7,11 @@ export const poppySeeds: SparseFoodProfile = {
     insights: {
         family: 'Papaver somniferum (Papaveraceae, Seed)',
         tags: ['Calcium', 'Manganese', 'Linoleic Acid', 'Fiber'],
-        superpower: 'Extremely calcium-dense (about 1440 mg per 100 g), plus iron, magnesium, zinc, manganese and fiber.',
+        superpower:
+            'Extremely calcium-dense (about 1440 mg per 100 g), plus iron, magnesium, zinc, manganese and fiber.',
         nuance: 'Residual opium alkaloids (morphine, codeine) on the seed can cause a positive drug test after large intakes; oxalate and phytate lower calcium uptake.',
-        prepTip: 'Grind or toast lightly to release flavor and improve digestibility; store cool because the oils turn rancid.'
+        prepTip:
+            'Grind or toast lightly to release flavor and improve digestibility; store cool because the oils turn rancid.'
     },
     general: {
         Calories: 525,

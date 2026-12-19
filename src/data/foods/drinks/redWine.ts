@@ -15,8 +15,23 @@ export const redWine: SparseFoodProfile = {
     carbohydrates: { 'Total Carbohydrates': 2.6, 'Total Sugars': 0.6 },
     proteins_and_aminos: { 'Total Protein': 0.1 },
     vitamins: { 'Vitamin B2 (Riboflavin)': 0.03, 'Vitamin B6': 0.06 },
-    minerals: { Potassium: 127, Magnesium: 12, Phosphorus: 23, Calcium: 8, Iron: 0.5, Manganese: 0.2, Sodium: 4, Zinc: 0.1 },
+    minerals: {
+        Potassium: 127,
+        Magnesium: 12,
+        Phosphorus: 23,
+        Calcium: 8,
+        Iron: 0.5,
+        Manganese: 0.2,
+        Sodium: 4,
+        Zinc: 0.1
+    },
     organic_acids: { 'Malic Acid': 100, 'Lactic Acid': 150, 'Acetic Acid': 40 },
     biogenic_amines: { Histamine: 0.15, Tyramine: 0.1 },
-    antioxidants: { 'Total Polyphenols': 190, 'Total Flavonoids': 70, Anthocyanins: 20, Resveratrol: 0.3, Quercetin: 0.8 }
+    antioxidants: {
+        'Total Polyphenols': 190,
+        'Total Flavonoids': 70,
+        Anthocyanins: 20,
+        Resveratrol: 0.3,
+        Quercetin: 0.8
+    }
 };

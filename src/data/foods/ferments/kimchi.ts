@@ -9,7 +9,8 @@ export const kimchi: SparseFoodProfile = {
         tags: ['Fermented', 'Vitamin K', 'Capsaicin', 'Lactic Acid'],
         superpower: 'Spicy lacto-fermented cabbage with vitamin K1, vitamin C, lactic acid and capsaicin from chilli.',
         nuance: 'High in sodium (about 500 mg) and contains histamine; commonly contains fish sauce or shrimp.',
-        prepTip: 'Refrigerate and use raw to keep live cultures; very sour kimchi is best cooked into stews or fried rice.'
+        prepTip:
+            'Refrigerate and use raw to keep live cultures; very sour kimchi is best cooked into stews or fried rice.'
     },
     general: {
         Calories: 15,

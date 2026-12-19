@@ -7,7 +7,8 @@ export const gouda: SparseFoodProfile = {
     insights: {
         family: 'Semi-hard cow-milk cheese',
         tags: ['Vitamin K2', 'Calcium', 'Protein'],
-        superpower: 'One of the best sources of bacterial vitamin K2 (MK-9, about 45 mcg per 100 g) alongside calcium and B12.',
+        superpower:
+            'One of the best sources of bacterial vitamin K2 (MK-9, about 45 mcg per 100 g) alongside calcium and B12.',
         nuance: 'High in sodium and saturated fat; older Gouda has more tyramine and histamine.',
         prepTip: 'Aged Gouda has deeper flavor and drier texture; slice thin.'
     },

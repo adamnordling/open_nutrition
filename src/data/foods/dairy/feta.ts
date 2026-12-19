@@ -7,7 +7,8 @@ export const feta: SparseFoodProfile = {
     insights: {
         family: 'Brined sheep/goat-milk cheese',
         tags: ['Calcium', 'Riboflavin', 'High Sodium'],
-        superpower: 'Lower in fat and calories than hard cheeses while still offering calcium, riboflavin, B12 and phosphorus.',
+        superpower:
+            'Lower in fat and calories than hard cheeses while still offering calcium, riboflavin, B12 and phosphorus.',
         nuance: 'Among the saltiest cheeses (about 1100 mg sodium per 100 g).',
         prepTip: 'Rinse in water briefly to remove some surface salt.'
     },

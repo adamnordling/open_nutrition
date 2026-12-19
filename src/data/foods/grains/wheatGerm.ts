@@ -7,7 +7,8 @@ export const wheatGerm: SparseFoodProfile = {
     insights: {
         family: 'Triticum aestivum (embryo of the wheat kernel)',
         tags: ['Vitamin E', 'Spermidine', 'Thiamine', 'Zinc'],
-        superpower: 'The nutrient-dense embryo of wheat: very high in vitamin E, thiamine, folate, zinc, magnesium and spermidine.',
+        superpower:
+            'The nutrient-dense embryo of wheat: very high in vitamin E, thiamine, folate, zinc, magnesium and spermidine.',
         nuance: 'Contains gluten and phytate; the oil goes rancid quickly once milled.',
         prepTip: 'Keep refrigerated and sprinkle on yoghurt, porridge or smoothies; use within a few months.'
     },

@@ -7,7 +7,8 @@ export const curryPowder: SparseFoodProfile = {
     insights: {
         family: 'Mixed spice blend (turmeric, coriander, cumin, fenugreek)',
         tags: ['Curcumin', 'Iron', 'Manganese', 'Salicylates'],
-        superpower: 'A blend containing turmeric, so it supplies curcumin (about 500 mg per 100 g) along with iron, calcium and manganese.',
+        superpower:
+            'A blend containing turmeric, so it supplies curcumin (about 500 mg per 100 g) along with iron, calcium and manganese.',
         nuance: 'Content varies by blend; may contain lead in poorly sourced products; high in salicylates (about 200 mg).',
         prepTip: 'Bloom in oil to unlock flavor; add black pepper and fat for curcumin absorption.'
     },

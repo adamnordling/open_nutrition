@@ -7,7 +7,8 @@ export const lupinBeans: SparseFoodProfile = {
     insights: {
         family: 'Lupinus albus (Fabaceae, Legume)',
         tags: ['High Protein', 'Folate', 'Low Starch', 'Fiber'],
-        superpower: 'A high-protein, low-starch legume (about 16 g protein, 355 mcg folate cooked) that is also rich in prebiotic fiber.',
+        superpower:
+            'A high-protein, low-starch legume (about 16 g protein, 355 mcg folate cooked) that is also rich in prebiotic fiber.',
         nuance: 'Lupin is a recognized allergen and may cross-react with peanut; bitter varieties must be debittered.',
         prepTip: 'Buy ready-brined and rinse; eat as a snack or in salads.'
     },

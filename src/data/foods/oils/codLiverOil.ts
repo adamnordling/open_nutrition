@@ -7,7 +7,8 @@ export const codLiverOil: SparseFoodProfile = {
     insights: {
         family: 'Gadus morhua (liver oil)',
         tags: ['Vitamin A', 'Vitamin D', 'EPA and DHA'],
-        superpower: 'The classic natural source of vitamin D (about 250 mcg per 100 g) and preformed vitamin A (about 30,000 mcg), plus EPA and DHA.',
+        superpower:
+            'The classic natural source of vitamin D (about 250 mcg per 100 g) and preformed vitamin A (about 30,000 mcg), plus EPA and DHA.',
         nuance: 'Easy to overdose on vitamin A: one tablespoon can exceed daily upper limits; avoid in pregnancy.',
         prepTip: 'Stay at or under 1 teaspoon a day; store cold and avoid rancid oil.'
     },

@@ -7,7 +7,8 @@ export const garlicPowder: SparseFoodProfile = {
     insights: {
         family: 'Allium sativum (dehydrated)',
         tags: ['Allicin Precursors', 'Manganese', 'Concentrated', 'High FODMAP'],
-        superpower: 'Concentrated garlic with alliin that forms allicin when moistened; high manganese, vitamin B6 and selenium.',
+        superpower:
+            'Concentrated garlic with alliin that forms allicin when moistened; high manganese, vitamin B6 and selenium.',
         nuance: 'Very high in fructans; lower allicin yield than crushed fresh garlic.',
         prepTip: 'Add water or cook with moisture to activate; fresh garlic is stronger.'
     },

@@ -10,5 +10,12 @@ import { whiteMushroom } from './whiteMushroom.ts';
 
 // Order matters for matching imported product names: the longer name must come before the one it contains
 export const MUSHROOM_FOODS: SparseFoodProfile[] = [
-    driedShiitake, shiitake, oysterMushroom, maitake, chanterelle, lionsMane, uvMushroom, whiteMushroom
+    driedShiitake,
+    shiitake,
+    oysterMushroom,
+    maitake,
+    chanterelle,
+    lionsMane,
+    uvMushroom,
+    whiteMushroom
 ];

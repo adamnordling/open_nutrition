@@ -7,7 +7,8 @@ export const lamb: SparseFoodProfile = {
     insights: {
         family: 'Ovis aries (red meat)',
         tags: ['Carnitine', 'Zinc', 'B12', 'Iron'],
-        superpower: 'The richest common food in carnitine (about 190 mg per 100 g), plus heme iron, zinc, B12 and selenium.',
+        superpower:
+            'The richest common food in carnitine (about 190 mg per 100 g), plus heme iron, zinc, B12 and selenium.',
         nuance: 'Higher in saturated fat and branched-chain fats than lean poultry; grass-fed lamb has more omega-3 and CLA.',
         prepTip: 'Cook leg to medium and rest; trim visible fat to cut saturated fat.'
     },

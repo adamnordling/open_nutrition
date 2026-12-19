@@ -7,7 +7,8 @@ export const cocoaButter: SparseFoodProfile = {
     insights: {
         family: 'Theobroma cacao (seed fat)',
         tags: ['Stearic Acid', 'Saturated Fat', 'Shelf-Stable'],
-        superpower: 'A solid fat rich in stearic acid (about 33%), which has less impact on LDL than other saturated fats.',
+        superpower:
+            'A solid fat rich in stearic acid (about 33%), which has less impact on LDL than other saturated fats.',
         nuance: 'About 60% saturated fat; used mostly in chocolate and cosmetics.',
         prepTip: 'Mild chocolate flavor; melts at body temperature.'
     },

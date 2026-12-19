@@ -7,7 +7,8 @@ export const sorghum: SparseFoodProfile = {
     insights: {
         family: 'Sorghum bicolor (Poaceae, Cereal)',
         tags: ['Gluten-Free', 'Tannins', 'Magnesium', 'Slow Starch'],
-        superpower: 'A gluten-free whole grain with magnesium, iron, B vitamins and a slowly digested starch; dark varieties carry large polyphenol loads.',
+        superpower:
+            'A gluten-free whole grain with magnesium, iron, B vitamins and a slowly digested starch; dark varieties carry large polyphenol loads.',
         nuance: 'Tannin-rich varieties reduce iron and protein absorption.',
         prepTip: 'Simmer 50–60 minutes, or pop like popcorn.'
     },
